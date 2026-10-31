@@ -55,3 +55,6 @@ sidecar/.apiref/
 
 # private notes (never committed)
 .private/
+
+# build outputs copied for local convenience
+release/
