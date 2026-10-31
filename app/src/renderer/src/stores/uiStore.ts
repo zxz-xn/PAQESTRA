@@ -7,7 +7,7 @@ import type { AppInfo, DiagnosticReport, Preferences, UpdateCheckResult } from '
 import { toAppErrorPayload } from '@shared/errors';
 import type { AppErrorPayload } from '@shared/errors';
 
-import { getPacesyncApi, hasPacesyncApi } from '@/lib/api';
+import { getPaqestraApi, hasPaqestraApi } from '@/lib/api';
 
 export function needsDisclaimer(prefs: Preferences | null): boolean {
   if (!prefs) return false;
@@ -66,12 +66,12 @@ export const useUiStore = create<UiState>()((set, get) => ({
   setBridgeAvailable: (bridgeAvailable) => set({ bridgeAvailable }),
 
   async loadInitial() {
-    if (!hasPacesyncApi()) {
+    if (!hasPaqestraApi()) {
       set({ bridgeAvailable: false, initialized: true });
       return;
     }
     set({ bridgeAvailable: true });
-    const api = getPacesyncApi();
+    const api = getPaqestraApi();
     const [prefsResult, infoResult] = await Promise.allSettled([
       api.prefs.get(),
       api.app.getInfo(),
@@ -90,9 +90,9 @@ export const useUiStore = create<UiState>()((set, get) => ({
   },
 
   async refreshAppInfo() {
-    if (!hasPacesyncApi()) return;
+    if (!hasPaqestraApi()) return;
     try {
-      const appInfo = await getPacesyncApi().app.getInfo();
+      const appInfo = await getPaqestraApi().app.getInfo();
       set({ appInfo });
     } catch {
       // The About page only needs best-effort build information.
@@ -100,8 +100,8 @@ export const useUiStore = create<UiState>()((set, get) => ({
   },
 
   async updatePreferences(patch) {
-    if (!hasPacesyncApi()) return null;
-    const api = getPacesyncApi();
+    if (!hasPaqestraApi()) return null;
+    const api = getPaqestraApi();
     try {
       const updated = await api.prefs.update(patch);
       set({ prefs: updated });
@@ -122,11 +122,11 @@ export const useUiStore = create<UiState>()((set, get) => ({
   },
 
   async runDiagnostics(udid) {
-    if (!hasPacesyncApi()) return null;
+    if (!hasPaqestraApi()) return null;
     const target = udid ?? get().diagnosticUdid ?? undefined;
     set({ diagnosticLoading: true, diagnosticError: null });
     try {
-      const report = await getPacesyncApi().rpc(
+      const report = await getPaqestraApi().rpc(
         'diagnostics.report',
         target ? { udid: target } : undefined,
       );
@@ -139,10 +139,10 @@ export const useUiStore = create<UiState>()((set, get) => ({
   },
 
   async checkForUpdates(force = true) {
-    if (!hasPacesyncApi()) return null;
+    if (!hasPaqestraApi()) return null;
     set({ updateChecking: true, updateError: null });
     try {
-      const result = await getPacesyncApi().update.check(force);
+      const result = await getPaqestraApi().update.check(force);
       set({ updateResult: result, updateChecking: false });
       return result;
     } catch (error) {

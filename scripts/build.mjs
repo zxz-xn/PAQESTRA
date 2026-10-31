@@ -7,7 +7,7 @@
  *   node scripts/build.mjs --skip-sidecar
  *
  * Produces:
- *   sidecar/dist/pacesync-sidecar/    PyInstaller onedir payload
+ *   sidecar/dist/paqestra-sidecar/    PyInstaller onedir payload
  *   app/out/                          electron-vite output
  *   app/dist/                         installer + portable zip (with --dist)
  */
@@ -18,7 +18,7 @@ import { capture, dirSizeBytes, findPython, formatBytes, isWindows, repoRoot, ru
 
 const root = repoRoot();
 const appDir = join(root, 'app');
-const sidecarOutput = join(root, 'sidecar', 'dist', 'pacesync-sidecar', isWindows ? 'pacesync-sidecar.exe' : 'pacesync-sidecar');
+const sidecarOutput = join(root, 'sidecar', 'dist', 'paqestra-sidecar', isWindows ? 'paqestra-sidecar.exe' : 'paqestra-sidecar');
 
 function ensureAppDependencies() {
   const electronBinary = join(
@@ -39,9 +39,9 @@ function ensureAppDependencies() {
 }
 
 function buildSidecar() {
-  if (process.env.PACESYNC_SKIP_SIDECAR_BUILD === '1') {
+  if (process.env.PAQESTRA_SKIP_SIDECAR_BUILD === '1') {
     if (!existsSync(sidecarOutput)) {
-      throw new Error('PACESYNC_SKIP_SIDECAR_BUILD=1 but the sidecar payload does not exist.');
+      throw new Error('PAQESTRA_SKIP_SIDECAR_BUILD=1 but the sidecar payload does not exist.');
     }
     console.log('Skipping sidecar build (already present).');
     return;
@@ -85,7 +85,7 @@ function main() {
   buildSidecar();
   buildApp();
   if (distMode) packageApp();
-  console.log(`\nSidecar payload: ${formatBytes(dirSizeBytes(join(root, 'sidecar', 'dist', 'pacesync-sidecar')))}`);
+  console.log(`\nSidecar payload: ${formatBytes(dirSizeBytes(join(root, 'sidecar', 'dist', 'paqestra-sidecar')))}`);
   console.log(`Renderer bundles: ${formatBytes(dirSizeBytes(join(appDir, 'out')))}`);
   if (distMode) reportArtifacts(join(appDir, 'dist'));
   console.log('\nBuild complete.');

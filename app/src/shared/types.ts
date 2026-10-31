@@ -1,9 +1,9 @@
 /**
- * Pacesync shared domain types.
+ * PAQESTRA shared domain types.
  *
  * These types describe the wire contract between the Electron main process,
  * the renderer and the Python sidecar. The Python sidecar mirrors them in
- * `sidecar/pacesync_sidecar/models.py`; `docs/RPC.md` is the human-readable
+ * `sidecar/paqestra_sidecar/models.py`; `docs/RPC.md` is the human-readable
  * specification. Keep all three in sync.
  *
  * Coordinate convention: every geographic coordinate that crosses a process or

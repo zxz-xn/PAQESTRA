@@ -120,7 +120,7 @@ export class LogStore {
       }
     }
     const summary = [
-      'Pacesync log bundle',
+      'PAQESTRA log bundle',
       `created: ${new Date().toISOString()}`,
       `entries in memory: ${this.entries.length}`,
       '',
@@ -158,7 +158,7 @@ export class LogStore {
 
   private rotateFileName(): string {
     const day = new Date().toISOString().slice(0, 10);
-    const base = join(this.logsDir, `pacesync-${day}`);
+    const base = join(this.logsDir, `paqestra-${day}`);
     if (!existsSync(`${base}.log`)) return `${base}.log`;
     for (let index = 2; index < 1000; index += 1) {
       const candidate = `${base}-${index}.log`;
@@ -170,7 +170,7 @@ export class LogStore {
   private pruneOldFiles(): void {
     try {
       const files = readdirSync(this.logsDir)
-        .filter((name) => /^pacesync-.*\.log$/.test(name))
+        .filter((name) => /^paqestra-.*\.log$/.test(name))
         .map((name) => ({
           name,
           path: join(this.logsDir, name),

@@ -24,7 +24,7 @@ test.describe.configure({ mode: 'serial' });
 
 test('capture documentation screenshots', async () => {
   mkdirSync(outputDir, { recursive: true });
-  const launched = await launchApp();
+  const launched = await launchApp({ packaged: true });
   const { page } = launched;
   try {
     await page.setViewportSize({ width: 1280, height: 800 });

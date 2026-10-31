@@ -1,5 +1,5 @@
 <!--
-  Pacesync pull request template.
+  PAQESTRA pull request template.
   Keep the PR focused; one logical change per PR.
 -->
 

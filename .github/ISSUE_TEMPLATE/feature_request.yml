@@ -1,5 +1,5 @@
 name: Feature request
-description: Suggest an improvement or a new capability for Pacesync.
+description: Suggest an improvement or a new capability for PAQESTRA.
 title: "[feat] "
 labels: ["enhancement", "needs-triage"]
 body:
@@ -7,9 +7,9 @@ body:
     attributes:
       value: |
         Thanks for the suggestion! Please read the project constraints first:
-        Pacesync does **not** add licensing/telemetry/anti-detection/anti-cheat
+        PAQESTRA does **not** add licensing/telemetry/anti-detection/anti-cheat
         features, and does not support misuse (see
-        [DISCLAIMER.md](https://github.com/pacesync/pacesync/blob/main/DISCLAIMER.md)).
+        [DISCLAIMER.md](https://github.com/paqestra/paqestra/blob/main/DISCLAIMER.md)).
         This is a development and testing tool for devices you own.
 
   - type: textarea

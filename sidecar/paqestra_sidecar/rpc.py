@@ -419,7 +419,7 @@ class SidecarService:
 
     async def app_info(self, _params: Any) -> dict[str, Any]:
         return {
-            "name": "Pacesync Sidecar",
+            "name": "PAQESTRA Sidecar",
             "version": __version__,
             "electron": "",
             "chrome": "",

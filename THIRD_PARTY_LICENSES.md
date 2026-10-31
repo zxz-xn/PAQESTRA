@@ -1,6 +1,6 @@
 # Third-party licenses
 
-Pacesync is licensed under **GPL-3.0-or-later**. This file lists the third-party
+PAQESTRA is licensed under **GPL-3.0-or-later**. This file lists the third-party
 components that are shipped in, or used to build, the application, with their
 versions, licenses and upstream links.
 
@@ -17,7 +17,7 @@ Version sources:
   `sidecar/.venv/Scripts/python.exe -m pip freeze`.
 - **Build-only tools**: versions from `app/package.json` / `sidecar/pyproject.toml`.
 
-> Pacesync does not bundle or redistribute Apple Developer Disk Images, Apple
+> PAQESTRA does not bundle or redistribute Apple Developer Disk Images, Apple
 > fonts, Apple icons, iTunes, or any proprietary binary. Those are obtained at
 > runtime from their official channels, if at all, and remain subject to Apple's
 > terms.
@@ -26,7 +26,7 @@ Version sources:
 
 | Component | License | Notes |
 | --- | --- | --- |
-| Pacesync (this repository) | **GPL-3.0-or-later** | See [LICENSE](LICENSE). Required because the core Python dependency is GPL-3.0-or-later. |
+| PAQESTRA (this repository) | **GPL-3.0-or-later** | See [LICENSE](LICENSE). Required because the core Python dependency is GPL-3.0-or-later. |
 
 ## 2. Shipped application components
 
@@ -146,13 +146,13 @@ Foundation License.
 
 ## 4. Build-only tools (not distributed)
 
-These tools are used to build, test or package Pacesync and are **not** part of
-the shipped application. Their licenses do not change the license of Pacesync
+These tools are used to build, test or package PAQESTRA and are **not** part of
+the shipped application. Their licenses do not change the license of PAQESTRA
 itself or of the packaged binaries.
 
 | Tool | Version | License | Purpose |
 | --- | --- | --- | --- |
-| PyInstaller | >= 6.22 (resolved by pip; CI uses the current 6.22.x) | GPL-2.0-or-later **with bootloader exception** | Freezes the Python sidecar. The exception explicitly permits distributing frozen applications under any license; Pacesync remains GPL-3.0-or-later. https://github.com/pyinstaller/pyinstaller |
+| PyInstaller | >= 6.22 (resolved by pip; CI uses the current 6.22.x) | GPL-2.0-or-later **with bootloader exception** | Freezes the Python sidecar. The exception explicitly permits distributing frozen applications under any license; PAQESTRA remains GPL-3.0-or-later. https://github.com/pyinstaller/pyinstaller |
 | pytest | (dev extra) | MIT | Sidecar unit tests |
 | ruff | (dev extra) | MIT | Python lint/format |
 | electron-builder | 26.18.0 | MIT | NSIS installer and portable zip |
@@ -191,10 +191,10 @@ LGPL relinking obligation does not apply to the distributed application.
 
 ## 6. Source code availability (GPL compliance)
 
-For a Pacesync release binary:
+For a PAQESTRA release binary:
 
-- Pacesync's complete corresponding source is this repository at the released
-  tag, e.g. `https://github.com/pacesync/pacesync/tree/v1.0.0` (git tag
+- PAQESTRA's complete corresponding source is this repository at the released
+  tag, e.g. `https://github.com/paqestra/paqestra/tree/v1.0.0` (git tag
   `v1.0.0`).
 - pymobiledevice3 11.49.0 source:
   `https://github.com/doronz88/pymobiledevice3/tree/11.49.0` (also available as

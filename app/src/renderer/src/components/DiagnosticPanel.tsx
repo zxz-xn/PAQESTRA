@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 
 import type { DiagnosticItem, DiagnosticStatus } from '@shared/types';
 
-import { getPacesyncApi } from '@/lib/api';
+import { getPaqestraApi } from '@/lib/api';
 import { formatDateTime } from '@/lib/format';
 import { notifyError, notifySuccess } from '@/lib/notify';
 import { useDeviceStore } from '@/stores/deviceStore';
@@ -40,7 +40,7 @@ export function DiagnosticPanel(): JSX.Element {
   const copyReport = async (): Promise<void> => {
     if (!report) return;
     try {
-      await getPacesyncApi().diagnostics.copy(report.text);
+      await getPaqestraApi().diagnostics.copy(report.text);
       notifySuccess(t('diagnostics.reportCopied'));
     } catch (copyError) {
       notifyError(copyError, { showDiagnostics: false });
@@ -50,7 +50,7 @@ export function DiagnosticPanel(): JSX.Element {
   const saveReport = async (): Promise<void> => {
     if (!report) return;
     try {
-      const result = await getPacesyncApi().diagnostics.save(report.text);
+      const result = await getPaqestraApi().diagnostics.save(report.text);
       if (!result.canceled && result.path) {
         notifySuccess(t('diagnostics.reportSaved', { path: result.path }));
       }

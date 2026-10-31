@@ -1,5 +1,5 @@
 name: Bug report
-description: Report a reproducible problem with Pacesync (not a security issue).
+description: Report a reproducible problem with PAQESTRA (not a security issue).
 title: "[bug] "
 labels: ["bug", "needs-triage"]
 body:
@@ -9,7 +9,7 @@ body:
         Thanks for taking the time to report a bug.
 
         **Before you start:**
-        - For security issues, do **not** open a public issue — use [SECURITY.md](https://github.com/pacesync/pacesync/blob/main/SECURITY.md).
+        - For security issues, do **not** open a public issue — use [SECURITY.md](https://github.com/paqestra/paqestra/blob/main/SECURITY.md).
         - Run the in-app **Diagnostics** page first and attach the copied report.
           It is already redacted (UDID shows only the last 4 characters), but
           review it before posting.
@@ -18,7 +18,7 @@ body:
   - type: input
     id: app-version
     attributes:
-      label: Pacesync version
+      label: PAQESTRA version
       description: Shown on the About page (e.g. 1.0.0).
       placeholder: "1.0.0"
     validations:
@@ -56,7 +56,7 @@ body:
   - type: dropdown
     id: channel
     attributes:
-      label: Location channel shown by Pacesync
+      label: Location channel shown by PAQESTRA
       description: Visible on the Devices page or in the diagnostics report.
       options:
         - legacy (iOS 16)
@@ -101,7 +101,7 @@ body:
       description: Diagnostics page → Copy report. Redact anything you consider private.
       render: text
       placeholder: |
-        Pacesync 1.0.0 / Windows 11 ...
+        PAQESTRA 1.0.0 / Windows 11 ...
         sidecar: ok
         service: ok
         ...
@@ -113,7 +113,7 @@ body:
     attributes:
       label: Confirmations
       options:
-        - label: I am using Pacesync on a device I own or am authorized to test.
+        - label: I am using PAQESTRA on a device I own or am authorized to test.
           required: true
         - label: I searched existing issues and this is not a duplicate.
           required: true

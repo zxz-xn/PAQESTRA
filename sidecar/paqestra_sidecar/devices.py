@@ -11,7 +11,7 @@ Responsibilities
 * Establish the iOS 17+ RSD tunnel with the no-root userspace backend
   (``pymobiledevice3.remote.userspace_tunnel.UserspaceRsdTunnel``, iOS 17.4+).
   On Windows, iOS 17.0-17.3 needs a running ``tunneld``; if none is reachable
-  Pacesync reports ``E_TUNNEL_NOT_SUPPORTED`` instead of trying to elevate.
+  PAQESTRA reports ``E_TUNNEL_NOT_SUPPORTED`` instead of trying to elevate.
 * Keep the prepared resources alive so a simulation can reuse one connection,
   and release them on disconnect / device removal / shutdown.
 
@@ -664,7 +664,7 @@ class DeviceManager:
     def start_monitor(self) -> None:
         if self._monitor_task is None or self._monitor_task.done():
             self._monitor_task = asyncio.create_task(
-                self.run_monitor(), name="pacesync-device-poll"
+                self.run_monitor(), name="paqestra-device-poll"
             )
 
     async def stop_monitor(self) -> None:
@@ -803,7 +803,7 @@ class DeviceManager:
                         "E_IOS_UNSUPPORTED",
                         message=f"iOS {version or 'unknown'} is not supported",
                         detail=(
-                            f"Pacesync supports iOS {MIN_SUPPORTED_IOS_MAJOR} through "
+                            f"PAQESTRA supports iOS {MIN_SUPPORTED_IOS_MAJOR} through "
                             f"{MAX_SUPPORTED_IOS_MAJOR}; reported version: {version!r}"
                         ),
                     )

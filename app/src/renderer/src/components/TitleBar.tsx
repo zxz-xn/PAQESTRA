@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next';
 
 import type { WindowCommand } from '@shared/types';
 
-import { getPacesyncApi } from '@/lib/api';
+import { getPaqestraApi } from '@/lib/api';
 import { notifyError } from '@/lib/notify';
 import { useDeviceStore, selectActiveDevice } from '@/stores/deviceStore';
 import { useSimStore } from '@/stores/simStore';
@@ -19,9 +19,9 @@ export function TitleBar(): JSX.Element {
 
   const runCommand = async (command: WindowCommand): Promise<void> => {
     try {
-      await getPacesyncApi().window.command(command);
+      await getPaqestraApi().window.command(command);
       if (command === 'maximize-toggle') {
-        setMaximized(await getPacesyncApi().window.isMaximized());
+        setMaximized(await getPaqestraApi().window.isMaximized());
       }
     } catch (error) {
       notifyError(error, { showDiagnostics: false });

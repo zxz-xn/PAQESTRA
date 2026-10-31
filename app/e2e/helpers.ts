@@ -1,4 +1,4 @@
-import { mkdtempSync, rmSync } from 'node:fs';
+import { existsSync, mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import {
@@ -17,32 +17,36 @@ export interface LaunchedApp {
 
 const appDir = join(__dirname, '..');
 const stubSidecar = join(__dirname, 'stub-sidecar.mjs');
+const packagedExe = join(appDir, 'dist', 'win-unpacked', 'PAQESTRA.exe');
 
 /**
  * Launches the built Electron application with the synthetic RPC sidecar and a
  * throw-away data directory, so end-to-end runs never touch real user data.
+ * Pass `packaged: true` to drive the electron-builder output instead of the
+ * development bundles (used for the documentation screenshots).
  */
 export async function launchApp(
-  options: { acceptedDisclaimer?: boolean } = {},
+  options: { acceptedDisclaimer?: boolean; packaged?: boolean } = {},
 ): Promise<LaunchedApp> {
-  const dataDir = mkdtempSync(join(tmpdir(), 'pacesync-e2e-'));
+  const dataDir = mkdtempSync(join(tmpdir(), 'paqestra-e2e-'));
   // The host environment may run under ELECTRON_RUN_AS_NODE (for example when
   // the test runner itself is spawned from an Electron-based tool). The app
   // must launch as a real Electron browser process, so the variable is removed
   // for this child only.
   const env: Record<string, string | undefined> = {
     ...process.env,
-    PACESYNC_DATA_DIR: dataDir,
-    PACESYNC_SIDECAR_PATH: stubSidecar,
-    PACESYNC_E2E: '1',
+    PAQESTRA_DATA_DIR: dataDir,
+    PAQESTRA_SIDECAR_PATH: stubSidecar,
+    PAQESTRA_E2E: '1',
     NODE_ENV: 'test',
   };
   delete env.ELECTRON_RUN_AS_NODE;
-  const app = await electron.launch({
-    args: [appDir],
-    cwd: appDir,
-    env,
-  });
+  const usePackaged = options.packaged === true && existsSync(packagedExe);
+  const app = await electron.launch(
+    usePackaged
+      ? { executablePath: packagedExe, args: [], env }
+      : { args: [appDir], cwd: appDir, env },
+  );
   const page = await app.firstWindow();
   await page.waitForLoadState('domcontentloaded');
   if (options.acceptedDisclaimer) {

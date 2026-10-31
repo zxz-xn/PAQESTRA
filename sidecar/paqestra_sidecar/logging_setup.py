@@ -8,7 +8,7 @@ Constraints from ``docs/RPC.md``:
   errors (crash diagnostics).
 * UDIDs are redacted everywhere: known device identifiers are registered by the
   device manager and replaced with ``***abcd``; UDID-shaped free text is
-  redacted by :func:`pacesync_sidecar.errors.redact_text` as a fallback.
+  redacted by :func:`paqestra_sidecar.errors.redact_text` as a fallback.
 """
 
 from __future__ import annotations
@@ -162,8 +162,8 @@ def _scope_for(record: logging.LogRecord) -> str:
     if isinstance(explicit, str) and explicit:
         return explicit
     name = record.name
-    if name.startswith("pacesync."):
-        return name[len("pacesync.") :]
+    if name.startswith("paqestra."):
+        return name[len("paqestra.") :]
     return name
 
 
@@ -177,14 +177,14 @@ def setup_logging(
     *,
     event_sink: Callable[[LogEntry], None] | None = None,
 ) -> RingBufferHandler:
-    """Configure the ``pacesync`` logger tree and return the ring buffer handler.
+    """Configure the ``paqestra`` logger tree and return the ring buffer handler.
 
     Safe to call once per process. Additional calls update the level and the
     event sink without duplicating handlers.
     """
     global _RING_HANDLER, _CONFIGURED
     with _CONFIG_LOCK:
-        logger = logging.getLogger("pacesync")
+        logger = logging.getLogger("paqestra")
         logger.setLevel(_level_name(level))
         logger.propagate = False
         if _CONFIGURED and _RING_HANDLER is not None:
@@ -233,11 +233,11 @@ def setup_logging(
 
 def get_logger(scope: str) -> logging.Logger:
     """Return the logger for ``scope`` (appears as the ``scope`` in log entries)."""
-    return logging.getLogger(f"pacesync.{scope}")
+    return logging.getLogger(f"paqestra.{scope}")
 
 
 def set_level(level: str) -> None:
-    logging.getLogger("pacesync").setLevel(_level_name(level))
+    logging.getLogger("paqestra").setLevel(_level_name(level))
 
 
 def tail(level: str | None = None, limit: int = 200) -> list[LogEntry]:

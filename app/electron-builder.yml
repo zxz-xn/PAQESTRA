@@ -1,6 +1,6 @@
-appId: io.github.pacesync.pacesync
-productName: Pacesync
-copyright: Copyright © 2026 Pacesync contributors
+appId: io.github.paqestra.paqestra
+productName: PAQESTRA
+copyright: Copyright © 2026 PAQESTRA contributors
 
 directories:
   buildResources: build
@@ -15,7 +15,7 @@ files:
   - '!**/*.ts'
 
 extraResources:
-  - from: ../sidecar/dist/pacesync-sidecar
+  - from: ../sidecar/dist/paqestra-sidecar
     to: sidecar
     filter:
       - '**/*'
@@ -40,7 +40,7 @@ nsis:
   allowElevation: false
   createDesktopShortcut: true
   createStartMenuShortcut: true
-  shortcutName: Pacesync
+  shortcutName: PAQESTRA
   artifactName: '${productName}-Setup-${version}.${ext}'
   deleteAppDataOnUninstall: false
   include: build/installer.nsh

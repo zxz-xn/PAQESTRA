@@ -7,7 +7,7 @@ import { toAppErrorPayload } from '@shared/errors';
 import type { LogExportResult } from '@shared/ipc';
 
 import { MAX_LOG_ENTRIES } from '@/lib/constants';
-import { getPacesyncApi, hasPacesyncApi } from '@/lib/api';
+import { getPaqestraApi, hasPaqestraApi } from '@/lib/api';
 
 export type LogLevelFilter = 'all' | LogLevel;
 export type LogSourceFilter = 'all' | 'app' | 'sidecar';
@@ -56,10 +56,10 @@ export const useLogStore = create<LogState>()((set) => ({
   error: null,
 
   async load(limit = MAX_LOG_ENTRIES) {
-    if (!hasPacesyncApi()) return;
+    if (!hasPaqestraApi()) return;
     set({ loading: true, error: null });
     try {
-      const entries = await getPacesyncApi().logs.tail({ limit });
+      const entries = await getPaqestraApi().logs.tail({ limit });
       set((state) => ({ entries: mergeEntries(state.entries, entries) }));
     } catch (error) {
       set({ error: toAppErrorPayload(error).message });
@@ -94,9 +94,9 @@ export const useLogStore = create<LogState>()((set) => ({
   },
 
   async clear() {
-    if (!hasPacesyncApi()) return;
+    if (!hasPaqestraApi()) return;
     try {
-      await getPacesyncApi().logs.clear();
+      await getPaqestraApi().logs.clear();
       set({ entries: [] });
     } catch (error) {
       set({ error: toAppErrorPayload(error).message });
@@ -105,10 +105,10 @@ export const useLogStore = create<LogState>()((set) => ({
   },
 
   async exportLogs() {
-    if (!hasPacesyncApi()) throw new Error('Desktop bridge unavailable');
+    if (!hasPaqestraApi()) throw new Error('Desktop bridge unavailable');
     set({ exporting: true, error: null });
     try {
-      return await getPacesyncApi().logs.export();
+      return await getPaqestraApi().logs.export();
     } catch (error) {
       set({ error: toAppErrorPayload(error).message });
       throw error;

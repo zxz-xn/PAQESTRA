@@ -41,17 +41,17 @@ function main() {
     }
   }
 
-  const initPath = join(root, 'sidecar', 'pacesync_sidecar', '__init__.py');
+  const initPath = join(root, 'sidecar', 'paqestra_sidecar', '__init__.py');
   let init = null;
   try {
     init = readFileSync(initPath, 'utf8');
   } catch {
-    problems.push('sidecar/pacesync_sidecar/__init__.py not found');
+    problems.push('sidecar/paqestra_sidecar/__init__.py not found');
   }
   if (init !== null) {
     const match = /__version__\s*=\s*"([^"]+)"/.exec(init);
     if (!match) {
-      problems.push('__version__ missing in sidecar/pacesync_sidecar/__init__.py');
+      problems.push('__version__ missing in sidecar/paqestra_sidecar/__init__.py');
     } else if (match[1] !== version) {
       problems.push(`sidecar __version__ is ${match[1]}, expected ${version}`);
       if (!checkOnly) {

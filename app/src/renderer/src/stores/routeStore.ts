@@ -6,7 +6,7 @@ import type { Favorite, FavoriteLocation, FavoriteRoute, LatLng, RoutePoints } f
 import { toAppErrorPayload } from '@shared/errors';
 
 import { MAX_HISTORY_ENTRIES } from '@/lib/constants';
-import { getPacesyncApi, hasPacesyncApi } from '@/lib/api';
+import { getPaqestraApi, hasPaqestraApi } from '@/lib/api';
 import { isValidLatLng, MAX_ROUTE_NAME_LENGTH, normalizeName, roundPoint } from '@/lib/validators';
 
 interface RouteState {
@@ -177,10 +177,10 @@ export const useRouteStore = create<RouteState>()((set, get) => {
     },
 
     async loadFavorites() {
-      if (!hasPacesyncApi()) return;
+      if (!hasPaqestraApi()) return;
       set({ favoritesLoading: true, favoritesError: null });
       try {
-        const result = await getPacesyncApi().rpc('favorites.list');
+        const result = await getPaqestraApi().rpc('favorites.list');
         const favorites = result.items.filter(
           (item): item is FavoriteRoute => item.kind === 'route',
         );
@@ -197,9 +197,9 @@ export const useRouteStore = create<RouteState>()((set, get) => {
     },
 
     async saveFavorite(name) {
-      if (!hasPacesyncApi()) throw new Error('Desktop bridge unavailable');
+      if (!hasPaqestraApi()) throw new Error('Desktop bridge unavailable');
       const state = get();
-      const favorite = (await getPacesyncApi().rpc('favorites.save', {
+      const favorite = (await getPaqestraApi().rpc('favorites.save', {
         kind: 'route',
         name: normalizeName(name, MAX_ROUTE_NAME_LENGTH, 'Route'),
         points: state.points,
@@ -218,8 +218,8 @@ export const useRouteStore = create<RouteState>()((set, get) => {
     },
 
     async deleteFavorite(id) {
-      if (!hasPacesyncApi()) throw new Error('Desktop bridge unavailable');
-      await getPacesyncApi().rpc('favorites.delete', { id });
+      if (!hasPaqestraApi()) throw new Error('Desktop bridge unavailable');
+      await getPaqestraApi().rpc('favorites.delete', { id });
       set((state) => ({
         favorites: state.favorites.filter((item) => item.id !== id),
         locationFavorites: state.locationFavorites.filter((item) => item.id !== id),
@@ -227,8 +227,8 @@ export const useRouteStore = create<RouteState>()((set, get) => {
     },
 
     async saveLocationFavorite(name, point) {
-      if (!hasPacesyncApi()) throw new Error('Desktop bridge unavailable');
-      const favorite = (await getPacesyncApi().rpc('favorites.save', {
+      if (!hasPaqestraApi()) throw new Error('Desktop bridge unavailable');
+      const favorite = (await getPaqestraApi().rpc('favorites.save', {
         kind: 'location',
         name: normalizeName(name, MAX_ROUTE_NAME_LENGTH, 'Location'),
         lat: point.lat,

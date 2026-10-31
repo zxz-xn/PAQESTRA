@@ -5,7 +5,7 @@ import { create } from 'zustand';
 import type { DeviceInfo, DeviceStatus, TunnelStatus } from '@shared/types';
 import { toAppErrorPayload } from '@shared/errors';
 
-import { getPacesyncApi, hasPacesyncApi } from '@/lib/api';
+import { getPaqestraApi, hasPaqestraApi } from '@/lib/api';
 
 export type DeviceBusyKind = 'connect' | 'disconnect';
 
@@ -52,10 +52,10 @@ export const useDeviceStore = create<DeviceState>()((set, get) => ({
   busy: {},
 
   async fetchDevices() {
-    if (!hasPacesyncApi()) return;
+    if (!hasPaqestraApi()) return;
     set({ listLoading: true, listError: null });
     try {
-      const result = await getPacesyncApi().rpc('device.list');
+      const result = await getPaqestraApi().rpc('device.list');
       const activeUdid = get().activeUdid;
       const stillPresent = activeUdid
         ? result.devices.some((device) => device.udid === activeUdid)
@@ -76,9 +76,9 @@ export const useDeviceStore = create<DeviceState>()((set, get) => ({
   },
 
   async refreshStatus(udid) {
-    if (!hasPacesyncApi()) return null;
+    if (!hasPaqestraApi()) return null;
     try {
-      const status = await getPacesyncApi().rpc('device.info', { udid });
+      const status = await getPaqestraApi().rpc('device.info', { udid });
       set((state) => ({
         statuses: { ...state.statuses, [udid]: status },
         statusErrors: withoutKey(state.statusErrors, udid),
@@ -93,10 +93,10 @@ export const useDeviceStore = create<DeviceState>()((set, get) => ({
   },
 
   async connect(udid) {
-    if (!hasPacesyncApi()) throw new Error('Desktop bridge unavailable');
+    if (!hasPaqestraApi()) throw new Error('Desktop bridge unavailable');
     set((state) => ({ busy: { ...state.busy, [udid]: 'connect' } }));
     try {
-      const status = await getPacesyncApi().rpc('device.connect', { udid });
+      const status = await getPaqestraApi().rpc('device.connect', { udid });
       set((state) => ({
         statuses: { ...state.statuses, [udid]: status },
         statusErrors: withoutKey(state.statusErrors, udid),
@@ -109,10 +109,10 @@ export const useDeviceStore = create<DeviceState>()((set, get) => ({
   },
 
   async disconnect(udid) {
-    if (!hasPacesyncApi()) throw new Error('Desktop bridge unavailable');
+    if (!hasPaqestraApi()) throw new Error('Desktop bridge unavailable');
     set((state) => ({ busy: { ...state.busy, [udid]: 'disconnect' } }));
     try {
-      await getPacesyncApi().rpc('device.disconnect', { udid });
+      await getPaqestraApi().rpc('device.disconnect', { udid });
       set((state) => ({
         statuses: withoutKey(state.statuses, udid),
         statusErrors: withoutKey(state.statusErrors, udid),

@@ -20,7 +20,7 @@ import type { Language, MapProvider, ThemeMode, UnitSystem } from '@shared/types
 import { PageHeader } from '@/components/PageHeader';
 import { SectionCard } from '@/components/SectionCard';
 import { changeLanguage, resolveLanguage } from '@/i18n';
-import { getPacesyncApi } from '@/lib/api';
+import { getPaqestraApi } from '@/lib/api';
 import { formatDateTime } from '@/lib/format';
 import { notifyError, notifySuccess, notifyWarning } from '@/lib/notify';
 import { navigateTo } from '@/lib/navigation';
@@ -147,7 +147,7 @@ export function SettingsPage(): JSX.Element {
       return;
     }
     try {
-      await getPacesyncApi().app.openPath(path);
+      await getPaqestraApi().app.openPath(path);
     } catch (error) {
       notifyError(error, { title: t('settings.data.openFailed'), showDiagnostics: false });
     }
@@ -465,7 +465,7 @@ export function SettingsPage(): JSX.Element {
               <Button
                 onClick={() => {
                   if (updateResult.releaseUrl) {
-                    void getPacesyncApi()
+                    void getPaqestraApi()
                       .app.openExternal(updateResult.releaseUrl)
                       .catch((error: unknown) =>
                         notifyError(error, {

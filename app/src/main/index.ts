@@ -10,7 +10,7 @@ import { createTrayController } from './tray';
 import { UpdateService } from './update';
 import { createWindowController, markAppQuitting } from './window';
 
-const APP_NAME = 'Pacesync';
+const APP_NAME = 'PAQESTRA';
 
 // The window title, taskbar identity and %LOCALAPPDATA% location must be in
 // place before Electron creates any of its own directories.
@@ -33,7 +33,7 @@ function gracefulShutdown(relaunch: boolean): void {
   if (shutdownStarted) return;
   shutdownStarted = true;
   markAppQuitting();
-  log.info('app', relaunch ? 'Pacesync is restarting' : 'Pacesync is shutting down');
+  log.info('app', relaunch ? 'PAQESTRA is restarting' : 'PAQESTRA is shutting down');
   if (relaunch) electronApp.relaunch();
   const finish = (): void => {
     try {
@@ -109,7 +109,7 @@ if (!singleInstance) {
         for (const event of bufferedEvents.splice(0)) {
           win.webContents.send(CHANNELS.rpcEvent, event);
         }
-        log.info('app', `Pacesync ${electronApp.getVersion()} renderer ready`);
+        log.info('app', `PAQESTRA ${electronApp.getVersion()} renderer ready`);
       });
 
       sidecar.start().catch((error: unknown) => {
@@ -117,7 +117,7 @@ if (!singleInstance) {
       });
     })
     .catch((error: unknown) => {
-      log.error('app', `failed to start Pacesync: ${String(error)}`);
+      log.error('app', `failed to start PAQESTRA: ${String(error)}`);
       electronApp.exit(1);
     });
 

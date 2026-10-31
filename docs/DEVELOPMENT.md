@@ -1,6 +1,6 @@
 # Development
 
-Everything needed to build, run, test and package Pacesync on Windows.
+Everything needed to build, run, test and package PAQESTRA on Windows.
 
 - Target platform: **Windows 10/11 x64** (the only supported host for 1.x).
 - Architecture: see [ARCHITECTURE.md](ARCHITECTURE.md).
@@ -61,7 +61,7 @@ the dev tools `pytest>=8`, `ruff>=0.6` and `pyinstaller>=6.22`.
 │  ├─ electron-builder.yml      installer / portable config
 │  └─ electron.vite.config.ts   main/preload/renderer build + CSP
 ├─ sidecar/
-│  ├─ pacesync_sidecar/         JSON-RPC service, device layer, route engine,
+│  ├─ paqestra_sidecar/         JSON-RPC service, device layer, route engine,
 │  │                            diagnostics, storage
 │  ├─ tests/                    pytest suite
 │  ├─ build.py                  PyInstaller onedir build script
@@ -80,7 +80,7 @@ Run from the repository root.
 | --- | --- |
 | `npm run setup` | First-time bootstrap (app deps + `sidecar/.venv`) |
 | `npm run dev` | Electron + Vite dev server (HMR for the renderer) |
-| `npm run build:sidecar` | `python sidecar/build.py --clean` → `sidecar/dist/pacesync-sidecar/` |
+| `npm run build:sidecar` | `python sidecar/build.py --clean` → `sidecar/dist/paqestra-sidecar/` |
 | `npm run build:app` | `electron-vite build` → `app/out/{main,preload,renderer}` |
 | `npm run build` | sidecar build + app build |
 | `npm run dist` | build everything, then electron-builder: NSIS Setup + portable zip |
@@ -111,11 +111,11 @@ npm run dev
 ```
 
 This starts `electron-vite dev` in `app/`. The main process launches the sidecar
-with `python -m pacesync_sidecar` (development mode). If your global Python does
+with `python -m paqestra_sidecar` (development mode). If your global Python does
 not have the sidecar dependencies, point the app at the venv before launching:
 
 ```powershell
-$env:PACESYNC_PYTHON = "D:\Pacesync\sidecar\.venv\Scripts\python.exe"
+$env:PAQESTRA_PYTHON = "D:\PAQESTRA\sidecar\.venv\Scripts\python.exe"
 npm run dev
 ```
 
@@ -123,14 +123,14 @@ Useful environment variables:
 
 | Variable | Effect |
 | --- | --- |
-| `PACESYNC_PYTHON` | Interpreter used in development and by the build scripts; `python` by default, the `sidecar/.venv` interpreter is preferred automatically by `npm run build`/`check` |
-| `PACESYNC_SIDECAR_PATH` | Override the sidecar executable (validated to be a regular file) |
-| `PACESYNC_COMMIT` | Commit hash shown on the About page |
-| `PACESYNC_SKIP_SIDECAR_BUILD=1` | Reuse an existing `sidecar/dist/pacesync-sidecar/` payload during `npm run build` |
-| `PACESYNC_REPO_ROOT` | Overrides the repository root for the Node helper scripts (defaults to the current directory) |
+| `PAQESTRA_PYTHON` | Interpreter used in development and by the build scripts; `python` by default, the `sidecar/.venv` interpreter is preferred automatically by `npm run build`/`check` |
+| `PAQESTRA_SIDECAR_PATH` | Override the sidecar executable (validated to be a regular file) |
+| `PAQESTRA_COMMIT` | Commit hash shown on the About page |
+| `PAQESTRA_SKIP_SIDECAR_BUILD=1` | Reuse an existing `sidecar/dist/paqestra-sidecar/` payload during `npm run build` |
+| `PAQESTRA_REPO_ROOT` | Overrides the repository root for the Node helper scripts (defaults to the current directory) |
 | `ELECTRON_RENDERER_URL` | Set by electron-vite; the renderer dev server URL |
 
-Dev logs go to `%LOCALAPPDATA%\Pacesync\logs\` and to the Logs page. The
+Dev logs go to `%LOCALAPPDATA%\PAQESTRA\logs\` and to the Logs page. The
 renderer devtools are enabled only when the app is not packaged.
 
 ## 6. Debugging the sidecar directly
@@ -140,7 +140,7 @@ Electron:
 
 ```powershell
 cd sidecar
-.\.venv\Scripts\python.exe -m pacesync_sidecar --rpc --data-dir "$env:TEMP\pacesync-debug" --log-level debug
+.\.venv\Scripts\python.exe -m paqestra_sidecar --rpc --data-dir "$env:TEMP\paqestra-debug" --log-level debug
 ```
 
 It prints one JSON object per line to stdout. The first line is the ready
@@ -168,12 +168,12 @@ Notes:
   simulation runs; they interleave with responses.
 - Send `sim.status` / `sim.stop` to inspect and stop a session. A stdin EOF
   makes the sidecar clear the location best-effort and exit.
-- For a packaged build, run `sidecar\dist\pacesync-sidecar\pacesync-sidecar.exe`
+- For a packaged build, run `sidecar\dist\paqestra-sidecar\paqestra-sidecar.exe`
   with the same flags.
 - Logs are written to the chosen `--data-dir`; use a scratch directory so you do
   not pollute your real settings.
 - The sidecar resolves its data directory in this order: `--data-dir` →
-  `PACESYNC_DATA_DIR` → `%LOCALAPPDATA%\Pacesync`. The Electron main process
+  `PAQESTRA_DATA_DIR` → `%LOCALAPPDATA%\PAQESTRA`. The Electron main process
   always passes `--data-dir`.
 - The pytest suite uses fake device backends and fake location transports, so
   `pytest -q` passes without an iPhone, iTunes or any Apple service.
@@ -189,16 +189,16 @@ Expected artifacts:
 
 | Artifact | Path |
 | --- | --- |
-| Sidecar onedir | `sidecar/dist/pacesync-sidecar/pacesync-sidecar.exe` |
+| Sidecar onedir | `sidecar/dist/paqestra-sidecar/paqestra-sidecar.exe` |
 | App bundles | `app/out/main`, `app/out/preload`, `app/out/renderer` |
-| Installer | `app/dist/Pacesync-Setup-1.0.0.exe` (NSIS, per-user, no admin) |
-| Portable zip | `app/dist/Pacesync-1.0.0-portable.zip` |
+| Installer | `app/dist/PAQESTRA-Setup-1.0.0.exe` (NSIS, per-user, no admin) |
+| Portable zip | `app/dist/PAQESTRA-1.0.0-portable.zip` |
 | Checksums | `app/dist/sha256.txt` |
 
 `electron-builder.yml` packages `app/out/**` into `app.asar` and copies
-`sidecar/dist/pacesync-sidecar` to `resources/sidecar`. The NSIS installer is
+`sidecar/dist/paqestra-sidecar` to `resources/sidecar`. The NSIS installer is
 per-user (`perMachine: false`), lets the user choose the install directory and
-asks on uninstall whether to keep `%LOCALAPPDATA%\Pacesync` (favorites, routes,
+asks on uninstall whether to keep `%LOCALAPPDATA%\PAQESTRA` (favorites, routes,
 settings and logs).
 
 The app is **not code signed** for 1.0; SmartScreen may warn. See
@@ -225,13 +225,13 @@ registry`); the sidecar build itself uses the interpreter of
 
 - `sidecar/build.py` uses PyInstaller (dev extra: `>= 6.22`; CI installs the
   current 6.22.x) onedir with `--collect-all pymobiledevice3`.
-- Heavy optional modules that Pacesync never imports (`av`, `PIL`, `IPython`,
+- Heavy optional modules that PAQESTRA never imports (`av`, `PIL`, `IPython`,
   `matplotlib`, `numpy`, `pandas`, `tkinter`, Qt bindings, …) are excluded with
   `--exclude-module`; they are only imported lazily by pymobiledevice3 features
-  Pacesync does not use (video capture, screenshots, interactive shell). CI
+  PAQESTRA does not use (video capture, screenshots, interactive shell). CI
   validates the frozen executable with `--version` plus an RPC smoke test.
 - PyInstaller is a **build-time tool only**; its GPL-2.0-with-exception
-  bootloader license does not change the GPL-3.0-or-later license of Pacesync.
+  bootloader license does not change the GPL-3.0-or-later license of PAQESTRA.
   See [THIRD_PARTY_LICENSES.md](../THIRD_PARTY_LICENSES.md).
 - Build output is intentionally not committed (`.gitignore` ignores
   `sidecar/build/`, `sidecar/dist/`, `app/out/`, `app/dist/`).
@@ -265,7 +265,7 @@ npm run version:sync
 ```
 
 This updates `app/package.json`, `sidecar/pyproject.toml` and
-`pacesync_sidecar.__version__`. To verify without writing:
+`paqestra_sidecar.__version__`. To verify without writing:
 
 ```powershell
 node scripts/sync-version.mjs --check

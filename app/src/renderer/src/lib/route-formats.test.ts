@@ -119,7 +119,7 @@ describe('JSON routes', () => {
 
 describe('GPX routes', () => {
   const GPX = `<?xml version="1.0" encoding="UTF-8"?>
-<gpx version="1.1" creator="Pacesync" xmlns="http://www.topografix.com/GPX/1/1">
+<gpx version="1.1" creator="PAQESTRA" xmlns="http://www.topografix.com/GPX/1/1">
   <metadata><name>Town walk</name></metadata>
   <trk>
     <name>Town walk</name>
@@ -154,7 +154,7 @@ describe('GPX routes', () => {
     expect(parsed.name).toBe(SAMPLE.name);
     expect(parsed.points).toEqual(SAMPLE.points);
     expect(text).toContain('version="1.1"');
-    expect(text).toContain('creator="Pacesync"');
+    expect(text).toContain('creator="PAQESTRA"');
   });
 
   it('rejects non-GPX XML', () => {

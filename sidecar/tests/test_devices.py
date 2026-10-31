@@ -14,7 +14,7 @@ from conftest import (
     make_device_info,
     run,
 )
-from pacesync_sidecar.devices import (
+from paqestra_sidecar.devices import (
     DeviceManager,
     ios_supported,
     needs_tunnel,
@@ -22,8 +22,8 @@ from pacesync_sidecar.devices import (
     parse_ios_major,
     parse_ios_version,
 )
-from pacesync_sidecar.errors import AppError
-from pacesync_sidecar.models import DeviceStatus
+from paqestra_sidecar.errors import AppError
+from paqestra_sidecar.models import DeviceStatus
 
 UDID = "00008110-001234567890001E"
 

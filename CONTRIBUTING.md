@@ -1,6 +1,6 @@
-# Contributing to Pacesync
+# Contributing to PAQESTRA
 
-Thanks for your interest in Pacesync! This document explains how to set up a
+Thanks for your interest in PAQESTRA! This document explains how to set up a
 development environment, what we expect from a change, and how to get it merged.
 
 By participating you agree to the [Code of Conduct](CODE_OF_CONDUCT.md). This
@@ -65,7 +65,7 @@ Run from the repository root unless noted.
 | `npm run setup` | First-time environment bootstrap (app deps + Python venv) |
 | `npm run dev` | Electron + Vite dev server with HMR |
 | `npm run build` | Build the PyInstaller sidecar, then the Electron app |
-| `npm run build:sidecar` | Build only the Python sidecar (`sidecar/dist/pacesync-sidecar/`) |
+| `npm run build:sidecar` | Build only the Python sidecar (`sidecar/dist/paqestra-sidecar/`) |
 | `npm run build:app` | Build only the Electron main/preload/renderer bundles |
 | `npm run dist` | Build everything and produce the NSIS installer + portable zip |
 | `npm run lint` | ESLint over the app (`--max-warnings 0`) |
@@ -204,7 +204,7 @@ chore(deps): pin pymobiledevice3 to 11.49.0
 
 ## Licensing
 
-Pacesync is **GPL-3.0-or-later** because the core Python dependency
+PAQESTRA is **GPL-3.0-or-later** because the core Python dependency
 (`pymobiledevice3`) is GPL-3.0-or-later.
 
 - Contributed code must be GPL-compatible. Do not paste code from projects with

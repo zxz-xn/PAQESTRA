@@ -37,12 +37,12 @@ export function createTrayController(paths: Paths, log: LogStore): TrayControlle
         log.warn('tray', `could not create tray icon: ${String(error)}`);
         return;
       }
-      tray.setToolTip('Pacesync');
+      tray.setToolTip('PAQESTRA');
       tray.setContextMenu(
         Menu.buildFromTemplate([
-          { label: 'Open Pacesync', click: showWindow },
+          { label: 'Open PAQESTRA', click: showWindow },
           { type: 'separator' },
-          { label: 'Quit Pacesync', click: quit },
+          { label: 'Quit PAQESTRA', click: quit },
         ]),
       );
       tray.on('click', showWindow);

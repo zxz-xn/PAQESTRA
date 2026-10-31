@@ -67,7 +67,7 @@ representative at an online or offline event.
 
 Instances of abusive, harassing, or otherwise unacceptable behavior may be
 reported to the community leaders responsible for enforcement at
-**conduct@pacesync.dev** (placeholder address — see
+**conduct@paqestra.dev** (placeholder address — see
 [SECURITY.md](SECURITY.md#contact-placeholders)). All complaints will be
 reviewed and investigated promptly and fairly.
 
@@ -150,7 +150,7 @@ For answers to common questions about this code of conduct, see the FAQ at
 - 期望行为：尊重不同观点与经验、给出并接受建设性反馈、为自己的错误负责、以社区整体利益为先。
 - 不可接受行为：人身攻击、歧视性言论、骚扰、公开他人隐私信息、以及其他在专业场合明显不当的行为。
 - 举报方式：请勿公开讨论；通过 [SECURITY.md](SECURITY.md) 所述的私密渠道联系维护者
-  （占位邮箱 `conduct@pacesync.dev`，正式发布前会替换为真实地址）。
+  （占位邮箱 `conduct@paqestra.dev`，正式发布前会替换为真实地址）。
 - 处理流程：维护者会尽快、公正地审查并依据上面的四档处理指南（纠正 / 警告 / 临时封禁 / 永久封禁）处理。
 
 参与本项目即表示你同意遵守本行为准则。

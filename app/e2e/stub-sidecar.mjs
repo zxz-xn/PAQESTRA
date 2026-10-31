@@ -1,7 +1,7 @@
 /**
- * Test harness sidecar: implements the Pacesync JSON-RPC contract with
+ * Test harness sidecar: implements the PAQESTRA JSON-RPC contract with
  * synthetic devices and simulated movement. It is used only by Playwright
- * end-to-end tests (`PACESYNC_SIDECAR_PATH` points here); it is never shipped
+ * end-to-end tests (`PAQESTRA_SIDECAR_PATH` points here); it is never shipped
  * in the installer and the production code path always launches the Python
  * sidecar.
  */
@@ -272,7 +272,7 @@ function diagnosticReport() {
   const summary = { ok: 0, warn: 0, error: 0, skipped: 0 };
   for (const item of diagnostics) summary[item.status] += 1;
   const text = [
-    'Pacesync diagnostic report',
+    'PAQESTRA diagnostic report',
     `generated: ${new Date().toISOString()}`,
     '',
     ...diagnostics.map((item) => `[${item.status.toUpperCase()}] ${item.title}: ${item.detail}`),

@@ -18,7 +18,7 @@ import { PageHeader } from '@/components/PageHeader';
 import { RoutePointList } from '@/components/RoutePointList';
 import { SectionCard } from '@/components/SectionCard';
 import { useUndoRedoShortcuts } from '@/hooks/useUndoRedoShortcuts';
-import { getPacesyncApi } from '@/lib/api';
+import { getPaqestraApi } from '@/lib/api';
 import { formatCoordinate, formatDistance } from '@/lib/format';
 import { notifyError, notifyInfo, notifySuccess, notifyWarning } from '@/lib/notify';
 import { navigateTo } from '@/lib/navigation';
@@ -134,7 +134,7 @@ export function MapWorkspacePage(): JSX.Element {
     }
     setSettingLocation(true);
     try {
-      await getPacesyncApi().rpc('location.set', {
+      await getPaqestraApi().rpc('location.set', {
         lat: parsed.value.lat,
         lng: parsed.value.lng,
         ...(activeDevice ? { udid: activeDevice.udid } : {}),
@@ -155,7 +155,7 @@ export function MapWorkspacePage(): JSX.Element {
   const handleClearLocation = async (): Promise<void> => {
     setClearingLocation(true);
     try {
-      await getPacesyncApi().rpc(
+      await getPaqestraApi().rpc(
         'location.clear',
         activeDevice ? { udid: activeDevice.udid } : undefined,
       );

@@ -10,7 +10,7 @@ import { join } from 'node:path';
 export const isWindows = process.platform === 'win32';
 
 export function repoRoot() {
-  return process.env.PACESYNC_REPO_ROOT ?? process.cwd();
+  return process.env.PAQESTRA_REPO_ROOT ?? process.cwd();
 }
 
 export function sidecarVenvPython(root) {
@@ -60,10 +60,10 @@ export function findPython(root) {
     const version = capture(venv, ['--version'], root);
     if (version) return { command: venv, prefix: [], version, venv: true };
   }
-  if (process.env.PACESYNC_PYTHON) {
-    const version = capture(process.env.PACESYNC_PYTHON, ['--version'], root);
-    if (version) return { command: process.env.PACESYNC_PYTHON, prefix: [], version, venv: false };
-    throw new Error(`PACESYNC_PYTHON is set but not executable: ${process.env.PACESYNC_PYTHON}`);
+  if (process.env.PAQESTRA_PYTHON) {
+    const version = capture(process.env.PAQESTRA_PYTHON, ['--version'], root);
+    if (version) return { command: process.env.PAQESTRA_PYTHON, prefix: [], version, venv: false };
+    throw new Error(`PAQESTRA_PYTHON is set but not executable: ${process.env.PAQESTRA_PYTHON}`);
   }
   const candidates = isWindows
     ? [

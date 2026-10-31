@@ -1,13 +1,13 @@
-# Pacesync sidecar
+# PAQESTRA sidecar
 
-Python sidecar for [Pacesync](../README.md): a stdio **JSON-RPC 2.0** service that owns
+Python sidecar for [PAQESTRA](../README.md): a stdio **JSON-RPC 2.0** service that owns
 everything that talks to iOS devices. The Electron main process spawns it with
 `child_process.spawn` and talks to it over `stdin`/`stdout` only — **no local TCP port is
 ever opened**.
 
 The wire contract is specified in [`docs/RPC.md`](../docs/RPC.md); the TypeScript mirror is
 [`app/src/shared/rpc.ts`](../app/src/shared/rpc.ts) and the Python mirror lives in
-`pacesync_sidecar/models.py` + `pacesync_sidecar/errors.py`.
+`paqestra_sidecar/models.py` + `paqestra_sidecar/errors.py`.
 
 ## Responsibilities
 
@@ -38,20 +38,20 @@ The wire contract is specified in [`docs/RPC.md`](../docs/RPC.md); the TypeScrip
 
 ```powershell
 # from sidecar/
-.\.venv\Scripts\python.exe -m pacesync_sidecar --rpc --log-level info
+.\.venv\Scripts\python.exe -m paqestra_sidecar --rpc --log-level info
 # optional explicit data directory (defaults below in order):
-.\.venv\Scripts\python.exe -m pacesync_sidecar --rpc --data-dir "$env:LOCALAPPDATA\Pacesync"
+.\.venv\Scripts\python.exe -m paqestra_sidecar --rpc --data-dir "$env:LOCALAPPDATA\PAQESTRA"
 ```
 
 The first frame written is the `sidecar.ready` notification. The process exits cleanly on
 stdin EOF, `SIGINT`, `SIGTERM` or `SIGBREAK`, best-effort clearing an active simulated
 location first.
 
-Data directory resolution: `--data-dir` → `PACESYNC_DATA_DIR` → `%LOCALAPPDATA%\Pacesync`.
+Data directory resolution: `--data-dir` → `PAQESTRA_DATA_DIR` → `%LOCALAPPDATA%\PAQESTRA`.
 
 ```
-<Pacesync data dir>/
-  pacesync.db            SQLite: settings key/value + favorites
+<PAQESTRA data dir>/
+  paqestra.db            SQLite: settings key/value + favorites
   state.json             simulation crash marker (active/acknowledged/session/udid)
   logs/sidecar.log       rotating log (2 MiB × 3)
   ddi/xcode/...          classic Developer Disk Image cache (iOS ≤ 16)
@@ -59,7 +59,7 @@ Data directory resolution: `--data-dir` → `PACESYNC_DATA_DIR` → `%LOCALAPPDA
 ```
 
 Developer Disk Images are downloaded on demand and cached under the data directory; they
-are never shipped with Pacesync (`pymobiledevice3` keeps its own pairing records in
+are never shipped with PAQESTRA (`pymobiledevice3` keeps its own pairing records in
 `%USERPROFILE%\.pymobiledevice3`).
 
 ## Device support
@@ -70,15 +70,15 @@ are never shipped with Pacesync (`pymobiledevice3` keeps its own pairing records
 | 17.0–17.3 | DVT `LocationSimulation` over RSD | trusted, Developer Mode, **Windows: tunneld running as administrator** (`E_TUNNEL_NOT_SUPPORTED` otherwise) |
 | 17.4+, 18 | DVT `LocationSimulation` over a no-root userspace RSD tunnel | trusted, Developer Mode |
 
-Other iOS majors return `E_IOS_UNSUPPORTED`. Pacesync never tries to elevate itself.
+Other iOS majors return `E_IOS_UNSUPPORTED`. PAQESTRA never tries to elevate itself.
 
 ## Tests and lint
 
 ```powershell
 cd sidecar
 .\.venv\Scripts\python.exe -m pytest -q
-.\.venv\Scripts\ruff.exe check pacesync_sidecar tests build.py
-.\.venv\Scripts\ruff.exe format --check pacesync_sidecar tests build.py
+.\.venv\Scripts\ruff.exe check paqestra_sidecar tests build.py
+.\.venv\Scripts\ruff.exe format --check paqestra_sidecar tests build.py
 ```
 
 Tests use in-memory fake device backends and fake location transports; **no iPhone or
@@ -93,7 +93,7 @@ cd sidecar
 .\.venv\Scripts\python.exe build.py --skip-existing
 ```
 
-The output is `sidecar/dist/pacesync-sidecar/pacesync-sidecar.exe` (PyInstaller onedir,
+The output is `sidecar/dist/paqestra-sidecar/paqestra-sidecar.exe` (PyInstaller onedir,
 bundling all `pymobiledevice3` data with `--collect-all`). The build requires
 `pyinstaller` to be installed in the same environment.
 

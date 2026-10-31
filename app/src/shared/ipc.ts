@@ -33,14 +33,14 @@ export interface LogExportResult {
   path: string | null;
 }
 
-export interface PacesyncApi {
+export interface PaqestraApi {
   /** Static build/runtime information for the About and Settings pages. */
   readonly app: {
     getInfo(): Promise<AppInfo>;
     quit(): void;
     relaunch(): void;
     openExternal(url: string): Promise<void>;
-    /** Opens a directory inside the Pacesync data directory in the OS file manager. */
+    /** Opens a directory inside the PAQESTRA data directory in the OS file manager. */
     openPath(path: string): Promise<void>;
   };
 
@@ -107,6 +107,6 @@ export interface PacesyncApi {
 
 declare global {
   interface Window {
-    pacesync: PacesyncApi;
+    paqestra: PaqestraApi;
   }
 }

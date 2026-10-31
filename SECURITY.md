@@ -10,7 +10,7 @@ not maintained.
 | 1.0.x | :white_check_mark: | Current stable line (Windows x64) |
 | < 1.0 | :x: | Pre-release builds, do not use |
 
-Pacesync currently ships only for Windows 10/11 x64. There is no signing
+PAQESTRA currently ships only for Windows 10/11 x64. There is no signing
 certificate for v1.0; verify downloads against the published `sha256.txt` and
 the digest shown on the GitHub Release page.
 
@@ -22,11 +22,11 @@ Preferred channel: GitHub **private vulnerability reporting / Security
 Advisories** on the project repository
 (`Security` tab → `Report a vulnerability`).
 
-Fallback: e-mail **security@pacesync.dev**.
+Fallback: e-mail **security@paqestra.dev**.
 
 For a valid report, please include:
 
-- Pacesync version and Windows version (`winver`).
+- PAQESTRA version and Windows version (`winver`).
 - iOS version and device model, if the issue involves a device.
 - Reproduction steps, expected vs. actual behavior.
 - Relevant log excerpts from the Logs page export — **review them before sending**:
@@ -54,12 +54,12 @@ to ship a fix before any public disclosure.
 
 In scope:
 
-- The Electron main process, preload bridge and renderer of Pacesync.
+- The Electron main process, preload bridge and renderer of PAQESTRA.
 - The Python sidecar (`sidecar/`): JSON-RPC handling, path/argument validation,
   route engine, log redaction, data directory handling.
 - The build and release pipeline: GitHub Actions workflows, PyInstaller
   packaging, electron-builder configuration, checksum generation.
-- Dependency vulnerabilities that are exploitable through Pacesync's code paths.
+- Dependency vulnerabilities that are exploitable through PAQESTRA's code paths.
 
 Out of scope:
 
@@ -73,11 +73,11 @@ Out of scope:
 - Missing hardening measures that have no demonstrated impact (e.g. absent
   binary signature, which is documented).
 - The optional map tile providers and GitHub update check, except where
-  Pacesync's own code handles their responses unsafely.
+  PAQESTRA's own code handles their responses unsafely.
 
 ## Security design notes
 
-Pacesync is a local desktop tool. It does not expose a network service: the
+PAQESTRA is a local desktop tool. It does not expose a network service: the
 Electron main process talks to the Python sidecar over **stdio JSON-RPC only** —
 no local TCP port is opened. The renderer runs with `contextIsolation: true`,
 `nodeIntegration: false` and `sandbox: true`, receives a narrow whitelisted
@@ -87,7 +87,7 @@ logs and diagnostics are redacted (UDID → last 4 characters). Details are in
 
 ## Contact placeholders
 
-`security@pacesync.dev` and `conduct@pacesync.dev` are **placeholder addresses**
+`security@paqestra.dev` and `conduct@paqestra.dev` are **placeholder addresses**
 used by the pre-1.0 repository. They must be replaced with monitored real
 addresses before the public release is published. Until then, the GitHub private
 reporting channel above is the authoritative contact method.

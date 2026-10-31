@@ -10,7 +10,7 @@ Item order is fixed by docs/RPC.md and is part of the renderer contract:
 6. ``ddi``              - Developer Disk Image (required on iOS 16)
 7. ``tunnel``           - RSD tunnel (iOS 17+)
 8. ``location_service`` - location simulation service reachability
-9. ``data_dir``         - Pacesync data directory writability
+9. ``data_dir``         - PAQESTRA data directory writability
 
 Every string in the report is redacted through the secret registry, so UDIDs
 only ever appear as ``***abcd``. The report never changes device state.
@@ -395,7 +395,7 @@ class Diagnostics:
                 "ddi",
                 "error",
                 "Developer Disk Image is not mounted",
-                advice="Connect the device so Pacesync can download and mount it.",
+                advice="Connect the device so PAQESTRA can download and mount it.",
                 facts=facts,
             )
         return self._item(
@@ -500,7 +500,7 @@ class Diagnostics:
         dirty: dict[str, Any],
     ) -> str:
         lines = [
-            "Pacesync diagnostic report",
+            "PAQESTRA diagnostic report",
             f"Generated: {generated_at}",
             f"Platform: {platform.system()} {platform.release()} ({platform.machine()})",
             f"Sidecar version: {self._version}",
@@ -570,7 +570,7 @@ class Diagnostics:
         if status == "ok":
             return ""
         if status == "warn":
-            return "Run Connect so Pacesync can prepare the Developer Disk Image and channel."
+            return "Run Connect so PAQESTRA can prepare the Developer Disk Image and channel."
         if status == "error":
             return (
                 "Reconnect the device and retry. If it keeps failing, export this report for "

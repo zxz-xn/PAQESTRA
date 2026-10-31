@@ -1,16 +1,16 @@
 {
-  "name": "pacesync",
+  "name": "paqestra",
   "version": "1.0.0",
   "private": true,
-  "description": "Pacesync — open-source iPhone location simulation and route debugging for Windows",
+  "description": "PAQESTRA — Run with your own rhythm. Open-source iPhone location simulation and route debugging for Windows.",
   "license": "GPL-3.0-or-later",
   "author": {
-    "name": "Pacesync contributors"
+    "name": "PAQESTRA contributors"
   },
-  "homepage": "https://github.com/pacesync/pacesync",
+  "homepage": "https://github.com/paqestra/paqestra",
   "repository": {
     "type": "git",
-    "url": "https://github.com/pacesync/pacesync.git"
+    "url": "https://github.com/paqestra/paqestra.git"
   },
   "engines": {
     "node": ">=20.19.0"

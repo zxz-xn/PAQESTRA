@@ -16,12 +16,12 @@ from typing import Any
 
 import pytest
 
-from pacesync_sidecar.devices import DeviceBackend, TunnelHandle
-from pacesync_sidecar.diagnostics import Diagnostics
-from pacesync_sidecar.models import AppSettings, DeviceInfo, DeviceModel, DeviceStatus
-from pacesync_sidecar.route_engine import RouteEngine
-from pacesync_sidecar.rpc import RpcOutput, RpcServer, SidecarService
-from pacesync_sidecar.storage import Storage
+from paqestra_sidecar.devices import DeviceBackend, TunnelHandle
+from paqestra_sidecar.diagnostics import Diagnostics
+from paqestra_sidecar.models import AppSettings, DeviceInfo, DeviceModel, DeviceStatus
+from paqestra_sidecar.route_engine import RouteEngine
+from paqestra_sidecar.rpc import RpcOutput, RpcServer, SidecarService
+from paqestra_sidecar.storage import Storage
 
 
 def run(coro: Any) -> Any:

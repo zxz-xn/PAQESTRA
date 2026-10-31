@@ -8,9 +8,9 @@ import math
 import pytest
 
 from conftest import FakeChannel, FakeClock, FakeHooks, run
-from pacesync_sidecar.errors import AppError
-from pacesync_sidecar.models import LatLng
-from pacesync_sidecar.route_engine import (
+from paqestra_sidecar.errors import AppError
+from paqestra_sidecar.models import LatLng
+from paqestra_sidecar.route_engine import (
     EARTH_RADIUS_M,
     RouteEngine,
     RouteGeometry,

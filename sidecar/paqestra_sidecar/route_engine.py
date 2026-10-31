@@ -553,7 +553,7 @@ class RouteEngine:
             return
         if self._task is not None and not self._task.done():
             return
-        self._task = asyncio.create_task(self._run(), name="pacesync-sim-tick")
+        self._task = asyncio.create_task(self._run(), name="paqestra-sim-tick")
 
     async def _cancel_task(self) -> None:
         task = self._task

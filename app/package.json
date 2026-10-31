@@ -1,12 +1,12 @@
 {
-  "name": "pacesync-app",
-  "productName": "Pacesync",
+  "name": "paqestra-app",
+  "productName": "PAQESTRA",
   "version": "1.0.0",
   "private": true,
-  "description": "Pacesync desktop application (Electron + React)",
+  "description": "PAQESTRA — Run with your own rhythm. Desktop location simulation and route debugging for iPhone (Electron + React).",
   "license": "GPL-3.0-or-later",
   "author": {
-    "name": "Pacesync contributors"
+    "name": "PAQESTRA contributors"
   },
   "main": "./out/main/index.js",
   "scripts": {

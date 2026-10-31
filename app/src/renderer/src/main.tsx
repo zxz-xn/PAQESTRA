@@ -12,7 +12,7 @@ initI18n();
 
 const container = document.getElementById('root');
 if (!container) {
-  throw new Error('Pacesync renderer root element is missing');
+  throw new Error('PAQESTRA renderer root element is missing');
 }
 
 ReactDOM.createRoot(container).render(

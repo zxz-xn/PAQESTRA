@@ -3,13 +3,13 @@ requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "pacesync-sidecar"
+name = "paqestra-sidecar"
 version = "1.0.0"
-description = "Pacesync Python sidecar: stdio JSON-RPC service for iOS device discovery, Developer Disk Image preparation, RSD tunnels and location simulation."
+description = "PAQESTRA Python sidecar: stdio JSON-RPC service for iOS device discovery, Developer Disk Image preparation, RSD tunnels and location simulation."
 readme = "README.md"
 requires-python = ">=3.10"
 license = { text = "GPL-3.0-or-later" }
-authors = [{ name = "Pacesync contributors" }]
+authors = [{ name = "PAQESTRA contributors" }]
 keywords = ["ios", "location", "simulation", "json-rpc", "sidecar"]
 dependencies = ["pymobiledevice3==11.49.0"]
 classifiers = [
@@ -33,10 +33,10 @@ dev = [
 ]
 
 [project.scripts]
-pacesync-sidecar = "pacesync_sidecar.__main__:main"
+paqestra-sidecar = "paqestra_sidecar.__main__:main"
 
 [tool.setuptools]
-packages = ["pacesync_sidecar"]
+packages = ["paqestra_sidecar"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
@@ -46,7 +46,7 @@ addopts = "-ra"
 [tool.ruff]
 line-length = 100
 target-version = "py310"
-src = ["pacesync_sidecar", "tests"]
+src = ["paqestra_sidecar", "tests"]
 exclude = [".venv", "build", "dist"]
 
 [tool.ruff.lint]
@@ -59,7 +59,7 @@ ignore = [
 ]
 
 [tool.ruff.lint.isort]
-known-first-party = ["pacesync_sidecar"]
+known-first-party = ["paqestra_sidecar"]
 
 [tool.ruff.format]
 quote-style = "double"

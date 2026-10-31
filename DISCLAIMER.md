@@ -1,24 +1,24 @@
 # Disclaimer / 免责声明
 
-> Pacesync is an independent, open-source developer tool. It is **not affiliated
+> PAQESTRA is an independent, open-source developer tool. It is **not affiliated
 > with, endorsed by, or sponsored by Apple Inc.** "iPhone", "iOS", "Apple" and
-> related marks are trademarks of Apple Inc. Pacesync is not a replacement for
+> related marks are trademarks of Apple Inc. PAQESTRA is not a replacement for
 > any commercial product and contains no third-party proprietary code, assets or
 > service endpoints.
 >
-> Pacesync 是独立的开源开发工具，**与 Apple Inc. 无任何关联**，未获得 Apple 的
+> PAQESTRA 是独立的开源开发工具，**与 Apple Inc. 无任何关联**，未获得 Apple 的
 > 认可、赞助或授权。“iPhone”“iOS”“Apple” 等名称与标识是 Apple Inc. 的商标。
 > 本项目不是任何商业产品的替代品，且不包含任何第三方闭源代码、资源或服务端接口。
 
 ## 1. Intended use / 使用范围
 
-**EN.** Pacesync simulates a GPS location on an iPhone for development and
+**EN.** PAQESTRA simulates a GPS location on an iPhone for development and
 testing. Use it **only on devices that you own or are explicitly authorized to
 test**, and only for legitimate development, QA, automation, or research
 purposes. You are responsible for complying with all applicable laws, contracts,
 school/workplace rules and platform terms of service.
 
-**中文.** Pacesync 用于在 iPhone 上模拟 GPS 位置，以支持开发与测试。请**仅在你拥有
+**中文.** PAQESTRA 用于在 iPhone 上模拟 GPS 位置，以支持开发与测试。请**仅在你拥有
 或获得明确授权的设备上**使用，且仅用于合法的开发、测试、自动化或研究目的。你需自行
 确保使用行为符合适用法律、合同、学校/单位规章及平台服务条款。
 
@@ -72,39 +72,39 @@ re-acceptance.
 
 ## 4. No warranty and limitation of liability / 无担保与责任限制
 
-**EN.** Pacesync is distributed under the GNU General Public License v3.0 or
+**EN.** PAQESTRA is distributed under the GNU General Public License v3.0 or
 later, **without any warranty**, to the extent permitted by applicable law. See
 [LICENSE](LICENSE) for the binding terms. The authors and contributors are not
 liable for account bans, device instability, data loss, disciplinary action,
 legal liability or any other damage arising from the use or misuse of this
 software.
 
-**中文.** Pacesync 以 GNU General Public License v3.0 or later 分发，在适用法律允许的
+**中文.** PAQESTRA 以 GNU General Public License v3.0 or later 分发，在适用法律允许的
 最大范围内**不提供任何担保**，具体条款以 [LICENSE](LICENSE) 为准。作者与贡献者不对因
 使用或滥用本软件导致的账号封禁、设备异常、数据丢失、纪律处分、法律责任或其他任何损害
 承担责任。
 
 ## 5. Apple services and device images / Apple 服务与设备镜像
 
-**EN.** Pacesync does not bundle, distribute or host Apple Developer Disk Images
+**EN.** PAQESTRA does not bundle, distribute or host Apple Developer Disk Images
 (DDI), Apple fonts, Apple icons or any other Apple assets. Supporting software is
 obtained at runtime through public, open-source tooling and official channels.
 You must comply with Apple's terms when using your device and developer
 resources. Enabling the iOS developer mode and mounting developer disk images
 changes device state; understand the implications before proceeding.
 
-**中文.** Pacesync 不分发、不内置也不托管 Apple Developer Disk Image（DDI）、Apple
+**中文.** PAQESTRA 不分发、不内置也不托管 Apple Developer Disk Image（DDI）、Apple
 字体、Apple 图标或其他 Apple 素材。相关支持文件在运行时通过公开的开源工具和官方渠道
 获取。使用设备与开发者资源时，你必须遵守 Apple 的条款。开启 iOS 开发者模式、挂载开发者
 磁盘镜像会改变设备状态，请先了解相关影响。
 
 ## 6. No telemetry / 无遥测
 
-**EN.** Pacesync has no telemetry, analytics, user accounts, licensing or payment
+**EN.** PAQESTRA has no telemetry, analytics, user accounts, licensing or payment
 features. It never phones home except for the optional GitHub Releases update
 check and the map tile downloads required by the map view you enabled.
 
-**中文.** Pacesync 不含遥测、统计、账号、卡密或付费功能。除可选的 GitHub Releases
+**中文.** PAQESTRA 不含遥测、统计、账号、卡密或付费功能。除可选的 GitHub Releases
 更新检查和你所选地图服务所需的瓦片请求外，不会向任何服务器发送数据。
 
 ---

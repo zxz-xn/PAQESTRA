@@ -6,9 +6,9 @@ from pathlib import Path
 
 import pytest
 
-from pacesync_sidecar.errors import AppError
-from pacesync_sidecar.models import AppSettings, FavoriteSaveParams, LatLng
-from pacesync_sidecar.storage import (
+from paqestra_sidecar.errors import AppError
+from paqestra_sidecar.models import AppSettings, FavoriteSaveParams, LatLng
+from paqestra_sidecar.storage import (
     DB_FILE_NAME,
     STATE_FILE_NAME,
     Storage,
@@ -21,12 +21,12 @@ def test_default_data_dir_uses_localappdata(
     monkeypatch: pytest.MonkeyPatch, tmp_path: Path
 ) -> None:
     monkeypatch.setenv("LOCALAPPDATA", str(tmp_path))
-    assert default_data_dir() == tmp_path / "Pacesync"
+    assert default_data_dir() == tmp_path / "PAQESTRA"
 
 
 def test_default_data_dir_without_localappdata(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.delenv("LOCALAPPDATA", raising=False)
-    assert default_data_dir().name == "Pacesync"
+    assert default_data_dir().name == "PAQESTRA"
 
 
 def test_initialize_creates_database(storage: Storage) -> None:

@@ -34,10 +34,10 @@ const DEV_CSP = [
 
 function cspPlugin(): Plugin {
   return {
-    name: 'pacesync-csp',
+    name: 'paqestra-csp',
     transformIndexHtml(html, ctx) {
       const policy = ctx.server ? DEV_CSP : PROD_CSP;
-      return html.replace('%PACESYNC_CSP%', policy);
+      return html.replace('%PAQESTRA_CSP%', policy);
     },
   };
 }

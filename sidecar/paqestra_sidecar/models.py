@@ -1,9 +1,9 @@
-"""Domain models and schema validation for the Pacesync RPC contract.
+"""Domain models and schema validation for the PAQESTRA RPC contract.
 
 Every type here mirrors the TypeScript declarations in
 ``app/src/shared/types.ts``. All request parameters are validated in this
 module before any business logic runs; invalid types/ranges raise
-:class:`~pacesync_sidecar.errors.InvalidParamsError`, which the RPC layer maps
+:class:`~paqestra_sidecar.errors.InvalidParamsError`, which the RPC layer maps
 to JSON-RPC ``-32602``.
 """
 

@@ -8,8 +8,8 @@ from typing import Any
 import pytest
 
 from conftest import FakeLockdown, run
-from pacesync_sidecar.errors import AppError
-from pacesync_sidecar.location import (
+from paqestra_sidecar.errors import AppError
+from paqestra_sidecar.location import (
     LEGACY_CMD_CLEAR,
     LEGACY_CMD_SET,
     LEGACY_SERVICE_NAME,

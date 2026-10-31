@@ -6,7 +6,7 @@ import type { RoutePoints, SimProgress, SimStatus, SimState } from '@shared/type
 import { toAppErrorPayload } from '@shared/errors';
 import type { AppErrorPayload } from '@shared/errors';
 
-import { getPacesyncApi, hasPacesyncApi } from '@/lib/api';
+import { getPaqestraApi, hasPaqestraApi } from '@/lib/api';
 
 const IDLE_STATUS: SimStatus = { state: 'idle', sessionId: null, deviceUdid: null, progress: null };
 
@@ -50,10 +50,10 @@ export const useSimStore = create<SimStateStore>()((set, get) => ({
   lastError: null,
 
   async start(options) {
-    if (!hasPacesyncApi()) throw new Error('Desktop bridge unavailable');
+    if (!hasPaqestraApi()) throw new Error('Desktop bridge unavailable');
     set({ starting: true, lastError: null, lastStopCleared: null });
     try {
-      const result = await getPacesyncApi().rpc('sim.start', {
+      const result = await getPaqestraApi().rpc('sim.start', {
         points: options.points,
         speedMps: options.speedMps,
         loop: options.loop,
@@ -79,10 +79,10 @@ export const useSimStore = create<SimStateStore>()((set, get) => ({
   },
 
   async pause() {
-    if (!hasPacesyncApi()) return;
+    if (!hasPaqestraApi()) return;
     set({ pausing: true });
     try {
-      const status = await getPacesyncApi().rpc('sim.pause');
+      const status = await getPaqestraApi().rpc('sim.pause');
       set({ status, progress: status.progress ?? get().progress });
     } catch (error) {
       set({ lastError: toAppErrorPayload(error) });
@@ -93,10 +93,10 @@ export const useSimStore = create<SimStateStore>()((set, get) => ({
   },
 
   async resume() {
-    if (!hasPacesyncApi()) return;
+    if (!hasPaqestraApi()) return;
     set({ resuming: true });
     try {
-      const status = await getPacesyncApi().rpc('sim.resume');
+      const status = await getPaqestraApi().rpc('sim.resume');
       set({ status, progress: status.progress ?? get().progress });
     } catch (error) {
       set({ lastError: toAppErrorPayload(error) });
@@ -107,10 +107,10 @@ export const useSimStore = create<SimStateStore>()((set, get) => ({
   },
 
   async stop() {
-    if (!hasPacesyncApi()) return;
+    if (!hasPaqestraApi()) return;
     set({ stopping: true, lastError: null });
     try {
-      const status = await getPacesyncApi().rpc('sim.stop', { clear: true });
+      const status = await getPaqestraApi().rpc('sim.stop', { clear: true });
       set({
         status,
         progress: status.state === 'idle' ? null : (status.progress ?? get().progress),
@@ -125,9 +125,9 @@ export const useSimStore = create<SimStateStore>()((set, get) => ({
   },
 
   async refresh() {
-    if (!hasPacesyncApi()) return;
+    if (!hasPaqestraApi()) return;
     try {
-      const status = await getPacesyncApi().rpc('sim.status');
+      const status = await getPaqestraApi().rpc('sim.status');
       set({ status, progress: status.progress });
     } catch (error) {
       set({ lastError: toAppErrorPayload(error) });
@@ -156,8 +156,8 @@ export const useSimStore = create<SimStateStore>()((set, get) => ({
     if (current === 'idle') return;
     set({ stopping: true, lastStopCleared: false });
     try {
-      if (hasPacesyncApi()) {
-        await getPacesyncApi().rpc('sim.stop', { clear: true });
+      if (hasPaqestraApi()) {
+        await getPaqestraApi().rpc('sim.stop', { clear: true });
       }
     } catch {
       // The device is already gone; the sidecar still guarantees a best-effort clear.

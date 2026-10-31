@@ -93,11 +93,11 @@ jobs:
       - name: Sidecar executable smoke test
         shell: pwsh
         run: |
-          $exe = "sidecar/dist/pacesync-sidecar/pacesync-sidecar.exe"
+          $exe = "sidecar/dist/paqestra-sidecar/paqestra-sidecar.exe"
           if (-not (Test-Path $exe)) { throw "Sidecar executable is missing: $exe" }
           & $exe --version
           if ($LASTEXITCODE -ne 0) { throw "sidecar --version failed with exit code $LASTEXITCODE" }
-          $dataDir = Join-Path $env:RUNNER_TEMP "pacesync-release-smoke"
+          $dataDir = Join-Path $env:RUNNER_TEMP "paqestra-release-smoke"
           $frames = @('{"jsonrpc":"2.0","id":1,"method":"app.ping"}') |
             & $exe --rpc --data-dir $dataDir --log-level error
           if (-not ($frames -match '"method":"sidecar.ready"')) { throw "sidecar.ready was not emitted by the frozen sidecar" }
@@ -123,15 +123,15 @@ jobs:
           if (-not $section) { $section = "See CHANGELOG.md for the full list of changes." }
 
           $header = @"
-          # Pacesync $version
+          # PAQESTRA $version
 
-          Pacesync is an open-source Windows tool for simulating an iPhone's location and
+          PAQESTRA is an open-source Windows tool for simulating an iPhone's location and
           debugging routes on your own or explicitly authorized devices. It is an
           independent project, not affiliated with Apple Inc.
 
           **Downloads**
-          - ``Pacesync-Setup-$version.exe`` — per-user installer, no administrator required
-          - ``Pacesync-$version-portable.zip`` — extract and run
+          - ``PAQESTRA-Setup-$version.exe`` — per-user installer, no administrator required
+          - ``PAQESTRA-$version-portable.zip`` — extract and run
           - ``sha256.txt`` — verify your download with ``Get-FileHash``
 
           The build is **not code signed**; Windows SmartScreen may warn. Verify the SHA-256
@@ -141,7 +141,7 @@ jobs:
 
           ## 中文说明
 
-          Pacesync 是开源的 Windows iPhone 定位模拟与路线调试工具，仅用于你拥有或获得明确
+          PAQESTRA 是开源的 Windows iPhone 定位模拟与路线调试工具，仅用于你拥有或获得明确
           授权的设备上的开发与测试，与 Apple Inc. 无关联。**严禁用于校园跑代跑、伪造运动
           数据、刷成绩、考试作弊或其他违规用途。**
 
@@ -160,14 +160,14 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ steps.version.outputs.tag }}
-          name: Pacesync ${{ steps.version.outputs.version }}
+          name: PAQESTRA ${{ steps.version.outputs.version }}
           body_path: release-notes.md
           draft: false
           prerelease: false
           fail_on_unmatched_files: true
           files: |
-            app/dist/Pacesync-Setup-*.exe
-            app/dist/Pacesync-*-portable.zip
+            app/dist/PAQESTRA-Setup-*.exe
+            app/dist/PAQESTRA-*-portable.zip
             app/dist/sha256.txt
             CHANGELOG.md
 
@@ -175,11 +175,11 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: pacesync-${{ steps.version.outputs.version }}-windows
+          name: paqestra-${{ steps.version.outputs.version }}-windows
           if-no-files-found: ignore
           retention-days: 14
           path: |
-            app/dist/Pacesync-Setup-*.exe
-            app/dist/Pacesync-*-portable.zip
+            app/dist/PAQESTRA-Setup-*.exe
+            app/dist/PAQESTRA-*-portable.zip
             app/dist/sha256.txt
             release-notes.md

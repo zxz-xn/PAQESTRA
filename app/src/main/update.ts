@@ -2,8 +2,8 @@ import { net } from 'electron';
 import { AppError } from '@shared/errors';
 import type { UpdateCheckResult } from '@shared/types';
 
-const RELEASES_URL = 'https://api.github.com/repos/pacesync/pacesync/releases/latest';
-const RELEASE_PAGE = 'https://github.com/pacesync/pacesync/releases/latest';
+const RELEASES_URL = 'https://api.github.com/repos/paqestra/paqestra/releases/latest';
+const RELEASE_PAGE = 'https://github.com/paqestra/paqestra/releases/latest';
 const CACHE_TTL_MS = 6 * 60 * 60 * 1000;
 const REQUEST_TIMEOUT_MS = 10_000;
 
@@ -71,7 +71,7 @@ export class UpdateService {
         method: 'GET',
         headers: {
           Accept: 'application/vnd.github+json',
-          'User-Agent': `Pacesync/${this.currentVersion}`,
+          'User-Agent': `PAQESTRA/${this.currentVersion}`,
           'X-GitHub-Api-Version': '2022-11-28',
         },
         signal: controller.signal,
@@ -86,7 +86,7 @@ export class UpdateService {
         releaseUrl: null,
         checkedAt,
         message:
-          'Could not reach github.com to check for updates. Pacesync works offline; retry later or visit the release page manually.',
+          'Could not reach github.com to check for updates. PAQESTRA works offline; retry later or visit the release page manually.',
       };
       this.cached = { result, at: Date.now() };
       return result;
@@ -136,8 +136,8 @@ export class UpdateService {
       releaseUrl,
       checkedAt,
       message: newer
-        ? `Pacesync ${tag.replace(/^v/, '')} is available. Open the release page to download it.`
-        : 'You are running the latest published Pacesync version.',
+        ? `PAQESTRA ${tag.replace(/^v/, '')} is available. Open the release page to download it.`
+        : 'You are running the latest published PAQESTRA version.',
     };
     this.log.info(
       'update',

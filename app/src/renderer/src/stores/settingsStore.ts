@@ -5,7 +5,7 @@ import { create } from 'zustand';
 import type { AppSettings } from '@shared/types';
 import { toAppErrorPayload } from '@shared/errors';
 
-import { getPacesyncApi, hasPacesyncApi } from '@/lib/api';
+import { getPaqestraApi, hasPaqestraApi } from '@/lib/api';
 
 interface SettingsState {
   settings: AppSettings | null;
@@ -23,10 +23,10 @@ export const useSettingsStore = create<SettingsState>()((set) => ({
   error: null,
 
   async load() {
-    if (!hasPacesyncApi()) return;
+    if (!hasPaqestraApi()) return;
     set({ loading: true, error: null });
     try {
-      const settings = await getPacesyncApi().settings.get();
+      const settings = await getPaqestraApi().settings.get();
       set({ settings });
     } catch (error) {
       set({ error: toAppErrorPayload(error).message });
@@ -37,10 +37,10 @@ export const useSettingsStore = create<SettingsState>()((set) => ({
   },
 
   async update(patch) {
-    if (!hasPacesyncApi()) throw new Error('Desktop bridge unavailable');
+    if (!hasPaqestraApi()) throw new Error('Desktop bridge unavailable');
     set({ saving: true, error: null });
     try {
-      const settings = await getPacesyncApi().settings.update(patch);
+      const settings = await getPaqestraApi().settings.update(patch);
       set({ settings });
       return settings;
     } catch (error) {

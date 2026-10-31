@@ -10,10 +10,10 @@ from typing import Any
 import pytest
 
 from conftest import FakeManager, make_device_info, run
-from pacesync_sidecar.errors import AppError, InvalidParamsError, JsonRpcError
-from pacesync_sidecar.logging_setup import get_logger, setup_logging, tail
-from pacesync_sidecar.models import DeviceStatus, LatLng, TunnelStatus
-from pacesync_sidecar.rpc import (
+from paqestra_sidecar.errors import AppError, InvalidParamsError, JsonRpcError
+from paqestra_sidecar.logging_setup import get_logger, setup_logging, tail
+from paqestra_sidecar.models import DeviceStatus, LatLng, TunnelStatus
+from paqestra_sidecar.rpc import (
     MAX_FRAME_BYTES,
     FrameTooLargeError,
     RpcOutput,
@@ -296,7 +296,7 @@ def test_app_ping_shape(bundle: Any) -> None:
 
 def test_app_info_shape(bundle: Any) -> None:
     result = call(bundle, "app.info")
-    assert result["name"] == "Pacesync Sidecar"
+    assert result["name"] == "PAQESTRA Sidecar"
     assert result["sidecarVersion"] == "1.0.0"
     assert result["isPackaged"] is False
     assert result["commit"] is None
@@ -310,11 +310,11 @@ def test_device_list_shape(bundle: Any) -> None:
 
 
 def test_device_list_service_unavailable(tmp_path: Path) -> None:
-    from pacesync_sidecar.diagnostics import Diagnostics
-    from pacesync_sidecar.models import AppSettings
-    from pacesync_sidecar.route_engine import RouteEngine
-    from pacesync_sidecar.rpc import SidecarService
-    from pacesync_sidecar.storage import Storage
+    from paqestra_sidecar.diagnostics import Diagnostics
+    from paqestra_sidecar.models import AppSettings
+    from paqestra_sidecar.route_engine import RouteEngine
+    from paqestra_sidecar.rpc import SidecarService
+    from paqestra_sidecar.storage import Storage
 
     store = Storage(tmp_path / "data")
     store.initialize()
@@ -456,11 +456,11 @@ def test_location_set_and_clear(bundle: Any) -> None:
 
 
 def test_location_clear_without_session_returns_false(tmp_path: Path) -> None:
-    from pacesync_sidecar.diagnostics import Diagnostics
-    from pacesync_sidecar.models import AppSettings
-    from pacesync_sidecar.route_engine import RouteEngine
-    from pacesync_sidecar.rpc import SidecarService
-    from pacesync_sidecar.storage import Storage
+    from paqestra_sidecar.diagnostics import Diagnostics
+    from paqestra_sidecar.models import AppSettings
+    from paqestra_sidecar.route_engine import RouteEngine
+    from paqestra_sidecar.rpc import SidecarService
+    from paqestra_sidecar.storage import Storage
 
     store = Storage(tmp_path / "d")
     store.initialize()
@@ -562,7 +562,7 @@ def test_diagnostics_report_shape(bundle: Any) -> None:
         "location_service",
         "data_dir",
     ]
-    assert report["text"].startswith("Pacesync diagnostic report")
+    assert report["text"].startswith("PAQESTRA diagnostic report")
     assert report["sidecarVersion"] == "1.0.0"
     assert report["summary"]["ok"] >= 1
 
@@ -610,11 +610,11 @@ def test_error_event_shape(bundle: Any) -> None:
 
 
 def test_dirty_event_payload_redacts_udid(tmp_path: Path) -> None:
-    from pacesync_sidecar.diagnostics import Diagnostics
-    from pacesync_sidecar.models import AppSettings
-    from pacesync_sidecar.route_engine import RouteEngine
-    from pacesync_sidecar.rpc import SidecarService
-    from pacesync_sidecar.storage import Storage
+    from paqestra_sidecar.diagnostics import Diagnostics
+    from paqestra_sidecar.models import AppSettings
+    from paqestra_sidecar.route_engine import RouteEngine
+    from paqestra_sidecar.rpc import SidecarService
+    from paqestra_sidecar.storage import Storage
 
     store = Storage(tmp_path / "d")
     store.initialize()

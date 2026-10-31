@@ -8,16 +8,16 @@ import { expect, test, _electron as electron } from '@playwright/test';
  * the real PyInstaller sidecar, so it proves the packaged resource layout,
  * preload path and sidecar wiring. Skipped when the app has not been packaged.
  */
-const packagedExe = join(__dirname, '..', 'dist', 'win-unpacked', 'Pacesync.exe');
+const packagedExe = join(__dirname, '..', 'dist', 'win-unpacked', 'PAQESTRA.exe');
 
 test('packaged build starts, shows diagnostics and reports its real sidecar', async () => {
   test.skip(!existsSync(packagedExe), 'Run `npm --prefix app run dist` before this test.');
 
-  const dataDir = mkdtempSync(join(tmpdir(), 'pacesync-packaged-'));
-  const env: Record<string, string | undefined> = { ...process.env, PACESYNC_DATA_DIR: dataDir };
+  const dataDir = mkdtempSync(join(tmpdir(), 'paqestra-packaged-'));
+  const env: Record<string, string | undefined> = { ...process.env, PAQESTRA_DATA_DIR: dataDir };
   delete env.ELECTRON_RUN_AS_NODE;
-  delete env.PACESYNC_SIDECAR_PATH;
-  delete env.PACESYNC_PYTHON;
+  delete env.PAQESTRA_SIDECAR_PATH;
+  delete env.PAQESTRA_PYTHON;
 
   const app = await electron.launch({ executablePath: packagedExe, args: [], env });
   try {

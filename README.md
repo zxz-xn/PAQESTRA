@@ -1,4 +1,6 @@
-# Pacesync
+# PAQESTRA
+
+**Run with your own rhythm.**
 
 **Open-source iPhone location simulation and route debugging for Windows.**
 
@@ -8,12 +10,12 @@ USB, with a proper diagnostics chain, route editing, JSON/GPX/TXT import/export
 and a bilingual UI.
 
 [![License: GPL-3.0-or-later](https://img.shields.io/badge/license-GPL--3.0--or--later-blue.svg)](LICENSE)
-[![CI](https://github.com/pacesync/pacesync/actions/workflows/ci.yml/badge.svg)](https://github.com/pacesync/pacesync/actions/workflows/ci.yml)
+[![CI](https://github.com/paqestra/paqestra/actions/workflows/ci.yml/badge.svg)](https://github.com/paqestra/paqestra/actions/workflows/ci.yml)
 ![Platform: Windows 10/11 x64](https://img.shields.io/badge/platform-Windows%2010%2F11%20x64-0078D4)
-[![Latest release](https://img.shields.io/github/v/release/pacesync/pacesync)](https://github.com/pacesync/pacesync/releases)
+[![Latest release](https://img.shields.io/github/v/release/paqestra/paqestra)](https://github.com/paqestra/paqestra/releases)
 
 > [!WARNING]
-> **Pacesync is an unofficial project and is not affiliated with, endorsed by or
+> **PAQESTRA is an unofficial project and is not affiliated with, endorsed by or
 > sponsored by Apple Inc.** Use it only on devices you own or are explicitly
 > authorized to test, and only for legitimate development and testing.
 >
@@ -37,7 +39,7 @@ and a bilingual UI.
 
 ## What it does
 
-Pacesync connects to a USB-attached iPhone and drives Apple's **developer
+PAQESTRA connects to a USB-attached iPhone and drives Apple's **developer
 location simulation** services — the same documented mechanism Xcode uses:
 
 - **Single point** — type coordinates or click the map, then `Set` or `Clear`.
@@ -137,20 +139,20 @@ regeneration instructions: [docs/screenshots/README.md](docs/screenshots/README.
 | Developer mode | Required on iOS 16+ (Settings → Privacy & Security → Developer Mode → on → restart) |
 | iOS 16 | Developer Disk Image, fetched automatically at runtime (needs internet the first time; never bundled) |
 | iOS 17.0–17.3 on Windows | `tunneld` running as administrator with its network driver is required; iOS 17.4+ needs nothing extra |
-| Data directory | `%LOCALAPPDATA%\Pacesync` (created on first run) |
+| Data directory | `%LOCALAPPDATA%\PAQESTRA` (created on first run) |
 
 ## Download and install
 
-1. Open the [Releases](https://github.com/pacesync/pacesync/releases) page.
+1. Open the [Releases](https://github.com/paqestra/paqestra/releases) page.
 2. Download either:
-   - `Pacesync-Setup-<version>.exe` — per-user installer, **no administrator
+   - `PAQESTRA-Setup-<version>.exe` — per-user installer, **no administrator
      rights required**, or
-   - `Pacesync-<version>-portable.zip` — extract to a writable folder and run
-     `Pacesync.exe`.
+   - `PAQESTRA-<version>-portable.zip` — extract to a writable folder and run
+     `PAQESTRA.exe`.
 3. Verify the download against `sha256.txt`:
 
    ```powershell
-   Get-FileHash .\Pacesync-Setup-1.0.0.exe -Algorithm SHA256
+   Get-FileHash .\PAQESTRA-Setup-1.0.0.exe -Algorithm SHA256
    # compare with the matching line in sha256.txt
    ```
 
@@ -158,7 +160,7 @@ regeneration instructions: [docs/screenshots/README.md](docs/screenshots/README.
    "Windows protected your PC" — click **More info → Run anyway** if and only if
    the checksum matches and you downloaded from the official Releases page.
 
-The uninstaller asks whether to keep `%LOCALAPPDATA%\Pacesync` (favorites,
+The uninstaller asks whether to keep `%LOCALAPPDATA%\PAQESTRA` (favorites,
 routes, settings, logs).
 
 ## Quick start
@@ -169,7 +171,7 @@ routes, settings, logs).
    passcode.
 3. **Enable Developer Mode** (required on iOS 16+; on iOS 17/18: Settings →
    Privacy & Security → Developer Mode → on → restart → confirm).
-4. **Launch Pacesync**, accept the first-run disclaimer, open **Devices** and
+4. **Launch PAQESTRA**, accept the first-run disclaimer, open **Devices** and
    click the device → **Connect**.
 5. If anything fails, open **Diagnostics** (Devices page or Settings) and follow
    the failing item's advice. The chain is: Apple service → USB → trust →
@@ -218,7 +220,7 @@ and a fix:
 6. **DDI** — Developer Disk Image (iOS 16 and below).
 7. **Tunnel** — RSD tunnel for iOS 17+.
 8. **Location service** — the simulation service is reachable.
-9. **Data directory** — `%LOCALAPPDATA%\Pacesync` is writable.
+9. **Data directory** — `%LOCALAPPDATA%\PAQESTRA` is writable.
 
 The report is plain text with UDIDs redacted to `***abcd`; copy or save it and
 attach it to an issue. See [docs/TROUBLESHOOTING.md](docs/TROUBLESHOOTING.md) for
@@ -247,7 +249,7 @@ coordinates. Conversion to GCJ-02/BD-09 happens only when displaying the map.
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
-<gpx version="1.1" creator="Pacesync">
+<gpx version="1.1" creator="PAQESTRA">
   <trk>
     <name>Demo route</name>
     <trkseg>
@@ -276,7 +278,7 @@ in `[-90, 90]`/`[-180, 180]`, 6 decimal places on the wire and in the simulator.
 ## FAQ
 
 **Is this an official Apple tool?**
-No. Pacesync is an independent open-source project and is not affiliated with
+No. PAQESTRA is an independent open-source project and is not affiliated with
 Apple. It uses the developer location-simulation services that Xcode exposes
 through the open-source pymobiledevice3 library.
 
@@ -289,7 +291,7 @@ Install classic iTunes from apple.com. The Microsoft Store "Apple Devices" app
 does not provide the service used for USB discovery.
 
 **Why does iOS 16 ask for a Developer Disk Image?**
-The legacy location service only exists after a DDI is mounted. Pacesync fetches
+The legacy location service only exists after a DDI is mounted. PAQESTRA fetches
 the matching image at runtime through public tooling and caches it; the image is
 never bundled with the installer.
 
@@ -303,15 +305,15 @@ The 1.0 binaries are not code signed. Verify the SHA-256 checksum from
 `sha256.txt` (or the release page) before running.
 
 **Where is my data stored?**
-`%LOCALAPPDATA%\Pacesync`: `preferences.json`, `pacesync.db` (settings and
+`%LOCALAPPDATA%\PAQESTRA`: `preferences.json`, `paqestra.db` (settings and
 favorites), `state.json` (crash marker), `logs/`, and the `ddi/` cache.
 
 **Does it work on a jailbroken device / bypass anti-cheat?**
-No. Pacesync only uses documented developer services; it does not implement
+No. PAQESTRA only uses documented developer services; it does not implement
 jailbreak-specific behavior, anti-detection, jitter, or anti-cheat bypasses.
 
 **Can I use it for campus running or fitness cheating?**
-No. That is explicitly prohibited — see [DISCLAIMER.md](DISCLAIMER.md). Pacesync
+No. That is explicitly prohibited — see [DISCLAIMER.md](DISCLAIMER.md). PAQESTRA
 is a development and testing tool.
 
 ## Build from source
@@ -320,8 +322,8 @@ Prerequisites: Node.js **>= 20.19**, Python **3.12** (3.10+ supported by the
 source), Git, and classic iTunes for device testing.
 
 ```powershell
-git clone https://github.com/pacesync/pacesync.git
-cd pacesync
+git clone https://github.com/paqestra/paqestra.git
+cd paqestra
 npm run setup      # app deps + sidecar/.venv with pinned pymobiledevice3
 npm run dev        # development app (Vite HMR)
 npm run check      # lint + typecheck + Vitest + pytest
@@ -390,7 +392,7 @@ verification”.
 
 ## License
 
-Pacesync is licensed under the **GNU General Public License v3.0 or later**
+PAQESTRA is licensed under the **GNU General Public License v3.0 or later**
 (GPL-3.0-or-later). This is required by the core Python dependency
 `pymobiledevice3`, which is GPL-3.0-or-later.
 
@@ -398,11 +400,11 @@ Pacesync is licensed under the **GNU General Public License v3.0 or later**
 - Third-party components, versions, licenses and source links:
   [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md)
 - Corresponding source for a release binary: this repository at the same tag
-  (`https://github.com/pacesync/pacesync/tree/v<version>`).
+  (`https://github.com/paqestra/paqestra/tree/v<version>`).
 
 ## Disclaimer
 
-Pacesync is an independent open-source development/testing tool and is not
+PAQESTRA is an independent open-source development/testing tool and is not
 affiliated with Apple Inc. Use it only on devices you own or are explicitly
 authorized to test. Campus running errands, falsifying fitness/sports data,
 inflating records, examination cheating and any other misuse are prohibited.
@@ -411,7 +413,7 @@ consequences. Read the full [DISCLAIMER.md](DISCLAIMER.md).
 
 ## Acknowledgements
 
-Pacesync stands on excellent open-source work:
+PAQESTRA stands on excellent open-source work:
 
 - [pymobiledevice3](https://github.com/doronz88/pymobiledevice3) — the iOS
   device, DDI, tunnel and DVT protocol library (GPL-3.0-or-later).

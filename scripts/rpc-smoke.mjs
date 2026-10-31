@@ -21,7 +21,7 @@ function argValue(name, fallback) {
   return index >= 0 && args[index + 1] ? args[index + 1] : fallback;
 }
 
-const dataDir = argValue('--data-dir', mkdtempSync(join(tmpdir(), 'pacesync-rpc-')));
+const dataDir = argValue('--data-dir', mkdtempSync(join(tmpdir(), 'paqestra-rpc-')));
 const exe = argValue('--exe', '');
 const venvPython = join(
   root,
@@ -29,11 +29,11 @@ const venvPython = join(
   '.venv',
   process.platform === 'win32' ? 'Scripts/python.exe' : 'bin/python'
 );
-const python = argValue('--python', process.env.PACESYNC_PYTHON ?? (existsSync(venvPython) ? venvPython : 'python'));
+const python = argValue('--python', process.env.PAQESTRA_PYTHON ?? (existsSync(venvPython) ? venvPython : 'python'));
 const command = exe || python;
 const commandArgs = exe
   ? ['--rpc', '--data-dir', dataDir, '--log-level', 'info']
-  : ['-m', 'pacesync_sidecar', '--rpc', '--data-dir', dataDir, '--log-level', 'info'];
+  : ['-m', 'paqestra_sidecar', '--rpc', '--data-dir', dataDir, '--log-level', 'info'];
 
 const child = spawn(command, commandArgs, {
   cwd: exe ? dirname(exe) : join(root, 'sidecar'),

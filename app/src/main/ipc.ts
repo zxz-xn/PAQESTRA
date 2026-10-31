@@ -66,7 +66,7 @@ class PathGuard {
     if (this.allowed.has(candidate) || inDataDir) return candidate;
     throw new AppError({
       code: 'E_IO',
-      message: 'Pacesync only reads or writes files you selected in a file dialog.',
+      message: 'PAQESTRA only reads or writes files you selected in a file dialog.',
       hint: 'Use the Import/Export buttons to pick the file location.',
     });
   }
@@ -89,7 +89,7 @@ export function registerIpc(deps: IpcDependencies): void {
           throw new AppError({
             code: 'E_INVALID_PARAMS',
             message: `Invalid arguments for ${channel}.`,
-            hint: 'Update Pacesync to the latest version. If the problem persists, report it with the log bundle.',
+            hint: 'Update PAQESTRA to the latest version. If the problem persists, report it with the log bundle.',
             detail: parsed.error.issues
               .map((issue) => `${issue.path.join('.')}: ${issue.message}`)
               .join('; '),
@@ -109,7 +109,7 @@ export function registerIpc(deps: IpcDependencies): void {
   wrap(CHANNELS.appGetInfo, noArgsSchema, async (): Promise<AppInfo> => {
     const version = sidecar.getVersionInfo();
     return {
-      name: 'Pacesync',
+      name: 'PAQESTRA',
       version: app.getVersion(),
       electron: process.versions.electron ?? 'unknown',
       chrome: process.versions.chrome ?? 'unknown',
@@ -120,7 +120,7 @@ export function registerIpc(deps: IpcDependencies): void {
       logsDir: paths.logsDir,
       sidecarVersion: version?.sidecarVersion ?? null,
       isPackaged: app.isPackaged,
-      commit: process.env.PACESYNC_COMMIT ?? null,
+      commit: process.env.PAQESTRA_COMMIT ?? null,
     };
   });
 
@@ -144,7 +144,7 @@ export function registerIpc(deps: IpcDependencies): void {
     if (!insideDataDir) {
       throw new AppError({
         code: 'E_IO',
-        message: 'Pacesync only opens folders inside its own data directory.',
+        message: 'PAQESTRA only opens folders inside its own data directory.',
         hint: `The data directory is ${paths.dataDir}. Use the buttons on the Settings page.`,
       });
     }
@@ -152,7 +152,7 @@ export function registerIpc(deps: IpcDependencies): void {
       throw new AppError({
         code: 'E_IO',
         message: 'The folder does not exist yet.',
-        hint: 'Run the app once so Pacesync can create its data directory, then retry.',
+        hint: 'Run the app once so PAQESTRA can create its data directory, then retry.',
       });
     }
     const failure = await shell.openPath(resolved);
@@ -202,7 +202,7 @@ export function registerIpc(deps: IpcDependencies): void {
       throw new AppError({
         code: 'E_INVALID_PARAMS',
         message: `Unknown RPC method: ${method}`,
-        hint: 'This build of Pacesync does not support the requested operation. Update the app.',
+        hint: 'This build of PAQESTRA does not support the requested operation. Update the app.',
       });
     }
     const parsed = RPC_PARAM_SCHEMAS[method]?.safeParse(params);
@@ -236,7 +236,7 @@ export function registerIpc(deps: IpcDependencies): void {
       title: 'Export log bundle',
       defaultPath: join(
         paths.dataDir,
-        `pacesync-logs-${new Date().toISOString().slice(0, 10)}.zip`,
+        `paqestra-logs-${new Date().toISOString().slice(0, 10)}.zip`,
       ),
       filters: [{ name: 'Zip archive', extensions: ['zip'] }],
     };
@@ -341,7 +341,7 @@ export function registerIpc(deps: IpcDependencies): void {
     if (!['.json', '.gpx', '.txt', '.log', '.md'].includes(extension)) {
       throw new AppError({
         code: 'E_IO',
-        message: `Pacesync will not write unknown file type "${extension || 'none'}".`,
+        message: `PAQESTRA will not write unknown file type "${extension || 'none'}".`,
         hint: 'Export routes as .json, .gpx or .txt.',
       });
     }
@@ -384,7 +384,7 @@ export function registerIpc(deps: IpcDependencies): void {
       title: 'Save diagnostic report',
       defaultPath: join(
         paths.dataDir,
-        `pacesync-diagnostics-${new Date().toISOString().slice(0, 10)}.txt`,
+        `paqestra-diagnostics-${new Date().toISOString().slice(0, 10)}.txt`,
       ),
       filters: [{ name: 'Text file', extensions: ['txt'] }],
     };
@@ -410,7 +410,7 @@ function assertTrustedSender(event: IpcMainInvokeEvent, windows: WindowControlle
     throw new AppError({
       code: 'E_INTERNAL',
       message: 'Rejected IPC call from an unknown window.',
-      hint: 'Restart Pacesync. If this keeps happening, report it as a security issue.',
+      hint: 'Restart PAQESTRA. If this keeps happening, report it as a security issue.',
     });
   }
 }

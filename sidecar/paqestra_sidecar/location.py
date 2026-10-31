@@ -1,6 +1,6 @@
 """Location simulation channels for iOS devices.
 
-Two device mechanisms implement the same :class:`~pacesync_sidecar.route_engine.LocationSink`
+Two device mechanisms implement the same :class:`~paqestra_sidecar.route_engine.LocationSink`
 contract:
 
 * **legacy** (iOS 16 and below) - the ``com.apple.dt.simulatelocation`` developer
@@ -8,7 +8,7 @@ contract:
   (``pymobiledevice3/services/simulate_location.py``): a big-endian ``u32``
   command (``0`` = set, ``1`` = clear), and for ``set`` two length-prefixed
   ASCII coordinate strings - ``str(latitude)`` and ``str(longitude)``. The
-  library opens a fresh developer service connection per command; Pacesync
+  library opens a fresh developer service connection per command; PAQESTRA
   keeps one connection open for the whole simulation and writes the same
   frames, which matters at the supported 0.2 s tick interval.
 * **DVT** (iOS 17+) - ``DvtProvider`` plus ``LocationSimulation`` from
@@ -69,7 +69,7 @@ def encode_legacy_set_payload(lat: float, lng: float) -> bytes:
 
     ``u32(0) | u32(len(lat)) | lat-ascii | u32(len(lng)) | lng-ascii`` - all
     integers big-endian. pymobiledevice3 builds the coordinate strings with
-    ``str(value)``, so Pacesync does too (the values have already been rounded
+    ``str(value)``, so PAQESTRA does too (the values have already been rounded
     to 6 decimal places by the contract layer).
     """
     latitude = str(float(lat)).encode("ascii")

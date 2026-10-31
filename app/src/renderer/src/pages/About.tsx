@@ -13,7 +13,7 @@ import {
   LICENSE_URL,
   OSM_COPYRIGHT_URL,
 } from '@/lib/constants';
-import { getPacesyncApi } from '@/lib/api';
+import { getPaqestraApi } from '@/lib/api';
 import { formatDateTime } from '@/lib/format';
 import { notifyError, notifySuccess, notifyWarning } from '@/lib/notify';
 import { navigateTo } from '@/lib/navigation';
@@ -84,7 +84,7 @@ export function AboutPage(): JSX.Element {
 
   const openUrl = async (url: string): Promise<void> => {
     try {
-      await getPacesyncApi().app.openExternal(url);
+      await getPaqestraApi().app.openExternal(url);
     } catch (error) {
       notifyError(error, { title: t('errors.openFailed'), showDiagnostics: false });
     }

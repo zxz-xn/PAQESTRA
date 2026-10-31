@@ -140,7 +140,7 @@ describe('shortenPath', () => {
   });
 
   it('shortens long paths from the front', () => {
-    const longPath = `C:\\Users\\someone\\AppData\\Local\\Pacesync\\logs\\${'x'.repeat(60)}.log`;
+    const longPath = `C:\\Users\\someone\\AppData\\Local\\PAQESTRA\\logs\\${'x'.repeat(60)}.log`;
     const shortened = shortenPath(longPath, 40);
     expect(shortened.startsWith('\u2026')).toBe(true);
     expect(shortened.length).toBe(40);

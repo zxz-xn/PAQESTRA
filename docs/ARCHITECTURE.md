@@ -1,6 +1,6 @@
 # Architecture
 
-Pacesync is a **local-only** Windows desktop application. An Electron shell owns
+PAQESTRA is a **local-only** Windows desktop application. An Electron shell owns
 the window, settings and files; a bundled Python sidecar owns all iOS
 communication. The two talk over a private, line-delimited JSON-RPC 2.0 channel
 on the sidecar's stdin/stdout — **no TCP port is opened**, and nothing leaves the
@@ -11,7 +11,7 @@ Normative references:
 - [`docs/RPC.md`](RPC.md) — the JSON-RPC contract (source of truth for methods,
   events, limits and error payloads).
 - `app/src/shared/types.ts`, `app/src/shared/errors.ts` — TypeScript mirror.
-- `sidecar/pacesync_sidecar/models.py`, `sidecar/pacesync_sidecar/errors.py` —
+- `sidecar/paqestra_sidecar/models.py`, `sidecar/paqestra_sidecar/errors.py` —
   Python mirror.
 
 ```
@@ -39,7 +39,7 @@ Normative references:
 | --- | --- | --- | --- |
 | Main | Electron (Node.js) | Window, tray, preload host, preferences, logging, file dialogs and guarded file I/O, update check, sidecar lifecycle, RPC client | Runs as the current user; no elevation |
 | Renderer | Chromium | React UI, i18n, theme, map, route editing, charts/state (zustand) | Sandboxed, no Node.js, no direct filesystem |
-| Preload | Electron isolated world | Exposes the typed `window.pacesync` API via `contextBridge`; nothing else | `sandbox: true`, isolated context |
+| Preload | Electron isolated world | Exposes the typed `window.paqestra` API via `contextBridge`; nothing else | `sandbox: true`, isolated context |
 | Sidecar | Python 3.12 (PyInstaller onedir when packaged) | Device discovery, DDI mount, RSD tunnel, location set/clear, route simulation, SQLite storage, diagnostics, log stream | Current user; creates the tunnel/socket it needs |
 
 The app is a single-instance application. Closing the window can hide it to the
@@ -48,16 +48,16 @@ before terminating the sidecar.
 
 ## 2. Sidecar lifecycle
 
-- **Development**: main spawns `python -m pacesync_sidecar --rpc --data-dir
+- **Development**: main spawns `python -m paqestra_sidecar --rpc --data-dir
   <dataDir> --log-level <level>` with `cwd=sidecar/`.
-  `PACESYNC_PYTHON` overrides the interpreter and
-  `PACESYNC_SIDECAR_PATH` overrides the executable (validated to be a regular
+  `PAQESTRA_PYTHON` overrides the interpreter and
+  `PAQESTRA_SIDECAR_PATH` overrides the executable (validated to be a regular
   file).
 - **Packaged**: main spawns
-  `<resources>/sidecar/pacesync-sidecar.exe` (PyInstaller onedir) with the same
+  `<resources>/sidecar/paqestra-sidecar.exe` (PyInstaller onedir) with the same
   arguments. The path is checked against the `resources/sidecar` directory.
 - Environment: `PYTHONUNBUFFERED=1`, `PYTHONIOENCODING=utf-8`,
-  `PACESYNC_DATA_DIR=<dataDir>`; the sidecar also receives `--data-dir`.
+  `PAQESTRA_DATA_DIR=<dataDir>`; the sidecar also receives `--data-dir`.
 - Startup handshake: the sidecar must send a `sidecar.ready` notification within
   **20 s**, otherwise the main process treats startup as failed and restarts it.
 - Crash policy: pending requests fail with `E_SIDECAR_CRASHED`; the manager
@@ -105,7 +105,7 @@ progress in the simulation store and renders at animation speed.
 
 ## 5. iOS communication
 
-All iOS protocol work is done by **pymobiledevice3 11.49.0**; Pacesync never
+All iOS protocol work is done by **pymobiledevice3 11.49.0**; PAQESTRA never
 implements lockdown, DTX or RSD itself.
 
 ### 5.1 Discovery and trust
@@ -131,12 +131,12 @@ For iOS 16 and below the legacy location service (`DtSimulateLocation`,
 3. The mounted image is reported via `DeviceStatus.ddiMounted` and diagnostics
    item `ddi`; failures surface as `E_DDI_UNAVAILABLE` (could not obtain) or
    `E_DDI_MOUNT_FAILED` (obtained but mount failed).
-4. DDI images are **never** bundled with Pacesync or committed to the repo.
+4. DDI images are **never** bundled with PAQESTRA or committed to the repo.
 
 Cache layout under the data directory:
 
 ```
-%LOCALAPPDATA%\Pacesync\ddi\
+%LOCALAPPDATA%\PAQESTRA\ddi\
 ├─ xcode\Contents\Developer\Platforms\iPhoneOS.platform\DeviceSupport\
 │  └─ <iOS major.minor>\DeveloperDiskImage.dmg (+ .signature)   # iOS <= 16 classic DDI
 └─ personalized\
@@ -148,11 +148,11 @@ Cache layout under the data directory:
 The iOS 17/18 personalized DMG is downloaded by pymobiledevice3 first and then
 mirrored into `ddi\personalized\` for mounting. pymobiledevice3's own pairing
 records stay in `%USERPROFILE%\.pymobiledevice3` (a fixed library path that is
-not moved into the Pacesync data directory).
+not moved into the PAQESTRA data directory).
 
 Wire format for the legacy channel: `set` writes a big-endian `u32(0)` followed
 by length-prefixed latitude and longitude strings; `clear` writes a big-endian
-`u32(1)`. Pacesync does not reimplement this itself — it calls
+`u32(1)`. PAQESTRA does not reimplement this itself — it calls
 `DtSimulateLocation` from pymobiledevice3.
 
 ### 5.3 RSD tunnel and DVT (iOS 17+)
@@ -191,7 +191,7 @@ send NaN/Infinity (validated on both sides).
 
 ## 6. Route engine
 
-Implemented in `sidecar/pacesync_sidecar/route_engine.py`, driven by an asyncio
+Implemented in `sidecar/paqestra_sidecar/route_engine.py`, driven by an asyncio
 task and a monotonic clock.
 
 ### 6.1 Geometry
@@ -269,28 +269,28 @@ changing state.
 
 ## 8. Storage layout
 
-Everything lives under `%LOCALAPPDATA%\Pacesync` (Electron's `userData` and
+Everything lives under `%LOCALAPPDATA%\PAQESTRA` (Electron's `userData` and
 `sessionData` are relocated there):
 
 | Path | Contents |
 | --- | --- |
-| `%LOCALAPPDATA%\Pacesync\preferences.json` | UI-shell preferences: language, theme, disclaimer acceptance/version, window bounds, tray/login flags; written atomically by the main process |
-| `%LOCALAPPDATA%\Pacesync\pacesync.db` | Sidecar SQLite database: `settings` key/value and `favorites` (locations/routes), schema versioned via `PRAGMA user_version` |
-| `%LOCALAPPDATA%\Pacesync\state.json` | Simulation crash marker (`active`/`acknowledged`/session) used for dirty-state recovery |
-| `%LOCALAPPDATA%\Pacesync\logs\pacesync-YYYY-MM-DD[-n].log` | Rotating Electron app logs (8 MiB per file, at most 14 files retained) |
-| `%LOCALAPPDATA%\Pacesync\logs\sidecar.log` | Sidecar log file with 3 rotated backups (2 MiB per file) written by `logging_setup.py`; a 2 000-entry in-memory ring is exposed via `log.tail` |
-| `%LOCALAPPDATA%\Pacesync\ddi\xcode\…\<iOS>\DeveloperDiskImage.dmg` | Classic Developer Disk Image cache for iOS ≤ 16 (plus `.signature`) |
-| `%LOCALAPPDATA%\Pacesync\ddi\personalized\` | Personalized image cache for iOS 17/18 (`Image.dmg`, `BuildManifest.plist`, `Image.trustcache`) |
+| `%LOCALAPPDATA%\PAQESTRA\preferences.json` | UI-shell preferences: language, theme, disclaimer acceptance/version, window bounds, tray/login flags; written atomically by the main process |
+| `%LOCALAPPDATA%\PAQESTRA\paqestra.db` | Sidecar SQLite database: `settings` key/value and `favorites` (locations/routes), schema versioned via `PRAGMA user_version` |
+| `%LOCALAPPDATA%\PAQESTRA\state.json` | Simulation crash marker (`active`/`acknowledged`/session) used for dirty-state recovery |
+| `%LOCALAPPDATA%\PAQESTRA\logs\paqestra-YYYY-MM-DD[-n].log` | Rotating Electron app logs (8 MiB per file, at most 14 files retained) |
+| `%LOCALAPPDATA%\PAQESTRA\logs\sidecar.log` | Sidecar log file with 3 rotated backups (2 MiB per file) written by `logging_setup.py`; a 2 000-entry in-memory ring is exposed via `log.tail` |
+| `%LOCALAPPDATA%\PAQESTRA\ddi\xcode\…\<iOS>\DeveloperDiskImage.dmg` | Classic Developer Disk Image cache for iOS ≤ 16 (plus `.signature`) |
+| `%LOCALAPPDATA%\PAQESTRA\ddi\personalized\` | Personalized image cache for iOS 17/18 (`Image.dmg`, `BuildManifest.plist`, `Image.trustcache`) |
 | `%USERPROFILE%\.pymobiledevice3\` | pymobiledevice3 pairing records (library-owned fixed path, outside the data directory) |
 
 The sidecar resolves its data directory in this order: `--data-dir` →
-`PACESYNC_DATA_DIR` → `%LOCALAPPDATA%\Pacesync`. The packaged app always passes
-`--data-dir` pointing at `%LOCALAPPDATA%\Pacesync`.
+`PAQESTRA_DATA_DIR` → `%LOCALAPPDATA%\PAQESTRA`. The packaged app always passes
+`--data-dir` pointing at `%LOCALAPPDATA%\PAQESTRA`.
 
 `state.json` is written when a simulation starts and marked inactive on a clean
 stop. If the process dies while a simulation may still be active, the next start
 reads the marker, emits `state.dirty`, and keeps it until the user successfully
-clears or stops the simulated location — Pacesync never re-applies a simulated
+clears or stops the simulated location — PAQESTRA never re-applies a simulated
 position automatically on startup.
 
 Exported artifacts (log bundle zip, diagnostics text, route files) go wherever
@@ -300,14 +300,14 @@ data directory (`PathGuard`).
 
 ## 9. Security model
 
-Pacesync is a local tool with device-level capabilities, so the boundary is
+PAQESTRA is a local tool with device-level capabilities, so the boundary is
 deliberate and layered.
 
 ### 9.1 Renderer isolation
 
 - `contextIsolation: true`, `nodeIntegration: false`, `sandbox: true`,
   `webviewTag: false`; window opened via a preload script only.
-- The preload exposes exactly the `PacesyncApi` surface (app/window/prefs/rpc/
+- The preload exposes exactly the `PaqestraApi` surface (app/window/prefs/rpc/
   logs/dialogs/files/update/diagnostics/settings/shell). No `ipcRenderer`, no
   `require`, no Node primitives leak into the page.
 - Navigation and new windows are blocked: `setWindowOpenHandler` denies all and
@@ -344,7 +344,7 @@ deliberate and layered.
   id; unknown notifications are logged and ignored.
 - The sidecar contains no network listener. It fetches DDI images and connects
   to the device through pymobiledevice3's documented interfaces only.
-- No elevation: Pacesync does not request administrator rights. `tunneld` for
+- No elevation: PAQESTRA does not request administrator rights. `tunneld` for
   iOS 17.0–17.3 is the only component that needs an administrator-started
   service, and it is a separate, user-launched tool.
 
@@ -381,5 +381,5 @@ is deliberately not used — its Hippocratic-2.1 license is not GPL-compatible.
   multi-device parallel simulation and signed auto-update are out of scope for
   1.0 (see [CHANGELOG.md](../CHANGELOG.md#known-limitations)).
 - No anti-detection, jitter, spoofing of other sensors or bypass of any
-  platform/anti-cheat mechanism. Pacesync only uses the documented developer
+  platform/anti-cheat mechanism. PAQESTRA only uses the documented developer
   location simulation services.

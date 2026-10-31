@@ -6,7 +6,7 @@ import math
 
 import pytest
 
-from pacesync_sidecar.errors import (
+from paqestra_sidecar.errors import (
     APP_ERROR_CODES,
     AppError,
     InvalidParamsError,
@@ -16,7 +16,7 @@ from pacesync_sidecar.errors import (
     redact_udid,
     to_app_error_payload,
 )
-from pacesync_sidecar.models import (
+from paqestra_sidecar.models import (
     DEFAULT_TICK_INTERVAL_MS,
     AppSettings,
     LatLng,

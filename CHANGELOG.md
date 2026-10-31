@@ -15,11 +15,18 @@ First public release. Windows 10/11 x64, iOS 16/17/18.
 
 ### Added
 
+#### Brand & identity
+
+- PAQESTRA wordmark and the signature **“Run with your own rhythm”** (shown in
+  the sidebar, About page, window title and README).
+- Original self-drawn SVG application icon (blue gradient badge, running-shoe
+  silhouette, speed lines and pulse line) rasterised to ICO/PNG.
+
 #### Application shell
 
 - Electron + Vite + React 18 + TypeScript (strict) desktop application with a
   frameless custom title bar, single-instance lock, system tray (show / quit) and
-  the `%LOCALAPPDATA%\Pacesync` data directory.
+  the `%LOCALAPPDATA%\PAQESTRA` data directory.
 - Ant Design 5 based UI with light, dark and follow-system themes, English and
   Simplified Chinese localization, and keyboard-accessible focus states.
 - First-run disclaimer modal (must be accepted; re-accepted when the text
@@ -80,8 +87,8 @@ First public release. Windows 10/11 x64, iOS 16/17/18.
 
 #### Packaging and release
 
-- `Pacesync-Setup-1.0.0.exe` (NSIS, per-user, no administrator required) and
-  `Pacesync-1.0.0-portable.zip`.
+- `PAQESTRA-Setup-1.0.0.exe` (NSIS, per-user, no administrator required) and
+  `PAQESTRA-1.0.0-portable.zip`.
 - PyInstaller onedir Python sidecar bundled as an Electron extra resource.
 - Reproducible icons generated from an original SVG (`npm run icons`), version
   synchronization (`npm run version:sync`) and SHA-256 checksums
@@ -97,7 +104,7 @@ First public release. Windows 10/11 x64, iOS 16/17/18.
   verify the SHA-256 checksum.
 - iOS 17.0–17.3 on Windows requires `tunneld` running as administrator with the
   additional driver; iOS 17.4+ uses the user-space tunnel by default.
-- Apple Developer Disk Images are not distributed with Pacesync; they are
+- Apple Developer Disk Images are not distributed with PAQESTRA; they are
   obtained at runtime through public tooling.
 - Wi-Fi (network) device discovery is not supported in 1.0; connect over USB.
 - The compatibility matrix is maintained from real-device testing; see
@@ -105,5 +112,5 @@ First public release. Windows 10/11 x64, iOS 16/17/18.
   verification” have not been validated by the maintainers on that exact
   configuration.
 
-[Unreleased]: https://github.com/pacesync/pacesync/compare/v1.0.0...HEAD
-[1.0.0]: https://github.com/pacesync/pacesync/releases/tag/v1.0.0
+[Unreleased]: https://github.com/paqestra/paqestra/compare/v1.0.0...HEAD
+[1.0.0]: https://github.com/paqestra/paqestra/releases/tag/v1.0.0

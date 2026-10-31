@@ -1,4 +1,6 @@
-# Pacesync
+# PAQESTRA
+
+**Run with your own rhythm.**
 
 **开源的 Windows iPhone 定位模拟与路线调试工具。**
 
@@ -6,12 +8,12 @@
 应用 —— USB 连接、完整的诊断链路、路线编辑与 JSON/GPX/TXT 导入导出、中英双语界面。
 
 [![License: GPL-3.0-or-later](https://img.shields.io/badge/license-GPL--3.0--or--later-blue.svg)](LICENSE)
-[![CI](https://github.com/pacesync/pacesync/actions/workflows/ci.yml/badge.svg)](https://github.com/pacesync/pacesync/actions/workflows/ci.yml)
+[![CI](https://github.com/paqestra/paqestra/actions/workflows/ci.yml/badge.svg)](https://github.com/paqestra/paqestra/actions/workflows/ci.yml)
 ![Platform: Windows 10/11 x64](https://img.shields.io/badge/platform-Windows%2010%2F11%20x64-0078D4)
-[![Latest release](https://img.shields.io/github/v/release/pacesync/pacesync)](https://github.com/pacesync/pacesync/releases)
+[![Latest release](https://img.shields.io/github/v/release/paqestra/paqestra)](https://github.com/paqestra/paqestra/releases)
 
 > [!WARNING]
-> **Pacesync 是非官方开源项目，与 Apple Inc. 无任何关联，未获得 Apple 的认可、赞助或授权。**
+> **PAQESTRA 是非官方开源项目，与 Apple Inc. 无任何关联，未获得 Apple 的认可、赞助或授权。**
 > 仅可在你拥有或获得明确授权的设备上使用，且仅用于合法的开发与测试。
 >
 > **严禁**用于校园跑代跑、伪造运动数据、刷步数/配速成绩、考试作弊，或任何违反校规、
@@ -30,7 +32,7 @@
 
 ## 功能概览
 
-Pacesync 通过 USB 连接 iPhone，调用 Apple 提供给开发者使用的**定位模拟服务**
+PAQESTRA 通过 USB 连接 iPhone，调用 Apple 提供给开发者使用的**定位模拟服务**
 （与 Xcode 使用同一套公开机制）：
 
 - **单点定位**：输入经纬度或在地图上点选，`Set` 生效、`Clear` 恢复真实位置。
@@ -113,25 +115,25 @@ Image（iOS 16 经典 DDI 与 iOS 17/18 personalized 镜像）。
 | 开发者模式 | iOS 16+ 均需开启（设置 → 隐私与安全性 → 开发者模式 → 打开 → 重启） |
 | iOS 16 | 需挂载 DDI，运行时自动获取（首次需联网；不随安装包分发） |
 | iOS 17.0–17.3（Windows） | 需要以管理员运行 `tunneld` 及其驱动；iOS 17.4+ 无需额外组件 |
-| 数据目录 | `%LOCALAPPDATA%\Pacesync`（首次启动自动创建） |
+| 数据目录 | `%LOCALAPPDATA%\PAQESTRA`（首次启动自动创建） |
 
 ## 下载与安装
 
-1. 打开 [Releases](https://github.com/pacesync/pacesync/releases) 页面。
+1. 打开 [Releases](https://github.com/paqestra/paqestra/releases) 页面。
 2. 下载任一：
-   - `Pacesync-Setup-<version>.exe` —— 按用户安装，**无需管理员权限**；
-   - `Pacesync-<version>-portable.zip` —— 解压到可写目录，运行 `Pacesync.exe`。
+   - `PAQESTRA-Setup-<version>.exe` —— 按用户安装，**无需管理员权限**；
+   - `PAQESTRA-<version>-portable.zip` —— 解压到可写目录，运行 `PAQESTRA.exe`。
 3. 用 `sha256.txt` 校验下载文件：
 
    ```powershell
-   Get-FileHash .\Pacesync-Setup-1.0.0.exe -Algorithm SHA256
+   Get-FileHash .\PAQESTRA-Setup-1.0.0.exe -Algorithm SHA256
    # 与 sha256.txt 中对应行比对
    ```
 
 4. 运行。**1.0 未做代码签名**，Windows SmartScreen 可能提示“Windows 已保护你的电脑”：
    仅在来源为官方 Releases 且校验和一致时，点击“更多信息 → 仍要运行”。
 
-卸载时会询问是否保留 `%LOCALAPPDATA%\Pacesync`（收藏、路线、设置与日志）。
+卸载时会询问是否保留 `%LOCALAPPDATA%\PAQESTRA`（收藏、路线、设置与日志）。
 
 ## 快速开始
 
@@ -140,7 +142,7 @@ Image（iOS 16 经典 DDI 与 iOS 17/18 personalized 镜像）。
 2. **USB 连接 iPhone**，解锁并点“信任”，输入密码。
 3. **开启开发者模式**（iOS 16+ 均需；iOS 17/18：设置 → 隐私与安全性 → 开发者模式 →
    打开 → 重启 → 确认）。
-4. **启动 Pacesync**，同意首启免责声明，进入**设备**页，选中设备 → **连接**。
+4. **启动 PAQESTRA**，同意首启免责声明，进入**设备**页，选中设备 → **连接**。
 5. 若失败，打开**诊断**（设备页或设置页）按提示修复。检查顺序：Apple 服务 → USB →
    信任 → 开发者模式 → DDI → 隧道 → 定位服务 → 数据目录。
 6. **单点**：打开**地图**，点选位置（或输入坐标）后按 **Set**，用 Apple 地图确认；
@@ -180,7 +182,7 @@ Image（iOS 16 经典 DDI 与 iOS 17/18 personalized 镜像）。
 6. **ddi** —— Developer Disk Image（iOS 16 及以下）；
 7. **tunnel** —— iOS 17+ 的 RSD 隧道；
 8. **location_service** —— 定位模拟服务是否可达；
-9. **data_dir** —— `%LOCALAPPDATA%\Pacesync` 是否可写。
+9. **data_dir** —— `%LOCALAPPDATA%\PAQESTRA` 是否可写。
 
 报告为纯文本，UDID 已脱敏为 `***abcd`，可复制或保存后贴到 issue。
 错误码对照见 [docs/TROUBLESHOOTING.md](docs/TROUBLESHOOTING.md)。
@@ -208,7 +210,7 @@ GCJ-02/BD-09 转换。
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
-<gpx version="1.1" creator="Pacesync">
+<gpx version="1.1" creator="PAQESTRA">
   <trk>
     <name>示例路线</name>
     <trkseg>
@@ -236,7 +238,7 @@ GCJ-02/BD-09 转换。
 ## 常见问题
 
 **这是 Apple 官方工具吗？**
-不是。Pacesync 是独立开源项目，与 Apple 无关联。它通过开源库 pymobiledevice3 使用
+不是。PAQESTRA 是独立开源项目，与 Apple 无关联。它通过开源库 pymobiledevice3 使用
 Xcode 同款开发者定位模拟服务。
 
 **支持 Wi-Fi 连接吗？**
@@ -246,7 +248,7 @@ Xcode 同款开发者定位模拟服务。
 安装 apple.com 的经典 iTunes；Microsoft Store 的“Apple Devices”不提供用于 USB 发现的服务。
 
 **iOS 16 为什么要 DDI？**
-传统定位服务需要先挂载 Developer Disk Image。Pacesync 会在运行时通过公开工具获取并
+传统定位服务需要先挂载 Developer Disk Image。PAQESTRA 会在运行时通过公开工具获取并
 缓存，安装包内不包含 DDI。
 
 **iOS 17.0–17.3 提示隧道不支持怎么办？**
@@ -257,22 +259,22 @@ Windows 上这些版本需要以管理员运行 `tunneld`（含驱动），或�
 1.0 二进制未做代码签名。运行前请用 `sha256.txt`（或 Release 页面）校验 SHA-256。
 
 **数据保存在哪里？**
-`%LOCALAPPDATA%\Pacesync`：`preferences.json`、`pacesync.db`（设置与收藏）、
+`%LOCALAPPDATA%\PAQESTRA`：`preferences.json`、`paqestra.db`（设置与收藏）、
 `state.json`（崩溃标记）、`logs/`、`ddi/` 缓存。
 
 **能用于越狱设备或绕过反作弊吗？**
-不能。Pacesync 只使用公开的开发者服务，不实现越狱特性、反检测、拟真抖动或反作弊绕过。
+不能。PAQESTRA 只使用公开的开发者服务，不实现越狱特性、反检测、拟真抖动或反作弊绕过。
 
 **能用于校园跑代跑或刷运动数据吗？**
-不能，明确禁止，见 [DISCLAIMER.md](DISCLAIMER.md)。Pacesync 是开发测试工具。
+不能，明确禁止，见 [DISCLAIMER.md](DISCLAIMER.md)。PAQESTRA 是开发测试工具。
 
 ## 从源码构建
 
 环境：Node.js **>= 20.19**、Python **3.12**（源码支持 3.10+）、Git；真机测试需要经典 iTunes。
 
 ```powershell
-git clone https://github.com/pacesync/pacesync.git
-cd pacesync
+git clone https://github.com/paqestra/paqestra.git
+cd paqestra
 npm run setup      # 安装 app 依赖 + sidecar/.venv（锁定 pymobiledevice3）
 npm run dev        # 开发模式（Vite HMR）
 npm run check      # lint + typecheck + Vitest + pytest
@@ -327,24 +329,24 @@ npm run dist       # 生成 NSIS 安装包与便携 zip（app/dist）
 
 ## 许可证
 
-Pacesync 以 **GNU General Public License v3.0 or later**（GPL-3.0-or-later）发布。
+PAQESTRA 以 **GNU General Public License v3.0 or later**（GPL-3.0-or-later）发布。
 这是核心 Python 依赖 `pymobiledevice3`（GPL-3.0-or-later）的要求。
 
 - 完整许可证文本：[LICENSE](LICENSE)
 - 第三方组件、版本、许可证与源码链接：[THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md)
 - 发布二进制对应的源码：本仓库同一 tag
-  （`https://github.com/pacesync/pacesync/tree/v<version>`）。
+  （`https://github.com/paqestra/paqestra/tree/v<version>`）。
 
 ## 免责声明
 
-Pacesync 是独立的开源开发/测试工具，与 Apple Inc. 无关联。仅可在你拥有或获得明确授权的
+PAQESTRA 是独立的开源开发/测试工具，与 Apple Inc. 无关联。仅可在你拥有或获得明确授权的
 设备上使用。严禁校园跑代跑、伪造运动数据、刷成绩、考试作弊及其他违规用途。本软件按
 “现状”提供，不提供任何担保，使用后果由使用者自行承担。完整内容见
 [DISCLAIMER.md](DISCLAIMER.md)。
 
 ## 致谢
 
-Pacesync 建立在优秀的开源工作之上：
+PAQESTRA 建立在优秀的开源工作之上：
 
 - [pymobiledevice3](https://github.com/doronz88/pymobiledevice3) —— iOS 设备、DDI、
   隧道与 DVT 协议库（GPL-3.0-or-later）。

@@ -1,4 +1,4 @@
-"""Pacesync Python sidecar.
+"""PAQESTRA Python sidecar.
 
 The sidecar is a stdio JSON-RPC 2.0 service that owns every interaction with
 iOS devices: device discovery through usbmux, lockdown queries, Developer Disk
@@ -8,7 +8,7 @@ TCP port is ever opened.
 
 The wire contract is specified in ``docs/RPC.md`` at the repository root. The
 TypeScript mirror lives in ``app/src/shared/{types,errors,rpc}.ts`` and the
-Python mirror in :mod:`pacesync_sidecar.models` / :mod:`pacesync_sidecar.errors`.
+Python mirror in :mod:`paqestra_sidecar.models` / :mod:`paqestra_sidecar.errors`.
 """
 
 from __future__ import annotations

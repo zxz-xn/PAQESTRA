@@ -127,7 +127,7 @@ export class SidecarManager {
         ...process.env,
         PYTHONUNBUFFERED: '1',
         PYTHONIOENCODING: 'utf-8',
-        PACESYNC_DATA_DIR: this.paths.dataDir,
+        PAQESTRA_DATA_DIR: this.paths.dataDir,
       };
       // Never inherit a host-wide ELECTRON_RUN_AS_NODE: the Python sidecar does
       // not care, but only the JS test harness may run in Node mode.
@@ -142,8 +142,8 @@ export class SidecarManager {
     } catch (error) {
       throw new SidecarError({
         code: 'E_SIDECAR_UNAVAILABLE',
-        message: 'Could not launch the Pacesync sidecar process.',
-        hint: 'Reinstall Pacesync. If you run from source, make sure Python 3.12+ and the sidecar dependencies are installed (npm run setup).',
+        message: 'Could not launch the PAQESTRA sidecar process.',
+        hint: 'Reinstall PAQESTRA. If you run from source, make sure Python 3.12+ and the sidecar dependencies are installed (npm run setup).',
         detail: String(error),
         retriable: true,
       });
@@ -176,8 +176,8 @@ export class SidecarManager {
     this.rejectPending(
       new SidecarError({
         code: 'E_SIDECAR_UNAVAILABLE',
-        message: 'The Pacesync sidecar was shut down.',
-        hint: 'Restart Pacesync to reconnect.',
+        message: 'The PAQESTRA sidecar was shut down.',
+        hint: 'Restart PAQESTRA to reconnect.',
         retriable: true,
       }),
     );
@@ -192,7 +192,7 @@ export class SidecarManager {
     if (!this.child || this.status.state !== 'ready') {
       throw new SidecarError({
         code: 'E_SIDECAR_UNAVAILABLE',
-        message: 'The Pacesync background service is not ready.',
+        message: 'The PAQESTRA background service is not ready.',
         hint: 'Wait a few seconds and retry. If the problem persists, open Settings → Logs and export the log bundle.',
         retriable: true,
       });
@@ -226,13 +226,13 @@ export class SidecarManager {
   }
 
   private resolveCommand(): { file: string; args: string[]; cwd: string; runAsNode: boolean } {
-    if (process.env.PACESYNC_SIDECAR_PATH) {
-      const override = process.env.PACESYNC_SIDECAR_PATH;
+    if (process.env.PAQESTRA_SIDECAR_PATH) {
+      const override = process.env.PAQESTRA_SIDECAR_PATH;
       if (!existsSync(override) || !statSync(override).isFile()) {
         throw new SidecarError({
           code: 'E_SIDECAR_UNAVAILABLE',
-          message: 'PACESYNC_SIDECAR_PATH does not point to a file.',
-          hint: 'Unset PACESYNC_SIDECAR_PATH or point it at the sidecar executable.',
+          message: 'PAQESTRA_SIDECAR_PATH does not point to a file.',
+          hint: 'Unset PAQESTRA_SIDECAR_PATH or point it at the sidecar executable.',
           detail: override,
         });
       }
@@ -252,7 +252,7 @@ export class SidecarManager {
     const packaged = join(
       this.paths.resourcesDir,
       'sidecar',
-      process.platform === 'win32' ? 'pacesync-sidecar.exe' : 'pacesync-sidecar',
+      process.platform === 'win32' ? 'paqestra-sidecar.exe' : 'paqestra-sidecar',
     );
     if (app.isPackaged && existsSync(packaged)) {
       return {
@@ -274,13 +274,13 @@ export class SidecarManager {
       process.platform === 'win32' ? 'python.exe' : 'python',
     );
     const python =
-      process.env.PACESYNC_PYTHON ??
+      process.env.PAQESTRA_PYTHON ??
       (existsSync(venvPython) ? venvPython : process.platform === 'win32' ? 'python' : 'python3');
     return {
       file: python,
       args: [
         '-m',
-        'pacesync_sidecar',
+        'paqestra_sidecar',
         '--rpc',
         '--data-dir',
         this.paths.dataDir,
@@ -450,8 +450,8 @@ export class SidecarManager {
         reject(
           new SidecarError({
             code: 'E_SIDECAR_UNAVAILABLE',
-            message: 'The Pacesync background service did not become ready in time.',
-            hint: 'Check that Python 3.12+ and the sidecar dependencies are installed, then restart Pacesync. Details are in the log.',
+            message: 'The PAQESTRA background service did not become ready in time.',
+            hint: 'Check that Python 3.12+ and the sidecar dependencies are installed, then restart PAQESTRA. Details are in the log.',
             retriable: true,
           }),
         );
@@ -468,8 +468,8 @@ export class SidecarManager {
     this.rejectPending(
       new SidecarError({
         code: 'E_SIDECAR_CRASHED',
-        message: 'The Pacesync background service stopped unexpectedly.',
-        hint: 'Pacesync restarts it automatically. If this keeps happening, export the log bundle from the Logs page.',
+        message: 'The PAQESTRA background service stopped unexpectedly.',
+        hint: 'PAQESTRA restarts it automatically. If this keeps happening, export the log bundle from the Logs page.',
         detail: `exit code ${String(code)}${signal ? ` signal ${signal}` : ''}`,
         retriable: true,
       }),
@@ -478,7 +478,7 @@ export class SidecarManager {
       waiter.reject(
         new SidecarError({
           code: 'E_SIDECAR_UNAVAILABLE',
-          message: 'The Pacesync background service exited during startup.',
+          message: 'The PAQESTRA background service exited during startup.',
           hint: 'Export the log bundle from the Logs page and check the sidecar section.',
           retriable: true,
         }),
@@ -504,7 +504,7 @@ export class SidecarManager {
         context: 'sidecar',
         error: {
           code: 'E_SIDECAR_CRASHED',
-          message: 'The Pacesync background service keeps crashing.',
+          message: 'The PAQESTRA background service keeps crashing.',
           hint: 'Open the Logs page, export the log bundle, and check that Python 3.12+ and the sidecar dependencies are installed.',
           retriable: false,
         },

@@ -1,13 +1,13 @@
-# Pacesync RPC 协议规范（v1）
+# PAQESTRA RPC 协议规范（v1）
 
 本文档是 Electron 主进程与 Python sidecar 之间通信的**规范来源**。TypeScript 侧类型定义在
 `app/src/shared/rpc.ts`、`app/src/shared/types.ts`，Python 侧镜像在
-`sidecar/pacesync_sidecar/models.py`。
+`sidecar/paqestra_sidecar/models.py`。
 
 ## 1. 传输
 
-- 主进程 `child_process.spawn` 启动 sidecar 可执行文件（开发环境为 `python -m pacesync_sidecar`，
-  打包后为 `resources/sidecar/pacesync-sidecar(.exe)`）。
+- 主进程 `child_process.spawn` 启动 sidecar 可执行文件（开发环境为 `python -m paqestra_sidecar`，
+  打包后为 `resources/sidecar/paqestra-sidecar(.exe)`）。
 - 使用 **stdio**：主进程写子进程 `stdin`，读子进程 `stdout`；`stderr` 只用于崩溃诊断，按行写入日志。
 - 消息格式：**UTF-8、单行 JSON、以 `\n` 分隔**。单行上限 **8 MiB**，超限视为协议错误并重启 sidecar。
 - **不开放任何本地 TCP 端口。**
@@ -131,7 +131,7 @@
 6. `ddi`（Developer Disk Image，iOS ≤16 必需）
 7. `tunnel`（iOS 17+ RSD 隧道）
 8. `location_service`（定位模拟服务可达）
-9. `data_dir`（%LOCALAPPDATA%\Pacesync 可写）
+9. `data_dir`（%LOCALAPPDATA%\PAQESTRA 可写）
 
 `DiagnosticItem`: `{id, status:"ok"|"warn"|"error"|"skipped", title, detail, advice, facts}`，
 `facts` 为已脱敏键值对。`DiagnosticReport.text` 是可直接复制/贴 issue 的纯文本（已脱敏）。
@@ -172,7 +172,7 @@ Vitest 覆盖），因此 **sidecar 不提供 `route.importGpx` / `route.exportG
 `route.validate` 与模拟。文件读写通过主进程 `files.readText` / `files.writeText` 完成。
 
 - JSON：`{"name": string, "points": [{"lat": number, "lng": number}], "speedMps"?: number, "createdAt"?: string}`
-- GPX 1.1：导出 `<gpx version="1.1" creator="Pacesync"><trk><name>…</name><time>…</time><trkseg>`
+- GPX 1.1：导出 `<gpx version="1.1" creator="PAQESTRA"><trk><name>…</name><time>…</time><trkseg>`
   与 `<trkpt lat="…" lon="…"></trkpt>`；**`trkpt` 只写 `lat`/`lon`，不生成 `<ele>`/`<time>`
   子元素**（时间只作为 `<trk>` 元数据写出，模拟器不使用高程/时间）。导入读取 `<trkpt>`
   （无 `<trk>` 时接受 `<wpt>`），忽略 `<ele>`/`<time>` 等子元素。

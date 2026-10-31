@@ -5,10 +5,10 @@ from __future__ import annotations
 from pathlib import Path
 
 from conftest import FakeManager, make_device_info, run
-from pacesync_sidecar.diagnostics import DIAGNOSTIC_IDS, Diagnostics
-from pacesync_sidecar.errors import AppError
-from pacesync_sidecar.models import DeviceStatus
-from pacesync_sidecar.storage import Storage
+from paqestra_sidecar.diagnostics import DIAGNOSTIC_IDS, Diagnostics
+from paqestra_sidecar.errors import AppError
+from paqestra_sidecar.models import DeviceStatus
+from paqestra_sidecar.storage import Storage
 
 
 def make_diagnostics(
@@ -58,7 +58,7 @@ def test_report_summary_matches_items(storage: Storage) -> None:
 def test_report_text_header_and_format(storage: Storage) -> None:
     report = run(make_diagnostics(FakeManager(devices=[make_device_info()]), storage).report())
     lines = report.text.splitlines()
-    assert lines[0] == "Pacesync diagnostic report"
+    assert lines[0] == "PAQESTRA diagnostic report"
     assert any(line.startswith("Generated: ") for line in lines)
     assert any(line.startswith("Summary: ") for line in lines)
     assert "sidecarVersion" in report.text

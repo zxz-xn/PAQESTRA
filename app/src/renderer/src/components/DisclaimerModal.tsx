@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next';
 
 import { DISCLAIMER_VERSION } from '@shared/types';
 
-import { getPacesyncApi } from '@/lib/api';
+import { getPaqestraApi } from '@/lib/api';
 import { notifyError } from '@/lib/notify';
 import { needsDisclaimer, useUiStore } from '@/stores/uiStore';
 
@@ -40,7 +40,7 @@ export function DisclaimerModal(): JSX.Element {
 
   const quit = (): void => {
     try {
-      getPacesyncApi().app.quit();
+      getPaqestraApi().app.quit();
     } catch (error) {
       notifyError(error, { showDiagnostics: false });
     }

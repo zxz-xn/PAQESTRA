@@ -5,7 +5,7 @@
  */
 
 import i18n, { changeLanguage, resolveLanguage } from '@/i18n';
-import { getPacesyncApi, hasPacesyncApi } from '@/lib/api';
+import { getPaqestraApi, hasPaqestraApi } from '@/lib/api';
 import { navigateTo } from '@/lib/navigation';
 import { notifyActionableWarning, notifyError, notifyInfo } from '@/lib/notify';
 
@@ -52,7 +52,7 @@ function showDirtyStateWarning(detail: string): void {
     onAction: () => {
       void (async () => {
         try {
-          await getPacesyncApi().rpc('location.clear', undefined);
+          await getPaqestraApi().rpc('location.clear', undefined);
           notifyInfo(`${i18n.t('events.dirtyRestored')} ${i18n.t('map.clearSuccess')}`);
         } catch (error) {
           notifyError(error, { key: 'state-dirty-failed', title: i18n.t('events.dirtyFailed') });
@@ -91,8 +91,8 @@ async function handleSimulationLoss(): Promise<void> {
 }
 
 export function startAppBridge(): () => void {
-  if (!hasPacesyncApi()) return () => {};
-  const api = getPacesyncApi();
+  if (!hasPaqestraApi()) return () => {};
+  const api = getPaqestraApi();
   const unsubscribers: Array<() => void> = [];
 
   unsubscribers.push(

@@ -1,6 +1,6 @@
 # Brand & icon
 
-This folder holds the visual identity source material for Pacesync.
+This folder holds the visual identity source material for PAQESTRA.
 
 > `app-icon.jpg` is a **reference-only** color/mood sample supplied by the
 > project author. It is **not** a product asset and must never be shipped as the
@@ -9,8 +9,9 @@ This folder holds the visual identity source material for Pacesync.
 
 ## Concept
 
-Pacesync = **pace** + **sync**: a running rhythm that is mirrored onto the
-phone's location.
+PAQESTRA is the product wordmark; its signature is **Run with your own rhythm**.
+The icon expresses that idea — a paced running rhythm mirrored onto the phone's
+location.
 
 - **Shape**: a circular badge with a soft rounded-square badge plate inside,
   which reads well at 16 px and at 512 px alike.
@@ -56,7 +57,7 @@ checkout can package without running the script. The icon is also referenced by
 
 ## Using the marks
 
-- You may use the Pacesync name and icon to refer to this project (e.g. in an
+- You may use the PAQESTRA name and icon to refer to this project (e.g. in an
   article or a package listing) as long as you do not imply endorsement and do
   not modify the icon's shape or colors for your own branding.
 - Forks must use a different product name and icon so users can tell builds

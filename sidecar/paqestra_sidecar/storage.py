@@ -1,9 +1,9 @@
 """SQLite persistence for settings and favorites, plus the crash marker.
 
-Data directory layout (``%LOCALAPPDATA%\\Pacesync`` by default, overridable with
+Data directory layout (``%LOCALAPPDATA%\\PAQESTRA`` by default, overridable with
 ``--data-dir``)::
 
-    pacesync.db     SQLite database: settings key/value + favorites
+    paqestra.db     SQLite database: settings key/value + favorites
     state.json      simulation crash marker written on start / cleared on stop
     logs/           rotating sidecar log files (owned by logging_setup)
     ddi/            Developer Disk Image cache (owned by devices)
@@ -32,17 +32,17 @@ from .models import (
     utc_now_iso,
 )
 
-DB_FILE_NAME: Final = "pacesync.db"
+DB_FILE_NAME: Final = "paqestra.db"
 STATE_FILE_NAME: Final = "state.json"
 SCHEMA_VERSION: Final = 1
 
 
 def default_data_dir() -> Path:
-    """Return the default data directory: ``%LOCALAPPDATA%\\Pacesync``."""
+    """Return the default data directory: ``%LOCALAPPDATA%\\PAQESTRA``."""
     local_app_data = os.environ.get("LOCALAPPDATA")
     if local_app_data:
-        return Path(local_app_data) / "Pacesync"
-    return Path.home() / "AppData" / "Local" / "Pacesync"
+        return Path(local_app_data) / "PAQESTRA"
+    return Path.home() / "AppData" / "Local" / "PAQESTRA"
 
 
 class Storage:
@@ -71,7 +71,7 @@ class Storage:
         except sqlite3.Error as exc:
             raise AppError(
                 "E_DB",
-                message="Cannot open the Pacesync database",
+                message="Cannot open the PAQESTRA database",
                 detail=f"{exc.__class__.__name__}: {exc}",
             ) from exc
         connection.row_factory = sqlite3.Row
@@ -88,7 +88,7 @@ class Storage:
                 self._connection = None
                 raise AppError(
                     "E_DB",
-                    message="Cannot initialize the Pacesync database",
+                    message="Cannot initialize the PAQESTRA database",
                     detail=f"{exc.__class__.__name__}: {exc}",
                 ) from exc
 
@@ -396,10 +396,10 @@ class Storage:
 
     def check_writable(self) -> tuple[bool, str]:
         """Probe that the data directory accepts a write and a rename."""
-        probe = self.data_dir / ".pacesync-write-test"
+        probe = self.data_dir / ".paqestra-write-test"
         try:
             self.data_dir.mkdir(parents=True, exist_ok=True)
-            probe.write_text("pacesync\n", encoding="utf-8")
+            probe.write_text("paqestra\n", encoding="utf-8")
             probe.unlink()
             return True, str(self.data_dir)
         except OSError as exc:

@@ -32,7 +32,7 @@ import { PageHeader } from '@/components/PageHeader';
 import { RoutePointList } from '@/components/RoutePointList';
 import { SectionCard } from '@/components/SectionCard';
 import { useUndoRedoShortcuts } from '@/hooks/useUndoRedoShortcuts';
-import { getPacesyncApi } from '@/lib/api';
+import { getPaqestraApi } from '@/lib/api';
 import { formatDistance, formatDuration } from '@/lib/format';
 import { pathLength } from '@/lib/geo';
 import { notifyError, notifyInfo, notifySuccess, notifyWarning } from '@/lib/notify';
@@ -153,7 +153,7 @@ export function RoutesPage(): JSX.Element {
   const handleImport = async (): Promise<void> => {
     setImporting(true);
     try {
-      const result = await getPacesyncApi().dialogs.openFile({
+      const result = await getPaqestraApi().dialogs.openFile({
         title: t('routes.importTitle'),
         filters: [
           { name: t('filters.json'), extensions: ['json'] },
@@ -166,7 +166,7 @@ export function RoutesPage(): JSX.Element {
         notifyInfo(t('routes.importCanceled'));
         return;
       }
-      const text = await getPacesyncApi().files.readText(result.path);
+      const text = await getPaqestraApi().files.readText(result.path);
       const document = parseRouteFile(text, result.path);
       replacePoints(document.points, document.name, document.speedMps);
       select(0);
@@ -193,7 +193,7 @@ export function RoutesPage(): JSX.Element {
     try {
       const routeName = name.trim() || t('routes.defaultName');
       const baseName = routeName.replace(/[\\/:*?"<>|]+/g, '-').slice(0, 80);
-      const result = await getPacesyncApi().dialogs.saveFile({
+      const result = await getPaqestraApi().dialogs.saveFile({
         title: t('routes.exportTitle'),
         defaultPath: `${baseName}.${format}`,
         filters: [{ name: t(`filters.${format}`), extensions: [format] }],
@@ -211,7 +211,7 @@ export function RoutesPage(): JSX.Element {
         },
         format,
       );
-      await getPacesyncApi().files.writeText(result.path, content);
+      await getPaqestraApi().files.writeText(result.path, content);
       notifySuccess(t('routes.exportSuccess', { path: result.path }));
     } catch (error) {
       notifyError(error, { title: t('routes.exportFailed'), showDiagnostics: false });
@@ -230,7 +230,7 @@ export function RoutesPage(): JSX.Element {
     }
     setValidating(true);
     try {
-      const result = await getPacesyncApi().rpc('route.validate', { points });
+      const result = await getPaqestraApi().rpc('route.validate', { points });
       const messages = [...result.errors, ...result.warnings];
       setValidation({ ok: result.ok, messages });
       if (result.ok) {

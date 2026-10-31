@@ -5,7 +5,7 @@ import { join } from 'node:path';
 let cached: Paths | null = null;
 
 export interface Paths {
-  /** `%LOCALAPPDATA%\Pacesync` */
+  /** `%LOCALAPPDATA%\PAQESTRA` */
   dataDir: string;
   logsDir: string;
   sidecarDirDev: string;
@@ -23,11 +23,11 @@ export function resolvePaths(): Paths {
   if (cached) return cached;
 
   const localAppData = process.env.LOCALAPPDATA ?? process.env.APPDATA ?? app.getPath('appData');
-  const dataDir = process.env.PACESYNC_DATA_DIR ?? join(localAppData, 'Pacesync');
+  const dataDir = process.env.PAQESTRA_DATA_DIR ?? join(localAppData, 'PAQESTRA');
   const logsDir = join(dataDir, 'logs');
 
   // Electron's default userData lives in %APPDATA% (roaming). Keep every
-  // Pacesync artifact in one documented directory instead.
+  // PAQESTRA artifact in one documented directory instead.
   app.setPath('userData', dataDir);
   app.setPath('sessionData', dataDir);
 

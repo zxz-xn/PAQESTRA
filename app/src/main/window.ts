@@ -73,7 +73,7 @@ export function createWindowController(
       show: false,
       frame: false,
       backgroundColor: isDark() ? '#141414' : '#f5f6fa',
-      title: 'Pacesync',
+      title: 'PAQESTRA',
       icon: join(paths.resourcesDir, 'icon.png'),
       autoHideMenuBar: true,
       webPreferences: {

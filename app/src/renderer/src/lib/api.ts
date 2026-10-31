@@ -1,11 +1,11 @@
 /** Guarded access to the preload bridge. */
 
 import { AppError } from '@shared/errors';
-import type { PacesyncApi } from '@shared/ipc';
+import type { PaqestraApi } from '@shared/ipc';
 
-export function hasPacesyncApi(): boolean {
+export function hasPaqestraApi(): boolean {
   return (
-    typeof window !== 'undefined' && typeof window.pacesync === 'object' && window.pacesync !== null
+    typeof window !== 'undefined' && typeof window.paqestra === 'object' && window.paqestra !== null
   );
 }
 
@@ -14,13 +14,13 @@ export function hasPacesyncApi(): boolean {
  * stores use this so a missing preload script produces an actionable message
  * instead of a `undefined is not a function` crash.
  */
-export function getPacesyncApi(): PacesyncApi {
-  if (!hasPacesyncApi()) {
+export function getPaqestraApi(): PaqestraApi {
+  if (!hasPaqestraApi()) {
     throw new AppError({
       code: 'E_INTERNAL',
-      message: 'Pacesync desktop bridge is unavailable.',
-      hint: 'Restart Pacesync. If this is a development build, make sure the preload script is loaded.',
+      message: 'PAQESTRA desktop bridge is unavailable.',
+      hint: 'Restart PAQESTRA. If this is a development build, make sure the preload script is loaded.',
     });
   }
-  return window.pacesync;
+  return window.paqestra;
 }

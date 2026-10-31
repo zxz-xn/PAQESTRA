@@ -314,7 +314,7 @@ export function serializeRoute(doc: RouteDocument, format: RouteFileFormat): str
           : '';
       return [
         '<?xml version="1.0" encoding="UTF-8"?>',
-        '<gpx version="1.1" creator="Pacesync" xmlns="http://www.topografix.com/GPX/1/1"',
+        '<gpx version="1.1" creator="PAQESTRA" xmlns="http://www.topografix.com/GPX/1/1"',
         '     xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"',
         '     xsi:schemaLocation="http://www.topografix.com/GPX/1/1 http://www.topografix.com/GPX/1/1/gpx.xsd">',
         '  <metadata>',
@@ -331,7 +331,7 @@ export function serializeRoute(doc: RouteDocument, format: RouteFileFormat): str
       ].join('\n');
     }
     case 'txt': {
-      const header = ['# Pacesync route', `# name: ${name}`];
+      const header = ['# PAQESTRA route', `# name: ${name}`];
       if (doc.speedMps !== undefined) header.push(`# speedMps: ${doc.speedMps}`);
       if (doc.createdAt) header.push(`# createdAt: ${doc.createdAt}`);
       const body = doc.points

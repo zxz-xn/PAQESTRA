@@ -2,9 +2,9 @@
 
 import type { LatLng } from '@shared/types';
 
-export const APP_NAME = 'Pacesync';
-export const APP_COPYRIGHT = 'Pacesync contributors';
-export const PROJECT_URL = 'https://github.com/pacesync/pacesync';
+export const APP_NAME = 'PAQESTRA';
+export const APP_COPYRIGHT = 'PAQESTRA contributors';
+export const PROJECT_URL = 'https://github.com/paqestra/paqestra';
 export const ISSUES_URL = `${PROJECT_URL}/issues`;
 export const LICENSES_URL = `${PROJECT_URL}/blob/main/THIRD_PARTY_LICENSES.md`;
 export const LICENSE_URL = 'https://www.gnu.org/licenses/gpl-3.0.html';

@@ -11,14 +11,14 @@ import build as build_module
 import pytest
 
 from conftest import run
-from pacesync_sidecar.__main__ import (
+from paqestra_sidecar.__main__ import (
     _STOP,
     EXIT_OK,
     SidecarRuntime,
     build_parser,
     resolve_data_dir,
 )
-from pacesync_sidecar.rpc import RpcOutput
+from paqestra_sidecar.rpc import RpcOutput
 
 # ---------------------------------------------------------------------------
 # CLI / data directory resolution
@@ -26,21 +26,21 @@ from pacesync_sidecar.rpc import RpcOutput
 
 
 def test_resolve_data_dir_prefers_cli(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
-    monkeypatch.setenv("PACESYNC_DATA_DIR", str(tmp_path / "env"))
+    monkeypatch.setenv("PAQESTRA_DATA_DIR", str(tmp_path / "env"))
     assert resolve_data_dir(str(tmp_path / "cli")) == tmp_path / "cli"
 
 
 def test_resolve_data_dir_uses_env(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
-    monkeypatch.setenv("PACESYNC_DATA_DIR", str(tmp_path / "env"))
+    monkeypatch.setenv("PAQESTRA_DATA_DIR", str(tmp_path / "env"))
     assert resolve_data_dir(None) == tmp_path / "env"
 
 
 def test_resolve_data_dir_falls_back_to_localappdata(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    monkeypatch.delenv("PACESYNC_DATA_DIR", raising=False)
+    monkeypatch.delenv("PAQESTRA_DATA_DIR", raising=False)
     monkeypatch.setenv("LOCALAPPDATA", str(tmp_path))
-    assert resolve_data_dir(None) == tmp_path / "Pacesync"
+    assert resolve_data_dir(None) == tmp_path / "PAQESTRA"
 
 
 def test_parser_defaults() -> None:
@@ -105,7 +105,7 @@ def test_runtime_dispatches_request_before_eof(tmp_path: Path) -> None:
 
 
 def test_runtime_keeps_uncleared_state_marker_on_shutdown(tmp_path: Path) -> None:
-    from pacesync_sidecar.storage import Storage
+    from paqestra_sidecar.storage import Storage
 
     data_dir = tmp_path / "data"
     store = Storage(data_dir)
@@ -182,11 +182,11 @@ def test_build_clean_removes_artifacts(isolated_build: Path) -> None:
 def test_build_write_entry(isolated_build: Path) -> None:
     entry = build_module._write_entry()
     content = entry.read_text(encoding="utf-8")
-    assert "from pacesync_sidecar.__main__ import main" in content
+    assert "from paqestra_sidecar.__main__ import main" in content
     assert "sys.exit(main())" in content
 
 
 def test_build_target_name_and_onedir_contract() -> None:
-    assert build_module.TARGET_NAME == "pacesync-sidecar"
+    assert build_module.TARGET_NAME == "paqestra-sidecar"
     assert build_module.EXECUTABLE.name.endswith(".exe")
-    assert build_module.EXECUTABLE.parent.name == "pacesync-sidecar"
+    assert build_module.EXECUTABLE.parent.name == "paqestra-sidecar"

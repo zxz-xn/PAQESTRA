@@ -1,4 +1,4 @@
-"""Entry point: stdio JSON-RPC lifecycle for the Pacesync sidecar.
+"""Entry point: stdio JSON-RPC lifecycle for the PAQESTRA sidecar.
 
 * ``stdin`` is read on a dedicated thread and handed to the asyncio loop through
   a queue - the most reliable pattern on Windows' Proactor event loop.
@@ -61,10 +61,10 @@ _RUNTIME: SidecarRuntime | None = None
 
 
 def resolve_data_dir(cli_value: str | Path | None) -> Path:
-    """Resolve the data directory: CLI > ``PACESYNC_DATA_DIR`` > %LOCALAPPDATA%."""
+    """Resolve the data directory: CLI > ``PAQESTRA_DATA_DIR`` > %LOCALAPPDATA%."""
     if cli_value:
         return Path(cli_value).expanduser()
-    env_value = os.environ.get("PACESYNC_DATA_DIR")
+    env_value = os.environ.get("PAQESTRA_DATA_DIR")
     if env_value:
         return Path(env_value).expanduser()
     return default_data_dir()
@@ -72,9 +72,9 @@ def resolve_data_dir(cli_value: str | Path | None) -> Path:
 
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
-        prog="pacesync-sidecar",
+        prog="paqestra-sidecar",
         description=(
-            "Pacesync Python sidecar: stdio JSON-RPC 2.0 service for iOS device discovery, "
+            "PAQESTRA Python sidecar: stdio JSON-RPC 2.0 service for iOS device discovery, "
             "Developer Disk Image preparation, RSD tunnels and location simulation."
         ),
     )
@@ -83,7 +83,7 @@ def build_parser() -> argparse.ArgumentParser:
         metavar="PATH",
         type=Path,
         default=None,
-        help=("data directory (default: $PACESYNC_DATA_DIR, then %%LOCALAPPDATA%%\\Pacesync)"),
+        help=("data directory (default: $PAQESTRA_DATA_DIR, then %%LOCALAPPDATA%%\\PAQESTRA)"),
     )
     parser.add_argument(
         "--log-level",
@@ -106,7 +106,7 @@ class _StdinPump:
     def __init__(self, loop: asyncio.AbstractEventLoop, queue: asyncio.Queue[object]) -> None:
         self._loop = loop
         self._queue = queue
-        self._thread = threading.Thread(target=self._run, name="pacesync-stdin", daemon=True)
+        self._thread = threading.Thread(target=self._run, name="paqestra-stdin", daemon=True)
         self._stop = threading.Event()
 
     def start(self) -> None:
@@ -184,7 +184,7 @@ class SidecarRuntime:
         try:
             self.storage.initialize()
         except AppError as exc:
-            print(f"pacesync-sidecar: {exc.message}: {exc.detail or ''}", file=sys.stderr)
+            print(f"paqestra-sidecar: {exc.message}: {exc.detail or ''}", file=sys.stderr)
             return EXIT_ERROR
         self.settings = self.storage.load_settings()
         dirty_state = self.storage.read_state()

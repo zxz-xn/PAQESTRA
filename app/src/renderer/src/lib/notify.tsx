@@ -32,9 +32,9 @@ function fallback(type: string, content: string): void {
   // Before the Ant Design App context is mounted (or in tests) the console is
   // the only safe sink; this is a development diagnostic, not a silent failure.
   if (type === 'error') {
-    console.error(`[pacesync] ${content}`);
+    console.error(`[paqestra] ${content}`);
   } else {
-    console.warn(`[pacesync] ${content}`);
+    console.warn(`[paqestra] ${content}`);
   }
 }
 

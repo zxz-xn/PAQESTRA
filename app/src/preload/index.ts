@@ -1,7 +1,7 @@
 import { contextBridge, ipcRenderer } from 'electron';
 import { CHANNELS } from '@shared/channels';
 import type { AppErrorPayload } from '@shared/errors';
-import type { IpcResult, PacesyncApi } from '@shared/ipc';
+import type { IpcResult, PaqestraApi } from '@shared/ipc';
 import type { RpcEvent, RpcMethodName, RpcParams, RpcResult } from '@shared/rpc';
 import type {
   AppInfo,
@@ -20,9 +20,9 @@ import type {
 async function invoke<T>(channel: string, args?: unknown): Promise<T> {
   const result = (await ipcRenderer.invoke(channel, args)) as IpcResult<T> | undefined;
   if (!result || typeof result !== 'object' || typeof result.ok !== 'boolean') {
-    throw Object.assign(new Error('The Pacesync main process returned an invalid response.'), {
+    throw Object.assign(new Error('The PAQESTRA main process returned an invalid response.'), {
       code: 'E_INTERNAL',
-      hint: 'Restart Pacesync. If the problem persists, export the log bundle.',
+      hint: 'Restart PAQESTRA. If the problem persists, export the log bundle.',
     } satisfies Partial<AppErrorPayload>);
   }
   if (!result.ok) {
@@ -43,7 +43,7 @@ function subscribe<T>(channel: string, callback: (payload: T) => void): () => vo
   return () => ipcRenderer.removeListener(channel, listener);
 }
 
-const api: PacesyncApi = {
+const api: PaqestraApi = {
   app: {
     getInfo: () => invoke<AppInfo>(CHANNELS.appGetInfo),
     quit: () => {
@@ -117,4 +117,4 @@ const api: PacesyncApi = {
   },
 };
 
-contextBridge.exposeInMainWorld('pacesync', api);
+contextBridge.exposeInMainWorld('paqestra', api);

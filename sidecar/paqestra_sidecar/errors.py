@@ -71,7 +71,7 @@ DEFAULT_HINTS: Final[dict[str, str]] = {
     ),
     "E_DDI_UNAVAILABLE": (
         "Connect to the internet and retry. If it keeps failing, place the matching "
-        "Developer Disk Image in the Pacesync data directory manually."
+        "Developer Disk Image in the PAQESTRA data directory manually."
     ),
     "E_DDI_MOUNT_FAILED": (
         "Restart the iPhone, reconnect it with a different USB cable or port, then retry."
@@ -82,10 +82,10 @@ DEFAULT_HINTS: Final[dict[str, str]] = {
     ),
     "E_TUNNEL_NOT_SUPPORTED": (
         "iOS 17.0-17.3 on Windows requires starting tunneld as administrator. Update iOS to "
-        "17.4 or later, or restart Pacesync as administrator, then retry."
+        "17.4 or later, or restart PAQESTRA as administrator, then retry."
     ),
     "E_IOS_UNSUPPORTED": (
-        "Pacesync supports iOS 16, 17 and 18. Update the device to a supported iOS version."
+        "PAQESTRA supports iOS 16, 17 and 18. Update the device to a supported iOS version."
     ),
     "E_LOCATION_SERVICE_UNAVAILABLE": (
         "Open the diagnostics page and check the location service item, reconnect the device "
@@ -97,18 +97,18 @@ DEFAULT_HINTS: Final[dict[str, str]] = {
         "Check the number of route points (2-10000), the coordinate ranges and that "
         "consecutive points are more than 0.5 m apart."
     ),
-    "E_INVALID_PARAMS": "Check the request parameters against the Pacesync RPC contract.",
+    "E_INVALID_PARAMS": "Check the request parameters against the PAQESTRA RPC contract.",
     "E_DEVICE_DISCONNECTED": "Reconnect the iPhone, then start the simulation again.",
-    "E_IO": "Check the permissions and free disk space of the Pacesync data directory.",
+    "E_IO": "Check the permissions and free disk space of the PAQESTRA data directory.",
     "E_DB": (
-        "Check the permissions and free disk space of the Pacesync data directory, then "
-        "restart Pacesync."
+        "Check the permissions and free disk space of the PAQESTRA data directory, then "
+        "restart PAQESTRA."
     ),
     "E_TIMEOUT": "Retry the operation.",
     "E_CANCELLED": "Retry the operation.",
-    "E_SIDECAR_UNAVAILABLE": "Wait for the sidecar to become ready, or restart Pacesync.",
+    "E_SIDECAR_UNAVAILABLE": "Wait for the sidecar to become ready, or restart PAQESTRA.",
     "E_SIDECAR_CRASHED": (
-        "Restart Pacesync. If the sidecar keeps crashing, export the log bundle for support."
+        "Restart PAQESTRA. If the sidecar keeps crashing, export the log bundle for support."
     ),
     "E_UPDATE_CHECK_FAILED": "Check the network connection and retry later.",
     "E_INTERNAL": (

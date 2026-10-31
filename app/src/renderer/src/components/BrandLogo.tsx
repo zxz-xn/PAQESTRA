@@ -1,5 +1,5 @@
 /**
- * Original Pacesync brand mark: a blue gradient circular badge with a running
+ * Original PAQESTRA brand mark: a blue gradient circular badge with a running
  * shoe silhouette, speed lines and a pulse polyline (pace + track + sync).
  * Drawn entirely here; no third-party or platform artwork is used.
  */
@@ -10,7 +10,7 @@ interface BrandLogoProps {
   title?: string;
 }
 
-export function BrandLogo({ size = 36, className, title = 'Pacesync' }: BrandLogoProps) {
+export function BrandLogo({ size = 36, className, title = 'PAQESTRA' }: BrandLogoProps) {
   return (
     <svg
       width={size}

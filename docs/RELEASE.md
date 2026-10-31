@@ -1,6 +1,6 @@
 # Release process
 
-This document describes how to cut a Pacesync release. v1.0 is Windows x64 only
+This document describes how to cut a PAQESTRA release. v1.0 is Windows x64 only
 and **not code signed** — the notes and checksum instructions below are part of
 the release, not an afterthought.
 
@@ -48,7 +48,7 @@ npm run version:sync
 node scripts/sync-version.mjs --check
 
 # 2. add the dated section to CHANGELOG.md, then
-git add package.json app/package.json sidecar/pyproject.toml sidecar/pacesync_sidecar/__init__.py CHANGELOG.md
+git add package.json app/package.json sidecar/pyproject.toml sidecar/paqestra_sidecar/__init__.py CHANGELOG.md
 git commit -m "chore(release): v1.0.0"
 ```
 
@@ -67,8 +67,8 @@ Expected artifacts in `app/dist/`:
 
 | File | Description |
 | --- | --- |
-| `Pacesync-Setup-1.0.0.exe` | NSIS installer, per-user, no administrator required |
-| `Pacesync-1.0.0-portable.zip` | Extract-and-run portable build |
+| `PAQESTRA-Setup-1.0.0.exe` | NSIS installer, per-user, no administrator required |
+| `PAQESTRA-1.0.0-portable.zip` | Extract-and-run portable build |
 | `sha256.txt` | `sha256sum`-compatible checksums of the two files above |
 
 Smoke-test the built artifacts before publishing:
@@ -81,14 +81,14 @@ Smoke-test the built artifacts before publishing:
 3. Verify the checksums match `sha256.txt`:
 
    ```powershell
-   Get-FileHash .\Pacesync-Setup-1.0.0.exe -Algorithm SHA256
-   Get-FileHash .\Pacesync-1.0.0-portable.zip -Algorithm SHA256
+   Get-FileHash .\PAQESTRA-Setup-1.0.0.exe -Algorithm SHA256
+   Get-FileHash .\PAQESTRA-1.0.0-portable.zip -Algorithm SHA256
    ```
 
 ## 4. Tag and push
 
 ```powershell
-git tag -a v1.0.0 -m "Pacesync 1.0.0"
+git tag -a v1.0.0 -m "PAQESTRA 1.0.0"
 git push origin main
 git push origin v1.0.0
 ```
@@ -102,7 +102,7 @@ Pushing a `v*` tag triggers `.github/workflows/release.yml`, which:
    portable zip,
 5. verifies the version sync and generates `sha256.txt`,
 6. creates/updates the GitHub Release with `softprops/action-gh-release@v2` and
-   uploads `Pacesync-Setup-<version>.exe`, `Pacesync-<version>-portable.zip`,
+   uploads `PAQESTRA-Setup-<version>.exe`, `PAQESTRA-<version>-portable.zip`,
    `sha256.txt` and `CHANGELOG.md`, with bilingual release notes.
 
 Monitor the run under **Actions → Release**. If it fails, fix the problem, delete
@@ -126,20 +126,20 @@ SHA-256 checksums are in sha256.txt.
 $notes | Out-File -Encoding utf8 release-notes.md
 
 gh release create v1.0.0 `
-  .\app\dist\Pacesync-Setup-1.0.0.exe `
-  .\app\dist\Pacesync-1.0.0-portable.zip `
+  .\app\dist\PAQESTRA-Setup-1.0.0.exe `
+  .\app\dist\PAQESTRA-1.0.0-portable.zip `
   .\app\dist\sha256.txt `
   .\CHANGELOG.md `
-  --title "Pacesync 1.0.0" `
+  --title "PAQESTRA 1.0.0" `
   --notes-file .\release-notes.md
 ```
 
 ### Option B — GitHub web UI
 
 1. **Releases → Draft a new release**.
-2. Choose tag `v1.0.0` (create it on the release commit), title `Pacesync 1.0.0`.
+2. Choose tag `v1.0.0` (create it on the release commit), title `PAQESTRA 1.0.0`.
 3. Paste the bilingual notes below (adapt the changelog highlights).
-4. Upload `Pacesync-Setup-1.0.0.exe`, `Pacesync-1.0.0-portable.zip`,
+4. Upload `PAQESTRA-Setup-1.0.0.exe`, `PAQESTRA-1.0.0-portable.zip`,
    `sha256.txt`, `CHANGELOG.md`.
 5. Tick **Set as the latest release**, publish.
 6. Verify each asset downloads and the SHA-256 matches `sha256.txt`.
@@ -147,9 +147,9 @@ gh release create v1.0.0 `
 ## 6. Release notes template
 
 ```markdown
-# Pacesync 1.0.0
+# PAQESTRA 1.0.0
 
-Pacesync is an open-source Windows tool for simulating an iPhone's location and
+PAQESTRA is an open-source Windows tool for simulating an iPhone's location and
 debugging routes on your own or explicitly authorized devices. It is an
 independent project, not affiliated with Apple Inc. Use it only for development
 and testing.
@@ -169,15 +169,15 @@ and testing.
 
 | Asset | Notes |
 | --- | --- |
-| `Pacesync-Setup-1.0.0.exe` | Per-user installer (no administrator required) |
-| `Pacesync-1.0.0-portable.zip` | Extract and run |
+| `PAQESTRA-Setup-1.0.0.exe` | Per-user installer (no administrator required) |
+| `PAQESTRA-1.0.0-portable.zip` | Extract and run |
 | `sha256.txt` | Verify your download (see below) |
 
 The build is **not code signed**; Windows SmartScreen may show a warning.
 Verify the SHA-256:
 
 ```powershell
-Get-FileHash .\Pacesync-Setup-1.0.0.exe -Algorithm SHA256
+Get-FileHash .\PAQESTRA-Setup-1.0.0.exe -Algorithm SHA256
 # compare with sha256.txt in the release assets
 ```
 
@@ -194,12 +194,12 @@ Get-FileHash .\Pacesync-Setup-1.0.0.exe -Algorithm SHA256
 
 ## 中文说明
 
-Pacesync 是开源的 Windows iPhone 定位模拟与路线调试工具，仅用于你拥有或获得明确授权的
+PAQESTRA 是开源的 Windows iPhone 定位模拟与路线调试工具，仅用于你拥有或获得明确授权的
 设备上的开发与测试，与 Apple Inc. 无关联。**严禁用于校园跑代跑、伪造运动数据、刷成绩、
 考试作弊或其他违规用途。**
 
-- 下载：安装版 `Pacesync-Setup-1.0.0.exe`（按用户安装，无需管理员），或便携版
-  `Pacesync-1.0.0-portable.zip`。
+- 下载：安装版 `PAQESTRA-Setup-1.0.0.exe`（按用户安装，无需管理员），或便携版
+  `PAQESTRA-1.0.0-portable.zip`。
 - 未做代码签名，SmartScreen 可能提示；请用 `sha256.txt` 校验下载文件。
 - 需经典 iTunes 提供 Apple Mobile Device Service；iOS 16 需运行时获取 DDI；
   iOS 17.0–17.3 在 Windows 需以管理员运行 tunneld。
