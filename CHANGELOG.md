@@ -9,6 +9,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 _Nothing yet._
 
+## [1.0.3] - 2026-10-31
+
+### Changed
+
+- Default UI language is now **Simplified Chinese** (English is still one click
+  away in Settings and is remembered per installation).
+- Default map provider is now **AMap (高德)** instead of OpenStreetMap, which is
+  a better default for the target audience; OpenStreetMap, Tencent and custom
+  tile providers remain selectable.
+- Documentation screenshots were regenerated with the Chinese UI and the AMap
+  default.
+
 ## [1.0.2] - 2026-10-31
 
 ### Fixed
@@ -150,7 +162,8 @@ First public release. Windows 10/11 x64, iOS 16/17/18.
   verification” have not been validated by the maintainers on that exact
   configuration.
 
-[Unreleased]: https://github.com/paqestra/paqestra/compare/v1.0.2...HEAD
+[Unreleased]: https://github.com/paqestra/paqestra/compare/v1.0.3...HEAD
+[1.0.3]: https://github.com/paqestra/paqestra/releases/tag/v1.0.3
 [1.0.2]: https://github.com/paqestra/paqestra/releases/tag/v1.0.2
 [1.0.1]: https://github.com/paqestra/paqestra/releases/tag/v1.0.1
 [1.0.0]: https://github.com/paqestra/paqestra/releases/tag/v1.0.0

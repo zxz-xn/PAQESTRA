@@ -307,7 +307,7 @@ export function SimulatorPage(): JSX.Element {
         >
           <MapView
             points={routePoints}
-            provider={settings?.mapProvider ?? 'osm'}
+            provider={settings?.mapProvider ?? 'amap'}
             customTileUrl={settings?.mapCustomTileUrl ?? ''}
             apiKey={settings?.mapApiKey ?? ''}
             livePosition={livePosition}

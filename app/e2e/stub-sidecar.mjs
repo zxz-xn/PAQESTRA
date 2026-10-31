@@ -34,7 +34,7 @@ const settings = {
   defaultSpeedMps: 5,
   tickIntervalMs: 1000,
   units: 'metric',
-  mapProvider: 'osm',
+  mapProvider: 'amap',
   mapCustomTileUrl: '',
   mapApiKey: '',
   updateCheckEnabled: false,

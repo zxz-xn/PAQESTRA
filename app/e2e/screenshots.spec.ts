@@ -24,7 +24,7 @@ test.describe.configure({ mode: 'serial' });
 
 test('capture documentation screenshots', async () => {
   mkdirSync(outputDir, { recursive: true });
-  const launched = await launchApp({ packaged: true });
+  const launched = await launchApp({ packaged: true, language: 'zh-CN' });
   const { page } = launched;
   try {
     await page.setViewportSize({ width: 1280, height: 800 });
@@ -32,13 +32,6 @@ test('capture documentation screenshots', async () => {
     await page.screenshot({ path: join(outputDir, 'disclaimer.png') });
 
     await acceptDisclaimer(page);
-
-    // Use the AMap tile preset so the map screenshots contain real map tiles.
-    await goto(page, 'nav-settings');
-    await page.getByTestId('settings-map-provider').locator('.ant-select-selector').click();
-    await page.getByTitle('AMap (GCJ-02)').click();
-    await page.getByTestId('settings-map-save').click();
-    await page.waitForTimeout(600);
 
     await goto(page, 'nav-devices');
     await page.waitForTimeout(600);
@@ -57,13 +50,13 @@ test('capture documentation screenshots', async () => {
 
     await ensureActiveDevice(page);
     await goto(page, 'nav-simulator');
-    await expect(page.getByTestId('sim-state')).toContainText(/idle/i, { timeout: 20_000 });
+    await expect(page.getByTestId('sim-start')).toBeEnabled({ timeout: 20_000 });
     await page.getByTestId('sim-start').click();
-    await expect(page.getByTestId('sim-state')).toContainText(/running/i, { timeout: 20_000 });
+    await expect(page.getByTestId('sim-pause')).toBeVisible({ timeout: 20_000 });
     await page.waitForTimeout(2_500);
     await page.screenshot({ path: join(outputDir, 'simulator.png') });
     await page.getByTestId('sim-stop').click();
-    await expect(page.getByTestId('sim-state')).toContainText(/idle/i);
+    await expect(page.getByTestId('sim-start')).toBeVisible({ timeout: 20_000 });
 
     await goto(page, 'nav-logs');
     await page.waitForTimeout(600);

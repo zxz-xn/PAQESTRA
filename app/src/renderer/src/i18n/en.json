@@ -304,7 +304,7 @@
     "title": "Map workspace",
     "subtitle": "Click the map to drop points, drag them to adjust, then set a single location or build a route.",
     "provider": "Map provider",
-    "providerHint": "OSM is used by default. Chinese providers are converted automatically; custom tiles support {s}, {x}, {y}, {z} and {key}.",
+    "providerHint": "AMap is used by default. Chinese providers are converted automatically; custom tiles support {s}, {x}, {y}, {z} and {key}.",
     "providers": {
       "osm": "OpenStreetMap",
       "amap": "AMap (GCJ-02)",
@@ -326,7 +326,7 @@
     "clearLocation": "Clear location",
     "setting": "Setting location…",
     "clearing": "Clearing location…",
-    "setSuccess": "Simulated location set to {{lat}}, {{lng}}.",
+    "setSuccess": "Simulated location set to {{latitude}}, {{longitude}}.",
     "clearSuccess": "Simulated location cleared. The device shows its real position again.",
     "setFailed": "Could not set the location.",
     "clearFailed": "Could not clear the location.",

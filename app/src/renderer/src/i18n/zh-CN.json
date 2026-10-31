@@ -326,7 +326,7 @@
     "clearLocation": "清除定位",
     "setting": "正在设置定位…",
     "clearing": "正在清除定位…",
-    "setSuccess": "模拟定位已设置为 {{lat}}, {{lng}}。",
+    "setSuccess": "模拟定位已设置为 {{latitude}}, {{longitude}}。",
     "clearSuccess": "模拟定位已清除，设备已恢复真实位置。",
     "setFailed": "无法设置定位。",
     "clearFailed": "无法清除定位。",

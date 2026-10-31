@@ -53,7 +53,7 @@ DEFAULT_SETTINGS: Final[dict[str, Any]] = {
     "defaultSpeedMps": 1.4,
     "tickIntervalMs": DEFAULT_TICK_INTERVAL_MS,
     "units": "metric",
-    "mapProvider": "osm",
+    "mapProvider": "amap",
     "mapCustomTileUrl": "",
     "mapApiKey": "",
     "updateCheckEnabled": True,
@@ -455,7 +455,7 @@ class AppSettings:
     default_speed_mps: float = 1.4
     tick_interval_ms: int = DEFAULT_TICK_INTERVAL_MS
     units: str = "metric"
-    map_provider: str = "osm"
+    map_provider: str = "amap"
     map_custom_tile_url: str = ""
     map_api_key: str = ""
     update_check_enabled: bool = True

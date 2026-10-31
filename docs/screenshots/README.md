@@ -11,7 +11,7 @@ directory. `app-icon.png` is a copy of the generated app icon.
 | File | Page / state | Notes |
 | --- | --- | --- |
 | `devices.png` | Devices page, two mock iPhones listed | Shows name/model/iOS/connection, simulation target and a diagnostics entry point |
-| `map.png` | Map workspace showing a route around Beijing | Captured with the AMap tile preset; attribution must stay visible |
+| `map.png` | Map workspace showing a route around Beijing | AMap is the default tile provider; attribution must stay visible |
 | `routes.png` | Routes page after pasting a 5-point demo route | Shows the point list and distance |
 | `simulator.png` | Simulator running a route at 5 m/s | HUD with state, speed, progress, ETA and map |
 | `logs.png` | Logs page with the level filter | Mock log lines only |
@@ -28,15 +28,14 @@ extras (dark theme, paused simulation, GIF) may be added later under new names.
 
 - Render at **1280×800** (the app's default window bounds) and export the PNG
   without resizing.
-- Default shots use the English UI and light theme; if Chinese/dark variants are
+- Default shots use the Simplified Chinese UI (the product default) and light theme; if English/dark variants are
   added, suffix them (`devices.zh-CN.png`, `map.dark.png`).
 - Use the mock sidecar data only. Never show a real UDID, serial number, Apple
   ID, personal map position or map API key. UDIDs are rendered as `***abcd`;
   double-check the diagnostics/settings shots by eye.
-- Keep the tile provider attribution (OpenStreetMap or the preset used for the
-  capture) readable in every map screenshot (tile usage policy). The committed
-  screenshots use the AMap preset because the build machine cannot reach
-  `tile.openstreetmap.org`; OpenStreetMap remains the product default.
+- Keep the tile provider attribution readable in every map screenshot (tile
+  usage policy). The committed screenshots use AMap, the product default; the
+  build machine cannot reach `tile.openstreetmap.org`.
 - A GIF (optional) may be recorded for the README hero: 10–15 s, ≤5 MB, showing
   connect → set pin → start a short route → stop/clear, at 1280×800, 10 fps,
   saved as `docs/screenshots/demo.gif`.

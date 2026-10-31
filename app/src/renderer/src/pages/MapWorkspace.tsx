@@ -80,7 +80,7 @@ export function MapWorkspacePage(): JSX.Element {
   }, [loadFavorites]);
 
   const units = settings?.units ?? 'metric';
-  const provider = settings?.mapProvider ?? 'osm';
+  const provider = settings?.mapProvider ?? 'amap';
   const customTileUrl = settings?.mapCustomTileUrl ?? '';
   const apiKey = settings?.mapApiKey ?? '';
   const customMissing = provider === 'custom' && !customTileUrl.trim();
@@ -140,8 +140,8 @@ export function MapWorkspacePage(): JSX.Element {
         ...(activeDevice ? { udid: activeDevice.udid } : {}),
       });
       const message = t('map.setSuccess', {
-        lat: formatCoordinate(parsed.value.lat),
-        lng: formatCoordinate(parsed.value.lng),
+        latitude: formatCoordinate(parsed.value.lat),
+        longitude: formatCoordinate(parsed.value.lng),
       });
       setLastAction(message);
       notifySuccess(message);

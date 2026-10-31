@@ -206,7 +206,7 @@ export interface Preferences {
 }
 
 export const DEFAULT_PREFERENCES: Preferences = {
-  language: 'en',
+  language: 'zh-CN',
   theme: 'system',
   disclaimerAccepted: false,
   disclaimerVersion: 1,

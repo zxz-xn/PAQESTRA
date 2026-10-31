@@ -271,7 +271,7 @@ def test_settings_defaults() -> None:
     payload = settings.to_dict()
     assert payload["defaultSpeedMps"] == 1.4
     assert payload["tickIntervalMs"] == 1000
-    assert payload["mapProvider"] == "osm"
+    assert payload["mapProvider"] == "amap"
     assert payload["updateCheckEnabled"] is True
     assert payload["dataDir"] == "C:/data"
 

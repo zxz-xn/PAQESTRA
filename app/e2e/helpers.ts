@@ -1,4 +1,4 @@
-import { existsSync, mkdtempSync, rmSync } from 'node:fs';
+import { existsSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import {
@@ -24,11 +24,37 @@ const packagedExe = join(appDir, 'dist', 'win-unpacked', 'PAQESTRA.exe');
  * throw-away data directory, so end-to-end runs never touch real user data.
  * Pass `packaged: true` to drive the electron-builder output instead of the
  * development bundles (used for the documentation screenshots).
+ *
+ * The UI language is seeded through preferences.json because the product now
+ * defaults to Simplified Chinese.
  */
 export async function launchApp(
-  options: { acceptedDisclaimer?: boolean; packaged?: boolean } = {},
+  options: {
+    acceptedDisclaimer?: boolean;
+    packaged?: boolean;
+    language?: 'en' | 'zh-CN';
+    theme?: 'light' | 'dark' | 'system';
+  } = {},
 ): Promise<LaunchedApp> {
   const dataDir = mkdtempSync(join(tmpdir(), 'paqestra-e2e-'));
+  writeFileSync(
+    join(dataDir, 'preferences.json'),
+    `${JSON.stringify(
+      {
+        language: options.language ?? 'en',
+        theme: options.theme ?? 'light',
+        disclaimerAccepted: false,
+        disclaimerVersion: 1,
+        minimizeToTray: false,
+        closeToTray: false,
+        launchAtLogin: false,
+        windowBounds: { width: 1280, height: 800, x: null, y: null, maximized: false },
+      },
+      null,
+      2,
+    )}\n`,
+    'utf8',
+  );
   // The host environment may run under ELECTRON_RUN_AS_NODE (for example when
   // the test runner itself is spawned from an Electron-based tool). The app
   // must launch as a real Electron browser process, so the variable is removed
@@ -92,7 +118,9 @@ export async function ensureActiveDevice(page: Page): Promise<void> {
   const connect = page.getByTestId('device-connect').first();
   if ((await connect.count()) > 0) {
     await connect.click();
-    await expect(page.getByTestId('device-status').first()).toContainText(/connected|ready/i, {
+    // The disconnect button only exists once the device session is connected,
+    // which keeps this helper independent of the UI language.
+    await expect(page.getByTestId('device-disconnect').first()).toBeVisible({
       timeout: 15_000,
     });
   }

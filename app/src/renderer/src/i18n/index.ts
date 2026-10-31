@@ -14,7 +14,7 @@ export const resources = {
 } as const;
 
 export const SUPPORTED_LANGUAGES: readonly Language[] = ['en', 'zh-CN'];
-export const FALLBACK_LANGUAGE: Language = 'en';
+export const FALLBACK_LANGUAGE: Language = 'zh-CN';
 
 export function isSupportedLanguage(value: unknown): value is Language {
   return value === 'en' || value === 'zh-CN';
