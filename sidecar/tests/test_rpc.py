@@ -347,9 +347,12 @@ def test_device_list_service_unavailable(tmp_path: Path) -> None:
 def test_device_info_and_connect_use_manager(bundle: Any) -> None:
     info = call(bundle, "device.info", {"udid": "00008110-001234567890001E"})
     assert info["udid"] == "00008110-001234567890001E"
-    assert info["connected"] is True
+    # device.info only probes the device; the session is created by Connect.
+    assert info["connected"] is False
+    assert "Ready to connect" in info["message"]
     status = call(bundle, "device.connect", {"udid": "00008110-001234567890001E"})
     assert status["trusted"] is True
+    assert status["connected"] is True
     assert bundle.manager.connect_calls == ["00008110-001234567890001E"]
 
 

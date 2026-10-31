@@ -302,20 +302,31 @@ class FakeManager:
         if self.status is not None:
             return self.status
         info = next((item for item in self.devices if item.udid == udid), None)
+        version = info.ios_version if info else "17.4"
         return DeviceStatus(
             udid=udid,
-            connected=True,
+            connected=False,
             trusted=True,
             developer_mode=True,
             ddi_mounted=False,
             tunnel="idle",
             location_channel="unavailable",
-            message=f"Device is ready (iOS {info.ios_version if info else '17.4'})",
+            message=f"Ready to connect (iOS {version})",
         )
 
     async def connect(self, udid: str) -> DeviceStatus:
         self.connect_calls.append(udid)
-        return await self.get_status(udid)
+        status = await self.get_status(udid)
+        return DeviceStatus(
+            udid=status.udid,
+            connected=True,
+            trusted=status.trusted,
+            developer_mode=status.developer_mode,
+            ddi_mounted=True,
+            tunnel="up",
+            location_channel="dvt",
+            message=f"Connected (iOS {status.message.split('iOS ')[-1].rstrip(')')})",
+        )
 
     async def disconnect(self, udid: str) -> None:
         self.disconnect_calls.append(udid)

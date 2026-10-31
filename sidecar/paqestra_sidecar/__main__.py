@@ -349,7 +349,11 @@ def _self_test() -> int:
     of failing on a user's phone.
     """
     try:
+        # pyimg4 reads its own version via importlib.metadata; the frozen build
+        # must carry its .dist-info (see build.py --copy-metadata).
+        import pyimg4
         from pymobiledevice3 import service_connection
+        from pymobiledevice3.remote.userspace_tunnel import UserspaceRsdTunnel
         from pymobiledevice3.services.dvt.instruments.dvt_provider import (
             DvtProvider,
         )
@@ -360,8 +364,14 @@ def _self_test() -> int:
 
         from . import devices, diagnostics, location, rpc, storage
 
-        del service_connection, DvtProvider, LocationSimulation, DtSimulateLocation
-        del devices, diagnostics, location, rpc, storage
+        # On Windows the tunnel loads wintun.dll from pytun_pmd3 package data.
+        if sys.platform == "win32":
+            from pytun_pmd3 import wintun
+
+            del wintun
+
+        del service_connection, UserspaceRsdTunnel, DvtProvider, LocationSimulation
+        del DtSimulateLocation, devices, diagnostics, location, rpc, storage, pyimg4
     except Exception:
         traceback.print_exc(file=sys.stderr)
         return EXIT_ERROR

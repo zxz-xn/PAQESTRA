@@ -9,6 +9,24 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 _Nothing yet._
 
+## [1.0.2] - 2026-10-31
+
+### Fixed
+
+- **Tunnel creation failed in installed builds** with
+  `PyInstallerImportError ... wintun.dll`. The frozen sidecar now bundles
+  `pytun_pmd3` package data (`--collect-all pytun_pmd3`), so the userspace RSD
+  tunnel works on iOS 17.4+ and iOS 26.
+- **Developer Disk Image step failed** with `No package metadata was found for
+  pyimg4`: `pyimg4` reads its own version through `importlib.metadata`, so its
+  `.dist-info` is now copied into the bundle (`--copy-metadata pyimg4`).
+- `device.info` no longer reports `connected: true` for a trusted device that
+  has not been prepared yet. The UI used to show a green “Connected” card with
+  an unavailable location channel and no Connect button; it now shows
+  “Ready to connect” and the Connect button.
+- `--self-test` now also imports the tunnel/wintun and pyimg4 paths, so CI
+  catches these packaging regressions before a release.
+
 ## [1.0.1] - 2026-10-31
 
 ### Fixed
@@ -132,6 +150,7 @@ First public release. Windows 10/11 x64, iOS 16/17/18.
   verification” have not been validated by the maintainers on that exact
   configuration.
 
-[Unreleased]: https://github.com/paqestra/paqestra/compare/v1.0.1...HEAD
+[Unreleased]: https://github.com/paqestra/paqestra/compare/v1.0.2...HEAD
+[1.0.2]: https://github.com/paqestra/paqestra/releases/tag/v1.0.2
 [1.0.1]: https://github.com/paqestra/paqestra/releases/tag/v1.0.1
 [1.0.0]: https://github.com/paqestra/paqestra/releases/tag/v1.0.0

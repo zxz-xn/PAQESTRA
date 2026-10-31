@@ -721,13 +721,17 @@ class DeviceManager:
             version = str(_read_attr(lockdown, "product_version", "") or info.ios_version)
             major = parse_ios_major(version)
             developer_mode = await self._developer_mode(lockdown, major)
+            # No session means the device is reachable and trusted but has not
+            # been prepared yet: the tunnel/DDI/DVT channel only exist after an
+            # explicit Connect. Reporting connected=True here made the UI show a
+            # green "Connected" card with an unavailable location channel.
             ddi_mounted = None
-            if trusted:
+            if trusted and major is not None and major <= 16:
                 with contextlib.suppress(Exception):
                     ddi_mounted = await self._backend.is_ddi_mounted(lockdown, version)
             return DeviceStatus(
                 udid=udid,
-                connected=True,
+                connected=False,
                 trusted=trusted,
                 developer_mode=developer_mode,
                 ddi_mounted=ddi_mounted,
@@ -762,7 +766,7 @@ class DeviceManager:
             return "Device is not trusted; unlock it and tap Trust"
         if developer_mode is False:
             return "Developer Mode is disabled"
-        return f"Device is ready (iOS {version or 'unknown'})"
+        return f"Ready to connect (iOS {version or 'unknown'})"
 
     # -- connect / disconnect ---------------------------------------------
 

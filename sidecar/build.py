@@ -130,6 +130,17 @@ def build(args: argparse.Namespace) -> int:
         str(SIDECAR_DIR),
         "--collect-all",
         "pymobiledevice3",
+        # The user-space RSD tunnel creates a TUN adapter on Windows through
+        # pytun_pmd3, which ships wintun.dll as package data. Without this the
+        # frozen sidecar fails with PyInstallerImportError on first Connect.
+        "--collect-all",
+        "pytun_pmd3",
+        # pyimg4 reads its own version through importlib.metadata, so its
+        # .dist-info must be inside the frozen bundle.
+        "--copy-metadata",
+        "pyimg4",
+        "--copy-metadata",
+        "pymobiledevice3",
         "--hidden-import",
         "paqestra_sidecar",
         str(entry),

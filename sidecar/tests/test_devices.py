@@ -231,12 +231,13 @@ def test_start_and_stop_monitor(tmp_path: Path) -> None:
 def test_get_status_reads_pairing_and_developer_mode(tmp_path: Path) -> None:
     manager = make_manager(make_backend(version="17.4"), tmp_path)
     status = run(manager.get_status(UDID))
-    assert status.connected is True
+    assert status.connected is False
     assert status.trusted is True
     assert status.developer_mode is True
     assert status.tunnel == "idle"
     assert status.location_channel == "unavailable"
     assert "17.4" in status.message
+    assert "Ready to connect" in status.message
 
 
 def test_get_status_untrusted(tmp_path: Path) -> None:

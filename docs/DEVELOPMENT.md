@@ -225,12 +225,16 @@ registry`); the sidecar build itself uses the interpreter of
 
 - `sidecar/build.py` uses PyInstaller (dev extra: `>= 6.22`; CI installs the
   current 6.22.x) onedir with `--collect-all pymobiledevice3`.
+- The frozen bundle needs more than Python modules: `--collect-all pytun_pmd3`
+  ships `wintun.dll` used by the userspace RSD tunnel, and `--copy-metadata
+  pyimg4` keeps the `.dist-info` that `pyimg4` reads through
+  `importlib.metadata`. Missing either one breaks Connect on a real device.
 - Heavy optional modules that PAQESTRA never imports (`av`, `matplotlib`,
   `pandas`, `tkinter`, Qt bindings, …) are excluded with `--exclude-module`.
   Keep this list conservative: `pymobiledevice3.service_connection` imports
   `pygments`, so excluding it breaks every device connection. CI validates the
   frozen executable with `--version`, `--self-test` (imports the whole device
-  stack) and an RPC smoke test.
+  stack, wintun and pyimg4) and an RPC smoke test.
 - PyInstaller is a **build-time tool only**; its GPL-2.0-with-exception
   bootloader license does not change the GPL-3.0-or-later license of PAQESTRA.
   See [THIRD_PARTY_LICENSES.md](../THIRD_PARTY_LICENSES.md).
