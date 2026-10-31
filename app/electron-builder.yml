@@ -1,0 +1,52 @@
+appId: io.github.pacesync.pacesync
+productName: Pacesync
+copyright: Copyright © 2026 Pacesync contributors
+
+directories:
+  buildResources: build
+  output: dist
+
+asar: true
+compression: normal
+files:
+  - out/**
+  - package.json
+  - '!**/*.map'
+  - '!**/*.ts'
+
+extraResources:
+  - from: ../sidecar/dist/pacesync-sidecar
+    to: sidecar
+    filter:
+      - '**/*'
+
+win:
+  icon: build/icon.ico
+  artifactName: '${productName}-${version}-portable.${ext}'
+  target:
+    - target: nsis
+      arch:
+        - x64
+    - target: zip
+      arch:
+        - x64
+
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  allowElevation: false
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: Pacesync
+  artifactName: '${productName}-Setup-${version}.${ext}'
+  deleteAppDataOnUninstall: false
+  include: build/installer.nsh
+
+# The portable zip target is produced from the same unpacked payload. A single
+# portable .exe is intentionally not shipped: the documented "portable" flavor
+# is the zip, which keeps the Python sidecar on disk and starts faster.
+zip:
+  artifactName: '${productName}-${version}-portable.${ext}'
+
+publish: null

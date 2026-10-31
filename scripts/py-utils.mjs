@@ -1,0 +1,101 @@
+#!/usr/bin/env node
+/**
+ * Shared helpers for the repository's build scripts. Keeping Python discovery
+ * in one place means `npm run build`, `npm run test:sidecar` and CI all agree.
+ */
+import { spawnSync } from 'node:child_process';
+import { existsSync, readdirSync, statSync } from 'node:fs';
+import { join } from 'node:path';
+
+export const isWindows = process.platform === 'win32';
+
+export function repoRoot() {
+  return process.env.PACESYNC_REPO_ROOT ?? process.cwd();
+}
+
+export function sidecarVenvPython(root) {
+  return join(root, 'sidecar', '.venv', isWindows ? 'Scripts' : 'bin', isWindows ? 'python.exe' : 'python');
+}
+
+export function capture(command, args, cwd) {
+  const result = spawnSync(command, args, {
+    encoding: 'utf8',
+    shell: isWindows,
+    cwd,
+    env: process.env
+  });
+  if (result.status !== 0) return null;
+  return `${result.stdout ?? ''}${result.stderr ?? ''}`.trim();
+}
+
+/** Finds a usable Python 3.10+ interpreter, preferring the sidecar venv. */
+export function findPython(root) {
+  const venv = sidecarVenvPython(root);
+  if (existsSync(venv)) {
+    const version = capture(venv, ['--version'], root);
+    if (version) return { command: venv, prefix: [], version, venv: true };
+  }
+  if (process.env.PACESYNC_PYTHON) {
+    const version = capture(process.env.PACESYNC_PYTHON, ['--version'], root);
+    if (version) return { command: process.env.PACESYNC_PYTHON, prefix: [], version, venv: false };
+    throw new Error(`PACESYNC_PYTHON is set but not executable: ${process.env.PACESYNC_PYTHON}`);
+  }
+  const candidates = isWindows
+    ? [
+        { command: 'python', prefix: [] },
+        { command: 'py', prefix: ['-3.12'] },
+        { command: 'py', prefix: ['-3'] }
+      ]
+    : [
+        { command: 'python3', prefix: [] },
+        { command: 'python', prefix: [] }
+      ];
+  for (const candidate of candidates) {
+    const version = capture(candidate.command, [...candidate.prefix, '--version'], root);
+    if (!version) continue;
+    const match = /Python (\d+)\.(\d+)/.exec(version);
+    if (!match) continue;
+    const major = Number(match[1]);
+    const minor = Number(match[2]);
+    if (major > 3 || (major === 3 && minor >= 10)) {
+      return { command: candidate.command, prefix: candidate.prefix, version, venv: false };
+    }
+  }
+  throw new Error(
+    'Python 3.10+ was not found. Run `npm run setup` (it creates sidecar/.venv) or install Python 3.12 from python.org.'
+  );
+}
+
+export function run(command, args, options = {}) {
+  process.stdout.write(`> ${command} ${args.join(' ')}\n`);
+  const result = spawnSync(command, args, {
+    stdio: 'inherit',
+    cwd: options.cwd,
+    env: { ...process.env, ...(options.env ?? {}) },
+    shell: isWindows
+  });
+  if (result.error) throw result.error;
+  if (result.status !== 0) {
+    const error = new Error(`Command failed (exit ${result.status}): ${command} ${args.join(' ')}`);
+    error.exitCode = result.status ?? 1;
+    throw error;
+  }
+}
+
+export function dirSizeBytes(directory) {
+  if (!existsSync(directory)) return 0;
+  let total = 0;
+  for (const name of readdirSync(directory)) {
+    const full = join(directory, name);
+    const stats = statSync(full);
+    total += stats.isDirectory() ? dirSizeBytes(full) : stats.size;
+  }
+  return total;
+}
+
+export function formatBytes(bytes) {
+  if (bytes < 1024) return `${bytes} B`;
+  if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KiB`;
+  if (bytes < 1024 * 1024 * 1024) return `${(bytes / 1024 / 1024).toFixed(1)} MiB`;
+  return `${(bytes / 1024 / 1024 / 1024).toFixed(2)} GiB`;
+}

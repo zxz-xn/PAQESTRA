@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" role="img" aria-label="Pacesync">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FCFDFF" />
+      <stop offset="1" stop-color="#E7F1FF" />
+    </linearGradient>
+    <linearGradient id="brand" x1="0.05" y1="0.05" x2="0.95" y2="0.95">
+      <stop offset="0" stop-color="#63CBFF" />
+      <stop offset="0.45" stop-color="#2A7BFF" />
+      <stop offset="1" stop-color="#0A3AC4" />
+    </linearGradient>
+    <linearGradient id="brandDeep" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2A7BFF" />
+      <stop offset="1" stop-color="#0A3AC4" />
+    </linearGradient>
+    <linearGradient id="pulse" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#7FCDFF" stop-opacity="0.35" />
+      <stop offset="0.25" stop-color="#2A7BFF" />
+      <stop offset="0.75" stop-color="#1D63F0" />
+      <stop offset="1" stop-color="#7FCDFF" stop-opacity="0.35" />
+    </linearGradient>
+    <linearGradient id="speed" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#9BDBFF" stop-opacity="0" />
+      <stop offset="0.55" stop-color="#63B7FF" stop-opacity="0.85" />
+      <stop offset="1" stop-color="#2A7BFF" stop-opacity="0.95" />
+    </linearGradient>
+  </defs>
+
+  <!-- rounded app tile -->
+  <rect x="0" y="0" width="1024" height="1024" rx="224" fill="url(#bg)" />
+
+  <!-- broken orbit ring -->
+  <g fill="none" stroke="url(#brand)" stroke-width="52" stroke-linecap="round">
+    <circle cx="512" cy="512" r="332" stroke-dasharray="706 273 706 273" transform="rotate(-42 512 512)" />
+  </g>
+
+  <!-- speed lines -->
+  <g>
+    <rect x="168" y="444" width="252" height="30" rx="15" fill="url(#speed)" />
+    <rect x="136" y="506" width="304" height="30" rx="15" fill="url(#speed)" opacity="0.8" />
+    <rect x="182" y="568" width="238" height="30" rx="15" fill="url(#speed)" opacity="0.55" />
+  </g>
+
+  <!-- shoe sole -->
+  <path
+    fill="url(#brandDeep)"
+    d="M 344 620 C 380 646 472 662 604 662 C 726 662 802 646 828 630 C 844 644 842 674 822 688 C 718 728 448 724 348 682 C 326 666 328 634 344 620 Z"
+  />
+
+  <!-- shoe upper (facing right) -->
+  <path
+    fill="url(#brand)"
+    stroke="#F7FBFF"
+    stroke-width="10"
+    stroke-linejoin="round"
+    d="M 334 610 C 320 538 342 470 396 436 C 434 412 476 434 492 472 C 502 496 524 502 546 486 C 566 470 594 458 614 472 C 646 494 664 534 678 566 C 694 598 750 606 812 610 C 830 612 834 630 820 642 C 740 678 460 682 366 642 Z"
+  />
+
+
+  <!-- laces -->
+  <g fill="#FFFFFF" opacity="0.96">
+    <path d="M 540 466 L 606 490 L 596 512 L 530 488 Z" />
+    <path d="M 560 506 L 626 530 L 616 552 L 550 528 Z" />
+    <path d="M 580 545 L 646 569 L 636 591 L 570 567 Z" />
+  </g>
+
+  <!-- pace pulse -->
+  <path
+    d="M 196 792 H 402 L 450 792 L 490 722 L 534 866 L 578 760 L 614 792 H 834"
+    fill="none"
+    stroke="url(#pulse)"
+    stroke-width="32"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+</svg>

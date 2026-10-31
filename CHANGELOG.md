@@ -1,0 +1,108 @@
+# Changelog
+
+All notable changes to this project are documented in this file.
+
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
+and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [Unreleased]
+
+_Nothing yet._
+
+## [1.0.0] - 2026-10-31
+
+First public release. Windows 10/11 x64, iOS 16/17/18.
+
+### Added
+
+#### Application shell
+
+- Electron + Vite + React 18 + TypeScript (strict) desktop application with a
+  frameless custom title bar, single-instance lock, system tray (show / quit) and
+  the `%LOCALAPPDATA%\Pacesync` data directory.
+- Ant Design 5 based UI with light, dark and follow-system themes, English and
+  Simplified Chinese localization, and keyboard-accessible focus states.
+- First-run disclaimer modal (must be accepted; re-accepted when the text
+  version changes) in both languages.
+
+#### Device management
+
+- Automatic and manual USB device discovery through the Python sidecar and
+  `pymobiledevice3`; device cards show name, model, iOS version and connection
+  type.
+- Connect / disconnect with per-device status: trust, developer mode, DDI,
+  tunnel state and the selected location channel.
+- Detection of Apple Mobile Device Service availability with install/repair
+  guidance for classic iTunes.
+
+#### Diagnostics
+
+- Step-by-step report: sidecar → Apple Mobile Device Service/USB → trust →
+  developer mode → DDI → RSD tunnel → location service → data directory, each
+  with `ok`/`warn`/`error`/`skipped`, a reason and actionable advice.
+- One-click copy and save of the redacted plain-text report (UDID shows only the
+  last four characters).
+
+#### Location simulation
+
+- Single-point `Set` / `Clear`, from typed coordinates or a map click; the app
+  restores the real location when clearing.
+- Legacy channel for iOS 16 and below (`DtSimulateLocation`, requires a mounted
+  Developer Disk Image) and DVT channel for iOS 17+ (`LocationSimulation`,
+  requires an RSD tunnel; user-space tunnel without root on iOS 17.4+).
+- Route simulation with a speed of 0.5–30 m/s, one-shot or loop playback,
+  pause / resume / stop, configurable tick rate (1000 ms default, 200 ms
+  minimum), live progress, traveled distance and ETA.
+- Safety behaviour: stopping, device disconnection, sidecar crash and app exit
+  all attempt a best-effort `clear`, and a dirty-state marker warns when a
+  previous run may have left the device in a simulated location.
+
+#### Map and routes
+
+- Leaflet map workspace with OpenStreetMap tiles and permanently visible
+  attribution; click to add points, drag to move, delete, undo/redo, clear.
+- Route editor with an ordered point list, bulk pasted coordinates and import /
+  export of JSON, GPX 1.1 and TXT (`lat,lng`) route files.
+- WGS84 ↔ GCJ-02 ↔ BD-09 coordinate conversion in the renderer, unit tested;
+  optional Amap/Tencent/custom tile providers use a user-supplied key.
+
+#### Favorites, logs and settings
+
+- Local favorites (locations and routes) stored in the sidecar's SQLite database.
+- In-memory + rotating file logs with level filtering, clear and a zip export of
+  the log bundle; UDIDs are redacted in logs and reports.
+- Settings for language, theme, units, default speed, tick interval, map
+  provider/key, update checks and the app data directory; persistent window
+  bounds, minimize/close-to-tray and launch-at-login options.
+- About page with version/build information, GPL license, third-party licenses,
+  project links and the disclaimer.
+
+#### Packaging and release
+
+- `Pacesync-Setup-1.0.0.exe` (NSIS, per-user, no administrator required) and
+  `Pacesync-1.0.0-portable.zip`.
+- PyInstaller onedir Python sidecar bundled as an Electron extra resource.
+- Reproducible icons generated from an original SVG (`npm run icons`), version
+  synchronization (`npm run version:sync`) and SHA-256 checksums
+  (`npm run sha256`).
+- GitHub Actions CI (lint, typecheck, Vitest, pytest, build, packaging smoke)
+  and a tag-driven release workflow that publishes the installer, portable zip
+  and `sha256.txt`.
+
+### Known limitations
+
+- Windows only. macOS/Linux are not supported in 1.x.
+- No code signing certificate: Windows SmartScreen may warn on first launch;
+  verify the SHA-256 checksum.
+- iOS 17.0–17.3 on Windows requires `tunneld` running as administrator with the
+  additional driver; iOS 17.4+ uses the user-space tunnel by default.
+- Apple Developer Disk Images are not distributed with Pacesync; they are
+  obtained at runtime through public tooling.
+- Wi-Fi (network) device discovery is not supported in 1.0; connect over USB.
+- The compatibility matrix is maintained from real-device testing; see
+  [README.md](README.md#compatibility). Items marked “needs real-device
+  verification” have not been validated by the maintainers on that exact
+  configuration.
+
+[Unreleased]: https://github.com/pacesync/pacesync/compare/v1.0.0...HEAD
+[1.0.0]: https://github.com/pacesync/pacesync/releases/tag/v1.0.0

@@ -1,0 +1,78 @@
+name: Feature request
+description: Suggest an improvement or a new capability for Pacesync.
+title: "[feat] "
+labels: ["enhancement", "needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for the suggestion! Please read the project constraints first:
+        Pacesync does **not** add licensing/telemetry/anti-detection/anti-cheat
+        features, and does not support misuse (see
+        [DISCLAIMER.md](https://github.com/pacesync/pacesync/blob/main/DISCLAIMER.md)).
+        This is a development and testing tool for devices you own.
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or use case
+      description: What are you trying to do, and what is missing or painful today?
+      placeholder: "I test a route with many turns and want segment-level speeds..."
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      description: Describe the behavior you would like. UI sketches are welcome.
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      description: Existing workarounds, other tools, or a smaller change that would help.
+    validations:
+      required: false
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Devices / connection
+        - Single-point location
+        - Route simulation
+        - Map / route editor
+        - Import / export
+        - Diagnostics
+        - Logs
+        - Settings / UI
+        - Packaging / release
+        - Documentation
+        - Other
+    validations:
+      required: true
+
+  - type: input
+    id: ios
+    attributes:
+      label: iOS version(s) this applies to
+      description: e.g. iOS 16, 17.4+, any. Write "UI-only" if not device-specific.
+      placeholder: "iOS 17.4+, 18.x"
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: confirmations
+    attributes:
+      label: Confirmations
+      options:
+        - label: This request is for legitimate development/testing on a device I own or am authorized to test.
+          required: true
+        - label: This is not a request for anti-detection, anti-cheat bypass, licensing bypass or misuse features.
+          required: true
+        - label: I searched existing issues and discussions for a similar request.
+          required: true

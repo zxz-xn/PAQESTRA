@@ -1,0 +1,50 @@
+# dependencies
+node_modules/
+.pnpm-store/
+
+# build output
+app/out/
+app/dist/
+app/release/
+build/output/
+*.tsbuildinfo
+
+# python
+sidecar/.venv/
+sidecar/build/
+sidecar/dist/
+sidecar/*.spec.bak
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+
+# local env / secrets
+.env
+.env.*
+*.pem
+*.pfx
+*.p12
+
+# logs / local data
+logs/
+*.log
+data/
+
+# test artifacts
+app/test-results/
+app/playwright-report/
+app/blob-report/
+coverage/
+
+# editor / os
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# generated icons (checked in only as final assets under build/)
+!build/icon.ico
+!build/icon.png

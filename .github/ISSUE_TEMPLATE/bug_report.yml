@@ -1,0 +1,123 @@
+name: Bug report
+description: Report a reproducible problem with Pacesync (not a security issue).
+title: "[bug] "
+labels: ["bug", "needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to report a bug.
+
+        **Before you start:**
+        - For security issues, do **not** open a public issue — use [SECURITY.md](https://github.com/pacesync/pacesync/blob/main/SECURITY.md).
+        - Run the in-app **Diagnostics** page first and attach the copied report.
+          It is already redacted (UDID shows only the last 4 characters), but
+          review it before posting.
+        - Search existing issues to avoid duplicates.
+
+  - type: input
+    id: app-version
+    attributes:
+      label: Pacesync version
+      description: Shown on the About page (e.g. 1.0.0).
+      placeholder: "1.0.0"
+    validations:
+      required: true
+
+  - type: input
+    id: windows-version
+    attributes:
+      label: Windows version and architecture
+      description: Run `winver` and copy the version; mention x64/ARM64.
+      placeholder: "Windows 11 23H2, x64"
+    validations:
+      required: true
+
+  - type: input
+    id: device
+    attributes:
+      label: iPhone model and iOS version
+      description: e.g. iPhone 13, iOS 17.4.1. Write "no device" if the issue is UI-only.
+      placeholder: "iPhone 13, iOS 17.4.1"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: connection
+    attributes:
+      label: Connection
+      options:
+        - USB
+        - No device connected
+        - Other (explain in steps)
+    validations:
+      required: true
+
+  - type: dropdown
+    id: channel
+    attributes:
+      label: Location channel shown by Pacesync
+      description: Visible on the Devices page or in the diagnostics report.
+      options:
+        - legacy (iOS 16)
+        - dvt (iOS 17+)
+        - unavailable
+        - Not sure
+    validations:
+      required: false
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Be specific; small screenshots or the diagnostics report help.
+      placeholder: |
+        1. Connect iPhone over USB and trust the computer
+        2. Open Devices → Connect
+        3. Open Simulator and start a route at 5 m/s
+        4. ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior
+      description: Include the exact error code shown (e.g. E_TUNNEL_FAILED).
+    validations:
+      required: true
+
+  - type: textarea
+    id: diagnostics
+    attributes:
+      label: Diagnostics report
+      description: Diagnostics page → Copy report. Redact anything you consider private.
+      render: text
+      placeholder: |
+        Pacesync 1.0.0 / Windows 11 ...
+        sidecar: ok
+        service: ok
+        ...
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: confirmations
+    attributes:
+      label: Confirmations
+      options:
+        - label: I am using Pacesync on a device I own or am authorized to test.
+          required: true
+        - label: I searched existing issues and this is not a duplicate.
+          required: true
+        - label: This is not a security vulnerability (those go through SECURITY.md).
+          required: true
+        - label: I have not attached Apple DDI files, proprietary binaries or personal data.
+          required: true

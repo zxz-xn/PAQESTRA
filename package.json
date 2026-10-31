@@ -1,0 +1,36 @@
+{
+  "name": "pacesync",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Pacesync — open-source iPhone location simulation and route debugging for Windows",
+  "license": "GPL-3.0-or-later",
+  "author": {
+    "name": "Pacesync contributors"
+  },
+  "homepage": "https://github.com/pacesync/pacesync",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/pacesync/pacesync.git"
+  },
+  "engines": {
+    "node": ">=20.19.0"
+  },
+  "scripts": {
+    "setup": "node scripts/setup.mjs",
+    "dev": "npm --prefix app run dev",
+    "build": "node scripts/build.mjs",
+    "build:app": "npm --prefix app run build",
+    "build:sidecar": "node scripts/build-sidecar.mjs",
+    "dist": "node scripts/build.mjs --dist",
+    "typecheck": "npm --prefix app run typecheck",
+    "lint": "npm --prefix app run lint",
+    "format:check": "npm --prefix app run format:check",
+    "test": "npm --prefix app run test",
+    "test:sidecar": "node scripts/test-sidecar.mjs",
+    "test:e2e": "npm --prefix app run test:e2e",
+    "check": "npm run lint && npm run typecheck && npm run test && npm run test:sidecar",
+    "icons": "node scripts/gen-icons.mjs",
+    "version:sync": "node scripts/sync-version.mjs",
+    "sha256": "node scripts/sha256.mjs"
+  }
+}
