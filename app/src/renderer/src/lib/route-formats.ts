@@ -47,7 +47,7 @@ const MAX_SPEED_MPS = 100;
 const SUPPORTED_EXTENSIONS: Readonly<Record<string, RouteFileFormat>> = {
   json: 'json',
   gpx: 'gpx',
-  txt: 'txt'
+  txt: 'txt',
 };
 
 function pointFrom(lat: unknown, lng: unknown): LatLng | null {
@@ -63,7 +63,7 @@ function checkPointCount(count: number): void {
   if (count > MAX_ROUTE_POINTS) {
     throw new RouteFormatError(
       'too_many_points',
-      `The route has ${count} points; at most ${MAX_ROUTE_POINTS} are supported.`
+      `The route has ${count} points; at most ${MAX_ROUTE_POINTS} are supported.`,
     );
   }
 }
@@ -142,7 +142,7 @@ function parseJsonRoute(text: string): RouteDocument {
   if (!Array.isArray(rawPoints)) {
     throw new RouteFormatError(
       'invalid_shape',
-      'The JSON route must be an object with a "points" array or a bare array of points.'
+      'The JSON route must be an object with a "points" array or a bare array of points.',
     );
   }
 
@@ -150,7 +150,7 @@ function parseJsonRoute(text: string): RouteDocument {
     if (typeof entry !== 'object' || entry === null) {
       throw new RouteFormatError(
         'invalid_point',
-        `Point ${index + 1} is not an object with "lat" and "lng" numbers.`
+        `Point ${index + 1} is not an object with "lat" and "lng" numbers.`,
       );
     }
     const record = entry as Record<string, unknown>;
@@ -158,14 +158,19 @@ function parseJsonRoute(text: string): RouteDocument {
     if (!point) {
       throw new RouteFormatError(
         'invalid_point',
-        `Point ${index + 1} is invalid: latitude must be -90..90 and longitude -180..180.`
+        `Point ${index + 1} is invalid: latitude must be -90..90 and longitude -180..180.`,
       );
     }
     return point;
   });
 
   checkPointCount(points.length);
-  return { name, points, ...(speedMps !== undefined ? { speedMps } : {}), ...(createdAt ? { createdAt } : {}) };
+  return {
+    name,
+    points,
+    ...(speedMps !== undefined ? { speedMps } : {}),
+    ...(createdAt ? { createdAt } : {}),
+  };
 }
 
 function elementsByLocalName(doc: Document, localName: string): Element[] {
@@ -189,7 +194,10 @@ function parseGpxRoute(text: string): RouteDocument {
   }
   const root = doc.documentElement;
   if (!root || root.localName.toLowerCase() !== 'gpx') {
-    throw new RouteFormatError('invalid_gpx', 'The file is not a GPX document (missing <gpx> root).');
+    throw new RouteFormatError(
+      'invalid_gpx',
+      'The file is not a GPX document (missing <gpx> root).',
+    );
   }
 
   let nodes = elementsByLocalName(doc, 'trkpt');
@@ -202,7 +210,7 @@ function parseGpxRoute(text: string): RouteDocument {
     if (!point) {
       throw new RouteFormatError(
         'invalid_point',
-        `GPX point ${index + 1} is invalid: lat/lon attributes are missing or out of range.`
+        `GPX point ${index + 1} is invalid: lat/lon attributes are missing or out of range.`,
       );
     }
     return point;
@@ -239,7 +247,7 @@ function parseTxtRoute(text: string): RouteDocument {
       throw new RouteFormatError(
         'invalid_line',
         `Line ${lineIndex + 1}: expected "lat,lng" but got "${line}".`,
-        lineIndex + 1
+        lineIndex + 1,
       );
     }
     const point = pointFrom(Number(parts[0]), Number(parts[1]));
@@ -247,14 +255,19 @@ function parseTxtRoute(text: string): RouteDocument {
       throw new RouteFormatError(
         'invalid_line',
         `Line ${lineIndex + 1}: latitude must be -90..90 and longitude -180..180.`,
-        lineIndex + 1
+        lineIndex + 1,
       );
     }
     points.push(point);
   });
 
   checkPointCount(points.length);
-  return { name, points, ...(speedMps !== undefined ? { speedMps } : {}), ...(createdAt ? { createdAt } : {}) };
+  return {
+    name,
+    points,
+    ...(speedMps !== undefined ? { speedMps } : {}),
+    ...(createdAt ? { createdAt } : {}),
+  };
 }
 
 function escapeXml(value: string): string {
@@ -278,7 +291,10 @@ export function serializeRoute(doc: RouteDocument, format: RouteFileFormat): str
     case 'json': {
       const payload: Record<string, unknown> = {
         name,
-        points: doc.points.map((point) => ({ lat: roundCoordinate(point.lat), lng: roundCoordinate(point.lng) }))
+        points: doc.points.map((point) => ({
+          lat: roundCoordinate(point.lat),
+          lng: roundCoordinate(point.lng),
+        })),
       };
       if (doc.speedMps !== undefined) payload.speedMps = doc.speedMps;
       if (doc.createdAt) payload.createdAt = doc.createdAt;
@@ -288,7 +304,7 @@ export function serializeRoute(doc: RouteDocument, format: RouteFileFormat): str
       const trkpts = doc.points
         .map(
           (point) =>
-            `      <trkpt lat="${formatPointCoordinate(point.lat)}" lon="${formatPointCoordinate(point.lng)}"></trkpt>`
+            `      <trkpt lat="${formatPointCoordinate(point.lat)}" lon="${formatPointCoordinate(point.lng)}"></trkpt>`,
         )
         .join('\n');
       const createdAtDate = doc.createdAt ? new Date(doc.createdAt) : null;
@@ -311,7 +327,7 @@ export function serializeRoute(doc: RouteDocument, format: RouteFileFormat): str
         '    </trkseg>',
         '  </trk>',
         '</gpx>',
-        ''
+        '',
       ].join('\n');
     }
     case 'txt': {
@@ -319,10 +335,7 @@ export function serializeRoute(doc: RouteDocument, format: RouteFileFormat): str
       if (doc.speedMps !== undefined) header.push(`# speedMps: ${doc.speedMps}`);
       if (doc.createdAt) header.push(`# createdAt: ${doc.createdAt}`);
       const body = doc.points
-        .map(
-          (point) =>
-            `${formatPointCoordinate(point.lat)},${formatPointCoordinate(point.lng)}`
-        )
+        .map((point) => `${formatPointCoordinate(point.lat)},${formatPointCoordinate(point.lng)}`)
         .join('\n');
       return `${header.join('\n')}\n${body}\n`;
     }

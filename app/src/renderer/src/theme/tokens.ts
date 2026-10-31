@@ -11,7 +11,7 @@ export const BRAND_COLORS = {
   success: '#16A34A',
   warning: '#D97706',
   error: '#DC2626',
-  info: '#2563EB'
+  info: '#2563EB',
 } as const;
 
 export const FONT_FAMILY =
@@ -49,15 +49,15 @@ const LIGHT_TOKENS = {
   colorBorderSecondary: '#E7E9F1',
   colorText: '#1F2333',
   colorTextSecondary: '#5B6172',
-  colorTextTertiary: '#7A8094'
+  colorTextTertiary: '#7A8094',
 } as const;
 
 const DARK_TOKENS = {
-  colorPrimary: BRAND_COLORS.primaryHover,
-  colorSuccess: '#22C55E',
-  colorWarning: '#F59E0B',
-  colorError: '#EF4444',
-  colorInfo: '#60A5FA',
+  colorPrimary: BRAND_COLORS.primary,
+  colorSuccess: BRAND_COLORS.success,
+  colorWarning: BRAND_COLORS.warning,
+  colorError: BRAND_COLORS.error,
+  colorInfo: BRAND_COLORS.info,
   colorBgLayout: '#0F1117',
   colorBgContainer: '#171A23',
   colorBgElevated: '#1E222D',
@@ -65,7 +65,7 @@ const DARK_TOKENS = {
   colorBorderSecondary: '#262B38',
   colorText: '#E8EAF2',
   colorTextSecondary: '#A3A9BA',
-  colorTextTertiary: '#7F8698'
+  colorTextTertiary: '#7F8698',
 } as const;
 
 /** Builds the Ant Design theme configuration for the given concrete theme. */
@@ -85,23 +85,23 @@ export function buildThemeConfig(effective: EffectiveTheme): ThemeConfig {
       controlHeight: 34,
       wireframe: false,
       motionDurationMid: '0.18s',
-      motionDurationSlow: '0.28s'
+      motionDurationSlow: '0.28s',
     },
     components: {
       Layout: {
         headerBg: 'transparent',
         bodyBg: 'transparent',
         siderBg: 'transparent',
-        footerBg: 'transparent'
+        footerBg: 'transparent',
       },
       Card: {
         headerBg: 'transparent',
         paddingLG: 18,
-        borderRadiusLG: CARD_RADIUS
+        borderRadiusLG: CARD_RADIUS,
       },
       Button: {
         borderRadius: 10,
-        fontWeight: 500
+        fontWeight: 500,
       },
       Input: { borderRadius: 10 },
       InputNumber: { borderRadius: 10 },
@@ -117,7 +117,7 @@ export function buildThemeConfig(effective: EffectiveTheme): ThemeConfig {
       Progress: { defaultColor: BRAND_COLORS.primary },
       Tag: { borderRadiusSM: 6 },
       Table: { borderRadiusLG: CARD_RADIUS },
-      Tabs: { horizontalMargin: '0 0 12px 0' }
-    }
+      Tabs: { horizontalMargin: '0 0 12px 0' },
+    },
   };
 }

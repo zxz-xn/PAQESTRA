@@ -93,7 +93,7 @@ export function interpolate(a: LatLng, b: LatLng, fraction: number): LatLng {
 
   return {
     lat: toDegrees(Math.atan2(z, Math.sqrt(x * x + y * y))),
-    lng: normalizeLng(toDegrees(Math.atan2(y, x)))
+    lng: normalizeLng(toDegrees(Math.atan2(y, x))),
   };
 }
 
@@ -132,7 +132,8 @@ export interface PathPosition {
 export function pointAtDistance(points: RoutePoints, distance: number): PathPosition | null {
   if (points.length === 0) return null;
   const first = points[0];
-  if (points.length === 1) return { point: { lat: first.lat, lng: first.lng }, index: 0, fraction: 0 };
+  if (points.length === 1)
+    return { point: { lat: first.lat, lng: first.lng }, index: 0, fraction: 0 };
 
   const distances = pathDistances(points);
   const total = distances[distances.length - 1];
@@ -149,7 +150,7 @@ export function pointAtDistance(points: RoutePoints, distance: number): PathPosi
       return {
         point: interpolate(points[i - 1], points[i], fraction),
         index: i - 1,
-        fraction
+        fraction,
       };
     }
   }
@@ -187,6 +188,6 @@ export function centerOf(points: RoutePoints): LatLng | null {
   if (!bounds) return null;
   return {
     lat: (bounds.minLat + bounds.maxLat) / 2,
-    lng: (bounds.minLng + bounds.maxLng) / 2
+    lng: (bounds.minLng + bounds.maxLng) / 2,
   };
 }

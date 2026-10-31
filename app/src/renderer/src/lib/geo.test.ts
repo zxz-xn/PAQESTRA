@@ -13,7 +13,7 @@ import {
   pathDistances,
   pathLength,
   pointAtDistance,
-  shortestLngDelta
+  shortestLngDelta,
 } from './geo';
 
 const PARIS: LatLng = { lat: 48.8566, lng: 2.3522 };
@@ -58,7 +58,10 @@ describe('longitude helpers', () => {
 
 describe('interpolate', () => {
   it('returns the endpoints exactly', () => {
-    expect(interpolate({ lat: 10, lng: 20 }, { lat: 30, lng: 40 }, 0)).toEqual({ lat: 10, lng: 20 });
+    expect(interpolate({ lat: 10, lng: 20 }, { lat: 30, lng: 40 }, 0)).toEqual({
+      lat: 10,
+      lng: 20,
+    });
     const end = interpolate({ lat: 10, lng: 20 }, { lat: 30, lng: 40 }, 1);
     expect(end.lat).toBeCloseTo(30, 9);
     expect(end.lng).toBeCloseTo(40, 9);
@@ -88,7 +91,7 @@ describe('path helpers', () => {
   const points: LatLng[] = [
     { lat: 0, lng: 0 },
     { lat: 0, lng: 1 },
-    { lat: 0, lng: 2 }
+    { lat: 0, lng: 2 },
   ];
 
   it('builds cumulative distances with the correct length', () => {
@@ -133,13 +136,15 @@ describe('path helpers', () => {
     expect(centerOf([])).toBeNull();
     const bounds = boundsOf([
       { lat: -1, lng: 4 },
-      { lat: 3, lng: -2 }
+      { lat: 3, lng: -2 },
     ]);
     expect(bounds).toEqual({ minLat: -1, maxLat: 3, minLng: -2, maxLng: 4 });
-    expect(centerOf([
-      { lat: -1, lng: 4 },
-      { lat: 3, lng: -2 }
-    ])).toEqual({ lat: 1, lng: 1 });
+    expect(
+      centerOf([
+        { lat: -1, lng: 4 },
+        { lat: 3, lng: -2 },
+      ]),
+    ).toEqual({ lat: 1, lng: 1 });
   });
 });
 

@@ -126,7 +126,8 @@
     "level": "级别",
     "openFolder": "打开文件夹",
     "learnMore": "了解更多",
-    "more": "更多"
+    "more": "更多",
+    "skipToContent": "跳到主要内容"
   },
   "units": {
     "metric": "公制（米、千米、千米/小时）",
@@ -163,6 +164,14 @@
     "gpx": "GPX 1.1 轨迹",
     "txt": "TXT 坐标",
     "all": "支持的路线文件"
+  },
+  "events": {
+    "dirtyTitle": "上次模拟可能仍在运行",
+    "dirtyDescription": "Pacesync 上次异常退出时可能仍有模拟在运行，设备或许仍显示模拟位置。",
+    "dirtyAction": "恢复真实定位",
+    "dirtyRestored": "已请求设备恢复真实定位。",
+    "dirtyFailed": "无法恢复真实定位。",
+    "sidecarReady": "Sidecar {{version}} 已就绪。"
   },
   "errors": {
     "title": "出现问题",
@@ -311,6 +320,8 @@
     "deletePoint": "删除点位",
     "pointIndex": "点 {{index}}",
     "coordinates": "坐标（WGS84）",
+    "latitude": "纬度",
+    "longitude": "经度",
     "setLocation": "设置定位",
     "clearLocation": "清除定位",
     "setting": "正在设置定位…",
@@ -336,7 +347,19 @@
     "fallbackNotice": "自定义瓦片地址配置前使用 OpenStreetMap。",
     "deviceStatus": "设备状态",
     "connectedTo": "已连接 {{name}}",
-    "notConnected": "未连接设备"
+    "notConnected": "未连接设备",
+    "favoriteLocations": "收藏位置",
+    "noFavoriteLocations": "还没有收藏位置。",
+    "saveLocationFavorite": "保存位置",
+    "saveLocationFavoriteTitle": "保存位置收藏",
+    "locationFavoriteName": "收藏名称",
+    "locationFavoriteSaved": "已保存位置收藏 {{name}}。",
+    "locationFavoriteSaveFailed": "无法保存位置收藏。",
+    "locationFavoriteDeleted": "位置收藏已删除。",
+    "locationFavoriteDeleteFailed": "无法删除位置收藏。",
+    "locationFavoriteLoaded": "已加载位置收藏 {{name}}。",
+    "loadFavoriteLocation": "加载",
+    "deleteFavoriteLocation": "删除"
   },
   "routes": {
     "title": "路线",

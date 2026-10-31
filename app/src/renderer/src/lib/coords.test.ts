@@ -11,7 +11,7 @@ import {
   outOfChina,
   toProviderPoint,
   wgs84ToBd09,
-  wgs84ToGcj02
+  wgs84ToGcj02,
 } from './coords';
 import { haversineDistance } from './geo';
 

@@ -4,7 +4,9 @@ import { AppError } from '@shared/errors';
 import type { PacesyncApi } from '@shared/ipc';
 
 export function hasPacesyncApi(): boolean {
-  return typeof window !== 'undefined' && typeof window.pacesync === 'object' && window.pacesync !== null;
+  return (
+    typeof window !== 'undefined' && typeof window.pacesync === 'object' && window.pacesync !== null
+  );
 }
 
 /**
@@ -17,7 +19,7 @@ export function getPacesyncApi(): PacesyncApi {
     throw new AppError({
       code: 'E_INTERNAL',
       message: 'Pacesync desktop bridge is unavailable.',
-      hint: 'Restart Pacesync. If this is a development build, make sure the preload script is loaded.'
+      hint: 'Restart Pacesync. If this is a development build, make sure the preload script is loaded.',
     });
   }
   return window.pacesync;

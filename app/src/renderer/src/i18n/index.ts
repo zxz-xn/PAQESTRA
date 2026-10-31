@@ -10,7 +10,7 @@ import zhCN from './zh-CN.json';
 
 export const resources = {
   en: { translation: en },
-  'zh-CN': { translation: zhCN }
+  'zh-CN': { translation: zhCN },
 } as const;
 
 export const SUPPORTED_LANGUAGES: readonly Language[] = ['en', 'zh-CN'];
@@ -41,9 +41,9 @@ export function initI18n(language: Language = FALLBACK_LANGUAGE): typeof i18n {
       lng: language,
       fallbackLng: FALLBACK_LANGUAGE,
       supportedLngs: SUPPORTED_LANGUAGES,
-      initImmediate: false,
+      initAsync: false,
       interpolation: { escapeValue: false },
-      returnNull: false
+      returnNull: false,
     });
     initialized = true;
   } else if (i18n.resolvedLanguage !== language) {
@@ -54,6 +54,10 @@ export function initI18n(language: Language = FALLBACK_LANGUAGE): typeof i18n {
 }
 
 export async function changeLanguage(language: Language): Promise<void> {
+  if (!initialized) {
+    initI18n(language);
+    return;
+  }
   await i18n.changeLanguage(language);
   applyDocumentLanguage(language);
 }

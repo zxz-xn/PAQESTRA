@@ -11,7 +11,7 @@ import {
   formatPercent,
   formatSpeed,
   formatSpeedMps,
-  shortenPath
+  shortenPath,
 } from './format';
 
 const EMPTY = '\u2014';

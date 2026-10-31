@@ -21,7 +21,7 @@ const PI = Math.PI;
 /** Krasovsky 1940 semi-major axis (meters), the datum used by GCJ-02. */
 const KRASOVSKY_A = 6378245.0;
 /** Krasovsky 1940 first eccentricity squared. */
-const KRASOVSKY_EE = 0.00669342162296594323;
+const KRASOVSKY_EE = 0.006693421622965943;
 
 const BD09_X_PI = (3000.0 * PI) / 180.0;
 const BD09_MAGIC = 0.0065;
@@ -82,7 +82,7 @@ export function gcj02ToWgs84(point: LatLng): LatLng {
     const converted = wgs84ToGcj02(current);
     current = {
       lat: current.lat + (lat - converted.lat),
-      lng: current.lng + (lng - converted.lng)
+      lng: current.lng + (lng - converted.lng),
     };
   }
   return current;
@@ -100,7 +100,7 @@ export function gcj02ToBd09(point: LatLng): LatLng {
   const theta = Math.atan2(y, x) + BD09_MAGIC_THETA * Math.cos(x * BD09_X_PI);
   return {
     lat: z * Math.sin(theta) + BD09_MAGIC,
-    lng: normalizeLng(z * Math.cos(theta) + BD09_MAGIC)
+    lng: normalizeLng(z * Math.cos(theta) + BD09_MAGIC),
   };
 }
 
@@ -116,7 +116,7 @@ export function bd09ToGcj02(point: LatLng): LatLng {
   const theta = Math.atan2(y, x) - BD09_MAGIC_THETA * Math.cos(x * BD09_X_PI);
   return {
     lat: z * Math.sin(theta),
-    lng: normalizeLng(z * Math.cos(theta))
+    lng: normalizeLng(z * Math.cos(theta)),
   };
 }
 
@@ -134,7 +134,7 @@ export function bd09ToWgs84(point: LatLng): LatLng {
 export function convertCoordinate(
   point: LatLng,
   from: CoordinateSystem,
-  to: CoordinateSystem
+  to: CoordinateSystem,
 ): LatLng {
   if (from === to) return { lat: point.lat, lng: point.lng };
   if (from === 'wgs84') {

@@ -15,7 +15,7 @@ import {
   parseLatLngInput,
   roundCoordinate,
   roundPoint,
-  validateRoutePoints
+  validateRoutePoints,
 } from './validators';
 
 describe('coordinate validation', () => {
@@ -63,7 +63,7 @@ describe('parseLatLngInput', () => {
   it('returns the parsed point', () => {
     expect(parseLatLngInput('39.9', '116.4')).toEqual({
       ok: true,
-      value: { lat: 39.9, lng: 116.4 }
+      value: { lat: 39.9, lng: 116.4 },
     });
   });
 
@@ -110,22 +110,22 @@ describe('validateRoutePoints', () => {
   it('accepts a normal route', () => {
     const result = validateRoutePoints([
       { lat: 39.9, lng: 116.4 },
-      { lat: 39.9005, lng: 116.4005 }
+      { lat: 39.9005, lng: 116.4005 },
     ]);
     expect(result.ok).toBe(true);
     expect(result.issues).toEqual([]);
     expect(
       isSimulatableRoute([
         { lat: 39.9, lng: 116.4 },
-        { lat: 39.9005, lng: 116.4005 }
-      ])
+        { lat: 39.9005, lng: 116.4005 },
+      ]),
     ).toBe(true);
   });
 
   it('flags duplicate consecutive points', () => {
     const result = validateRoutePoints([
       { lat: 39.9, lng: 116.4 },
-      { lat: 39.9, lng: 116.4 }
+      { lat: 39.9, lng: 116.4 },
     ]);
     expect(result.ok).toBe(false);
     expect(result.issues[0]?.code).toBe('duplicate_segment');
@@ -134,7 +134,7 @@ describe('validateRoutePoints', () => {
   it('flags invalid coordinates with their index', () => {
     const result = validateRoutePoints([
       { lat: 39.9, lng: 116.4 },
-      { lat: 91, lng: 116.4 }
+      { lat: 91, lng: 116.4 },
     ]);
     expect(result.ok).toBe(false);
     expect(result.issues[0]?.code).toBe('invalid_coordinate');
@@ -144,7 +144,7 @@ describe('validateRoutePoints', () => {
   it('rejects routes above the maximum point count', () => {
     const points = Array.from({ length: 10001 }, (_, index) => ({
       lat: 1 + index * 0.00001,
-      lng: 2
+      lng: 2,
     }));
     const result = validateRoutePoints(points);
     expect(result.ok).toBe(false);

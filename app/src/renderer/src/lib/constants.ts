@@ -18,19 +18,17 @@ export const OSM_SUBDOMAINS = 'abc';
 /** AMap raster tiles (GCJ-02). Public tile endpoint, no key required. */
 export const AMAP_TILE_URL =
   'https://webrd0{s}.is.autonavi.com/appmaptile?lang=zh_cn&size=1&scale=1&style=8&x={x}&y={y}&z={z}';
-export const AMAP_ATTRIBUTION =
-  '&copy; <a href="https://www.amap.com/">AMap</a> / AutoNavi';
+export const AMAP_ATTRIBUTION = '&copy; <a href="https://www.amap.com/">AMap</a> / AutoNavi';
 export const AMAP_SUBDOMAINS = '1234';
 
 /** Tencent raster tiles (GCJ-02). Public tile endpoint, no key required. */
 export const TENCENT_TILE_URL =
   'https://rt{s}.map.gtimg.com/tile?z={z}&x={x}&y={-y}&type=vector&styleid=3';
-export const TENCENT_ATTRIBUTION =
-  '&copy; <a href="https://map.qq.com/">Tencent Maps</a>';
+export const TENCENT_ATTRIBUTION = '&copy; <a href="https://map.qq.com/">Tencent Maps</a>';
 export const TENCENT_SUBDOMAINS = '0123';
 
-export const DEFAULT_MAP_CENTER: LatLng = { lat: 34.5, lng: 108.9398 };
-export const DEFAULT_MAP_ZOOM = 4;
+export const DEFAULT_MAP_CENTER: LatLng = { lat: 39.9042, lng: 116.4074 };
+export const DEFAULT_MAP_ZOOM = 12;
 export const DETAILED_MAP_ZOOM = 13;
 export const MAX_MARKERS_WITH_DRAG = 400;
 

@@ -8,7 +8,7 @@ import {
   parseRoute,
   parseRouteFile,
   RouteFormatError,
-  serializeRoute
+  serializeRoute,
 } from './route-formats';
 
 const SAMPLE: RouteDocument = {
@@ -16,10 +16,10 @@ const SAMPLE: RouteDocument = {
   points: [
     { lat: 39.9, lng: 116.4 },
     { lat: 39.9005, lng: 116.4005 },
-    { lat: 39.901, lng: 116.401 }
+    { lat: 39.901, lng: 116.401 },
   ],
   speedMps: 4.5,
-  createdAt: '2024-05-01T10:00:00.000Z'
+  createdAt: '2024-05-01T10:00:00.000Z',
 };
 
 function expectRouteFormatError(fn: () => unknown, code: string): RouteFormatError {
@@ -59,16 +59,22 @@ describe('JSON routes', () => {
     const parsed = parseRoute(
       JSON.stringify([
         { lat: 1, lng: 2 },
-        { lat: 3, lng: 4 }
+        { lat: 3, lng: 4 },
       ]),
-      'json'
+      'json',
     );
     expect(parsed.name).toBe(DEFAULT_ROUTE_NAME);
     expect(parsed.points).toHaveLength(2);
   });
 
   it('accepts the "lon" spelling as an alias for lng', () => {
-    const parsed = parseRoute(JSON.stringify([{ lat: 1, lng: 2 }, { lat: 3, lon: 4 }]), 'json');
+    const parsed = parseRoute(
+      JSON.stringify([
+        { lat: 1, lng: 2 },
+        { lat: 3, lon: 4 },
+      ]),
+      'json',
+    );
     expect(parsed.points[1]).toEqual({ lat: 3, lng: 4 });
   });
 
@@ -89,8 +95,15 @@ describe('JSON routes', () => {
 
   it('reports the offending point index', () => {
     const error = expectRouteFormatError(
-      () => parseRoute(JSON.stringify([{ lat: 1, lng: 2 }, { lat: 99, lng: 2 }]), 'json'),
-      'invalid_point'
+      () =>
+        parseRoute(
+          JSON.stringify([
+            { lat: 1, lng: 2 },
+            { lat: 99, lng: 2 },
+          ]),
+          'json',
+        ),
+      'invalid_point',
     );
     expect(error.message).toContain('Point 2');
   });
@@ -122,7 +135,7 @@ describe('GPX routes', () => {
     expect(parsed.name).toBe('Town walk');
     expect(parsed.points).toEqual([
       { lat: 39.9, lng: 116.4 },
-      { lat: 39.9005, lng: 116.4005 }
+      { lat: 39.9005, lng: 116.4005 },
     ]);
   });
 
@@ -131,7 +144,7 @@ describe('GPX routes', () => {
     const parsed = parseRoute(waypoints, 'gpx');
     expect(parsed.points).toEqual([
       { lat: 1, lng: 2 },
-      { lat: 3, lng: 4 }
+      { lat: 3, lng: 4 },
     ]);
   });
 
@@ -160,19 +173,20 @@ describe('GPX routes', () => {
   it('rejects a GPX file without points', () => {
     expectRouteFormatError(
       () => parseRoute('<gpx><trk><name>empty</name></trk></gpx>', 'gpx'),
-      'no_points'
+      'no_points',
     );
   });
 });
 
 describe('TXT routes', () => {
   it('parses comments, blank lines and CRLF line endings', () => {
-    const text = '# a comment\r\n\r\n39.9,116.4\r\n 39.9005 , 116.4005 \r\n# another\r\n39.901,116.401\r\n';
+    const text =
+      '# a comment\r\n\r\n39.9,116.4\r\n 39.9005 , 116.4005 \r\n# another\r\n39.901,116.401\r\n';
     const parsed = parseRoute(text, 'txt');
     expect(parsed.points).toEqual([
       { lat: 39.9, lng: 116.4 },
       { lat: 39.9005, lng: 116.4005 },
-      { lat: 39.901, lng: 116.401 }
+      { lat: 39.901, lng: 116.401 },
     ]);
   });
 
@@ -192,7 +206,10 @@ describe('TXT routes', () => {
   });
 
   it('reports the 1-based line number of an invalid row', () => {
-    const error = expectRouteFormatError(() => parseRoute('1,2\nnot-a-point\n3,4', 'txt'), 'invalid_line');
+    const error = expectRouteFormatError(
+      () => parseRoute('1,2\nnot-a-point\n3,4', 'txt'),
+      'invalid_line',
+    );
     expect(error.line).toBe(2);
     expect(error.message).toContain('Line 2');
   });
@@ -205,9 +222,15 @@ describe('TXT routes', () => {
 
 describe('parseRouteFile', () => {
   it('uses the extension to choose the parser', () => {
-    expect(parseRouteFile(serializeRoute(SAMPLE, 'json'), 'route.json').points).toEqual(SAMPLE.points);
-    expect(parseRouteFile(serializeRoute(SAMPLE, 'gpx'), 'route.gpx').points).toEqual(SAMPLE.points);
-    expect(parseRouteFile(serializeRoute(SAMPLE, 'txt'), 'route.txt').points).toEqual(SAMPLE.points);
+    expect(parseRouteFile(serializeRoute(SAMPLE, 'json'), 'route.json').points).toEqual(
+      SAMPLE.points,
+    );
+    expect(parseRouteFile(serializeRoute(SAMPLE, 'gpx'), 'route.gpx').points).toEqual(
+      SAMPLE.points,
+    );
+    expect(parseRouteFile(serializeRoute(SAMPLE, 'txt'), 'route.txt').points).toEqual(
+      SAMPLE.points,
+    );
   });
 
   it('sniffs the content when the extension is unknown', () => {

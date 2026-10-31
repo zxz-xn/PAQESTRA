@@ -126,7 +126,8 @@
     "level": "Level",
     "openFolder": "Open folder",
     "learnMore": "Learn more",
-    "more": "More"
+    "more": "More",
+    "skipToContent": "Skip to content"
   },
   "units": {
     "metric": "Metric (m, km, km/h)",
@@ -163,6 +164,14 @@
     "gpx": "GPX 1.1 track",
     "txt": "TXT coordinates",
     "all": "Supported route files"
+  },
+  "events": {
+    "dirtyTitle": "Previous simulation may still be active",
+    "dirtyDescription": "Pacesync exited unexpectedly while a simulation may have been running. The device might still report a simulated position.",
+    "dirtyAction": "Restore real location",
+    "dirtyRestored": "Asked the device to restore its real location.",
+    "dirtyFailed": "Could not restore the real location.",
+    "sidecarReady": "Sidecar {{version}} is ready."
   },
   "errors": {
     "title": "Something went wrong",
@@ -311,6 +320,8 @@
     "deletePoint": "Delete point",
     "pointIndex": "Point {{index}}",
     "coordinates": "Coordinates (WGS84)",
+    "latitude": "Latitude",
+    "longitude": "Longitude",
     "setLocation": "Set location",
     "clearLocation": "Clear location",
     "setting": "Setting location…",
@@ -336,7 +347,19 @@
     "fallbackNotice": "Using OpenStreetMap until the custom tile URL is configured.",
     "deviceStatus": "Device status",
     "connectedTo": "Connected to {{name}}",
-    "notConnected": "No device connected"
+    "notConnected": "No device connected",
+    "favoriteLocations": "Favorite locations",
+    "noFavoriteLocations": "No favorite locations yet.",
+    "saveLocationFavorite": "Save location",
+    "saveLocationFavoriteTitle": "Save location favorite",
+    "locationFavoriteName": "Favorite name",
+    "locationFavoriteSaved": "Saved favorite location {{name}}.",
+    "locationFavoriteSaveFailed": "Could not save the favorite location.",
+    "locationFavoriteDeleted": "Favorite location deleted.",
+    "locationFavoriteDeleteFailed": "Could not delete the favorite location.",
+    "locationFavoriteLoaded": "Loaded favorite location {{name}}.",
+    "loadFavoriteLocation": "Load",
+    "deleteFavoriteLocation": "Delete"
   },
   "routes": {
     "title": "Routes",
@@ -451,7 +474,7 @@
     "started": "Simulation started.",
     "paused": "Simulation paused.",
     "resumed": "Simulation resumed.",
-    "stopped": "Simulation stopped. Real location restored.",
+    "stopped": "Simulation stopped and the real location was restored.",
     "stoppedNotCleared": "Simulation stopped. The device could not confirm that the real location was restored — use Clear location.",
     "startFailed": "Could not start the simulation.",
     "pauseFailed": "Could not pause the simulation.",

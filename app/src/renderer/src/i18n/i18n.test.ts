@@ -2,8 +2,13 @@ import { describe, expect, it } from 'vitest';
 
 import en from './en.json';
 import zhCN from './zh-CN.json';
+import i18n, { changeLanguage, initI18n } from './index';
 
-function flattenKeys(value: unknown, prefix = '', target: Map<string, string> = new Map()): Map<string, string> {
+function flattenKeys(
+  value: unknown,
+  prefix = '',
+  target: Map<string, string> = new Map(),
+): Map<string, string> {
   if (typeof value === 'string') {
     target.set(prefix, value);
     return target;
@@ -41,7 +46,7 @@ describe('translation resources', () => {
   it('keeps interpolation placeholders in sync', () => {
     for (const [key, english] of enKeys) {
       expect(placeholders(zhKeys.get(key) ?? ''), `placeholders for ${key}`).toEqual(
-        placeholders(english)
+        placeholders(english),
       );
     }
   });
@@ -58,5 +63,14 @@ describe('translation resources', () => {
     for (const prefix of requiredPrefixes) {
       expect([...enKeys.keys()].some((key) => key.startsWith(prefix))).toBe(true);
     }
+  });
+
+  it('initializes i18next synchronously with bundled resources', async () => {
+    initI18n('en');
+    expect(String(i18n.t('nav.devices'))).toBe('Devices');
+    await changeLanguage('zh-CN');
+    expect(String(i18n.t('nav.devices'))).toBe('设备');
+    await changeLanguage('en');
+    expect(String(i18n.t('nav.devices'))).toBe('Devices');
   });
 });
