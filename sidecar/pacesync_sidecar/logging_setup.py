@@ -13,6 +13,7 @@ Constraints from ``docs/RPC.md``:
 
 from __future__ import annotations
 
+import contextlib
 import logging
 import logging.handlers
 import threading
@@ -22,7 +23,7 @@ from pathlib import Path
 from typing import Final
 
 from .errors import redact_text, redact_udid
-from .models import LogEntry, LOG_LEVELS, utc_now_iso
+from .models import LOG_LEVELS, LogEntry, utc_now_iso
 
 LOG_DIR_NAME: Final = "logs"
 LOG_FILE_NAME: Final = "sidecar.log"
@@ -129,10 +130,9 @@ class RingBufferHandler(logging.Handler):
             self._entries.append(entry)
         sink = self.event_sink
         if sink is not None:
-            try:
+            with contextlib.suppress(Exception):
+                # pragma: no cover - a broken pipe must not crash logging
                 sink(entry)
-            except Exception:  # pragma: no cover - a broken pipe must not crash logging
-                pass
 
     def tail(self, level: str | None = None, limit: int = 200) -> list[LogEntry]:
         minimum_rank = _LEVEL_RANK.get(level or "trace", 0)

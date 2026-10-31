@@ -23,11 +23,11 @@ codes so the route engine and RPC layer can report actionable failures.
 from __future__ import annotations
 
 import asyncio
+import contextlib
 import struct
 from typing import Any, Protocol
 
 from .errors import AppError
-from .route_engine import LocationSink
 
 #: Developer service used by iOS 16 and below (also ``DtSimulateLocation.SERVICE_NAME``).
 LEGACY_SERVICE_NAME = "com.apple.dt.simulatelocation"
@@ -94,15 +94,19 @@ def _sdk_exception_types() -> dict[str, type[BaseException]]:
         from pymobiledevice3 import exceptions as sdk_exceptions
     except Exception:  # pragma: no cover - only when the dependency is missing
         return {}
-    wanted = _CONNECTION_ERROR_NAMES | _PAIRING_ERROR_NAMES | {
-        "StartServiceError",
-        "DeveloperModeIsNotEnabledError",
-        "RSDRequiredError",
-        "UserspaceTunnelUnavailableError",
-        "TunneldConnectionError",
-        "AccessDeniedError",
-        "TimeoutError",
-    }
+    wanted = (
+        _CONNECTION_ERROR_NAMES
+        | _PAIRING_ERROR_NAMES
+        | {
+            "StartServiceError",
+            "DeveloperModeIsNotEnabledError",
+            "RSDRequiredError",
+            "UserspaceTunnelUnavailableError",
+            "TunneldConnectionError",
+            "AccessDeniedError",
+            "TimeoutError",
+        }
+    )
     resolved: dict[str, type[BaseException]] = {}
     for name in wanted:
         candidate = getattr(sdk_exceptions, name, None)
@@ -141,7 +145,7 @@ def translate_location_error(
         if name == "CancelledError":
             return AppError("E_CANCELLED", detail=detail)
         return AppError("E_TIMEOUT", detail=detail, retriable=True)
-    if is_type("StartServiceError"):
+    if is_type("StartServiceError") or name == "StartServiceError":
         return AppError(
             "E_LOCATION_SERVICE_UNAVAILABLE",
             detail=(
@@ -179,9 +183,7 @@ class LegacyLocationChannel:
                 self._service_name
             )
         except Exception as exc:
-            raise translate_location_error(
-                exc, context=f"opening {self._service_name}"
-            ) from exc
+            raise translate_location_error(exc, context=f"opening {self._service_name}") from exc
 
     async def _ensure_open(self) -> _SendallService:
         if self._service is None:
@@ -212,10 +214,8 @@ class LegacyLocationChannel:
     async def _discard(self) -> None:
         service, self._service = self._service, None
         if service is not None:
-            try:
+            with contextlib.suppress(Exception):
                 await service.close()
-            except Exception:
-                pass
 
     async def close(self) -> None:
         await self._discard()
@@ -276,15 +276,13 @@ class DvtLocationChannel:
     async def close(self) -> None:
         simulation, self._simulation = self._simulation, None
         if simulation is not None:
-            try:
+            with contextlib.suppress(Exception):
                 await simulation.close()
-            except Exception:
-                pass
 
 
 __all__ = [
-    "DvtLocationChannel",
     "LEGACY_SERVICE_NAME",
+    "DvtLocationChannel",
     "LegacyLocationChannel",
     "encode_legacy_clear_payload",
     "encode_legacy_set_payload",

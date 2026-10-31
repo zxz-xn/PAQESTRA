@@ -31,22 +31,22 @@ import time
 import uuid
 from collections.abc import Awaitable, Callable, Sequence
 from dataclasses import dataclass
-from typing import Any, Final, Protocol, TypeVar
+from typing import Final, Protocol, TypeVar
 
 from .errors import AppError
 from .models import (
     DEFAULT_TICK_INTERVAL_MS,
     MAX_ROUTE_POINTS,
+    MAX_SPEED_MPS,
+    MAX_TICK_INTERVAL_MS,
     MIN_ROUTE_POINTS,
     MIN_SEGMENT_METERS,
     MIN_SPEED_MPS,
-    MAX_SPEED_MPS,
     MIN_TICK_INTERVAL_MS,
-    MAX_TICK_INTERVAL_MS,
+    LatLng,
     RouteValidation,
     SimProgress,
     SimStatus,
-    LatLng,
     round_coord,
 )
 
@@ -143,12 +143,9 @@ def interpolate(a: LatLng, b: LatLng, fraction: float) -> LatLng:
         perpendicular = _normalize(_cross(vector_a, axis))
         angle = fraction * math.pi
         rotated = (
-            vector_a[0] * math.cos(angle)
-            + (_cross(perpendicular, vector_a)[0]) * math.sin(angle),
-            vector_a[1] * math.cos(angle)
-            + (_cross(perpendicular, vector_a)[1]) * math.sin(angle),
-            vector_a[2] * math.cos(angle)
-            + (_cross(perpendicular, vector_a)[2]) * math.sin(angle),
+            vector_a[0] * math.cos(angle) + (_cross(perpendicular, vector_a)[0]) * math.sin(angle),
+            vector_a[1] * math.cos(angle) + (_cross(perpendicular, vector_a)[1]) * math.sin(angle),
+            vector_a[2] * math.cos(angle) + (_cross(perpendicular, vector_a)[2]) * math.sin(angle),
         )
         return _vector_to_latlng(rotated)
     scale_a = math.sin((1.0 - fraction) * omega) / sin_omega
@@ -325,9 +322,11 @@ class RouteEngine:
         *,
         clock: Callable[[], float] = time.monotonic,
         hooks: SimulatorHooks | None = None,
+        auto_tick: bool = True,
     ) -> None:
         self._clock = clock
         self._hooks = hooks
+        self._auto_tick = auto_tick
         self._status = "idle"
         self._session_id: str | None = None
         self._device_udid: str | None = None
@@ -343,6 +342,7 @@ class RouteEngine:
         self._last_progress: SimProgress | None = None
         self._sink: LocationSink | None = None
         self._clear_attempted = False
+        self._clear_succeeded = False
         self._task: asyncio.Task[None] | None = None
         self._lock = asyncio.Lock()
 
@@ -373,6 +373,16 @@ class RouteEngine:
     def has_pending_clear(self) -> bool:
         """True when a session was interrupted without a confirmed clear."""
         return self._sink is not None and not self._clear_attempted
+
+    @property
+    def clear_attempted(self) -> bool:
+        """Whether the current/last session already attempted its single ``clear``."""
+        return self._clear_attempted
+
+    @property
+    def clear_succeeded(self) -> bool:
+        """Whether the single ``clear`` attempt for the last session succeeded."""
+        return self._clear_succeeded
 
     # -- lifecycle ---------------------------------------------------------
 
@@ -439,6 +449,7 @@ class RouteEngine:
             self._loops_completed = 0
             self._active_elapsed = 0.0
             self._clear_attempted = False
+            self._clear_succeeded = False
             self._sink = sink
             self._session_id = session_id or uuid.uuid4().hex
             self._device_udid = udid
@@ -504,9 +515,7 @@ class RouteEngine:
         was_active = self._status in ("running", "paused", "stopping")
         status = await self.stop(clear=True)
         if was_active:
-            await self._emit_error(
-                AppError("E_DEVICE_DISCONNECTED", detail=detail, retriable=True)
-            )
+            await self._emit_error(AppError("E_DEVICE_DISCONNECTED", detail=detail, retriable=True))
         return status
 
     async def force_clear(self) -> bool:
@@ -527,9 +536,21 @@ class RouteEngine:
                 await self._emit_state()
             return cleared
 
+    async def tick_once(self) -> bool:
+        """Advance exactly one tick (deterministic stepping for tests/embedders).
+
+        Only available when the engine was created with ``auto_tick=False``; a
+        normal engine drives itself with an asyncio task.
+        """
+        if self._status != "running":
+            return False
+        return await self._tick()
+
     # -- internals ---------------------------------------------------------
 
     def _start_task(self) -> None:
+        if not self._auto_tick:
+            return
         if self._task is not None and not self._task.done():
             return
         self._task = asyncio.create_task(self._run(), name="pacesync-sim-tick")
@@ -605,8 +626,8 @@ class RouteEngine:
 
     def _build_progress(self, index: int, point: LatLng, total: float) -> SimProgress:
         remaining = max(0.0, total - self._lap_distance)
-        elapsed_ms = int(round(self._elapsed_seconds() * 1000.0))
-        eta_ms = int(round(remaining / self._speed_mps * 1000.0)) if self._speed_mps > 0 else 0
+        elapsed_ms = round(self._elapsed_seconds() * 1000.0)
+        eta_ms = round(remaining / self._speed_mps * 1000.0) if self._speed_mps > 0 else 0
         progress = (self._lap_distance / total) if total > 0.0 else 0.0
         return SimProgress(
             session_id=self._session_id or "",
@@ -657,10 +678,14 @@ class RouteEngine:
             self._sink = None
             await self._emit_state()
         if was_active:
-            error = exc if isinstance(exc, AppError) else AppError(
-                "E_LOCATION_SERVICE_UNAVAILABLE",
-                detail=f"{exc.__class__.__name__}: {exc}",
-                retriable=True,
+            error = (
+                exc
+                if isinstance(exc, AppError)
+                else AppError(
+                    "E_LOCATION_SERVICE_UNAVAILABLE",
+                    detail=f"{exc.__class__.__name__}: {exc}",
+                    retriable=True,
+                )
             )
             await self._emit_error(error)
 
@@ -674,11 +699,13 @@ class RouteEngine:
             return False
         try:
             await sink.clear()
+            self._clear_succeeded = True
             return True
         except asyncio.CancelledError:
             raise
         except Exception:
             # Best effort: the device went away or the service already died.
+            self._clear_succeeded = False
             return False
 
     def _accumulate_elapsed(self) -> None:

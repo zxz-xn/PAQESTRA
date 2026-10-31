@@ -12,7 +12,7 @@ from __future__ import annotations
 import math
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass, field
-from datetime import UTC, datetime
+from datetime import datetime, timezone
 from typing import Any, Final
 
 from .errors import InvalidParamsError
@@ -96,11 +96,6 @@ def expect_str(
 ) -> str:
     if not isinstance(value, str):
         raise _invalid(f"{name} must be a string")
-    if value != value.strip() and not allow_blank:
-        # Surrounding whitespace is almost always an input mistake; reject it
-        # rather than silently changing the user's data.
-        if value.strip() == "":
-            raise _invalid(f"{name} must not be blank")
     if not allow_blank and not value.strip():
         raise _invalid(f"{name} must not be blank")
     if len(value) < min_length:
@@ -177,7 +172,7 @@ def round_coord(value: float) -> float:
 
 def utc_now_iso() -> str:
     """Current UTC time as ISO-8601 with a ``Z`` suffix (millisecond precision)."""
-    return datetime.now(UTC).isoformat(timespec="milliseconds").replace("+00:00", "Z")
+    return datetime.now(timezone.utc).isoformat(timespec="milliseconds").replace("+00:00", "Z")
 
 
 # ---------------------------------------------------------------------------
@@ -211,6 +206,33 @@ def parse_points(value: Any, name: str = "points") -> list[LatLng]:
     for index, item in enumerate(sequence):
         points.append(parse_latlng(item, f"{name}[{index}]"))
     return points
+
+
+def parse_ios_major(version: str | None) -> int | None:
+    """Return the iOS major version (``"17.4.1"`` -> ``17``) or ``None``."""
+    if not version:
+        return None
+    head = str(version).strip().split(".", 1)[0]
+    try:
+        return int(head)
+    except ValueError:
+        return None
+
+
+def parse_ios_version(version: str | None) -> tuple[int, int] | None:
+    """Return ``(major, minor)`` for an iOS version string, or ``None``."""
+    if not version:
+        return None
+    parts = str(version).strip().split(".")
+    try:
+        major = int(parts[0])
+    except (IndexError, ValueError):
+        return None
+    try:
+        minor = int(parts[1]) if len(parts) > 1 else 0
+    except ValueError:
+        minor = 0
+    return major, minor
 
 
 # ---------------------------------------------------------------------------
@@ -461,7 +483,7 @@ class AppSettings:
 
     def apply_patch(self, patch: Any) -> AppSettings:
         mapping = expect_mapping(patch, "patch")
-        allowed = tuple(DEFAULT_SETTINGS) + ("dataDir",)
+        allowed = (*tuple(DEFAULT_SETTINGS), "dataDir")
         reject_unknown_keys(mapping, allowed, "patch")
         for key, value in mapping.items():
             if key == "dataDir":
@@ -486,9 +508,7 @@ class AppSettings:
         elif key == "mapProvider":
             self.map_provider = _expect_enum(value, key, MAP_PROVIDERS)
         elif key == "mapCustomTileUrl":
-            url = expect_str(
-                value, key, max_length=MAX_TILE_URL_LENGTH, allow_blank=True
-            ).strip()
+            url = expect_str(value, key, max_length=MAX_TILE_URL_LENGTH, allow_blank=True).strip()
             if url and not (url.startswith("http://") or url.startswith("https://")):
                 raise _invalid(f"{key} must be an http(s) URL")
             if url and "{" in url and not all(token in url for token in ("{z}", "{x}", "{y}")):
@@ -578,9 +598,7 @@ def parse_set_location_params(params: Any) -> tuple[LatLng, str | None]:
 
 def parse_sim_start_params(params: Any) -> SimStartParams:
     mapping = expect_mapping(params, "params")
-    reject_unknown_keys(
-        mapping, ("points", "speedMps", "loop", "tickIntervalMs", "udid"), "params"
-    )
+    reject_unknown_keys(mapping, ("points", "speedMps", "loop", "tickIntervalMs", "udid"), "params")
     points = parse_points(mapping.get("points", _MISSING), "points")
     speed = expect_number(
         mapping.get("speedMps", _MISSING),
@@ -696,7 +714,9 @@ def parse_log_tail_params(params: Any) -> tuple[str | None, int]:
     if level is not None:
         level = _expect_enum(level, "level", LOG_LEVELS)
     limit_value = mapping.get("limit")
-    limit = 200 if limit_value is None else expect_uint(limit_value, "limit", minimum=1, maximum=2000)
+    limit = (
+        200 if limit_value is None else expect_uint(limit_value, "limit", minimum=1, maximum=2000)
+    )
     return level, limit
 
 

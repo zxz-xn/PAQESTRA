@@ -144,9 +144,11 @@ DEFAULT_MESSAGES: Final[dict[str, str]] = {
     "E_INTERNAL": "Internal error",
 }
 
-#: Matches classic 40-hex UDIDs and 8-16 hex dashed identifiers.
+#: Matches classic 40-hex UDIDs and 8-16 hex dashed identifiers, plus the
+#: 24-hex identifiers iPhones report without a dash.
 _HEX_UDID_RE = re.compile(r"\b[0-9a-fA-F]{40}\b")
 _DASHED_UDID_RE = re.compile(r"\b[0-9A-Fa-f]{8}-[0-9A-Fa-f]{16}\b")
+_COMPACT_UDID_RE = re.compile(r"\b[0-9a-fA-F]{24}\b")
 
 
 class AppError(Exception):
@@ -207,6 +209,11 @@ class InvalidParamsError(AppError):
         )
 
 
+def default_hints_present() -> bool:
+    """Every application code has both a default message and an actionable hint."""
+    return all(code in DEFAULT_HINTS and code in DEFAULT_MESSAGES for code in APP_ERROR_CODES)
+
+
 def is_app_error_payload(value: Any) -> bool:
     """Mirror of ``isAppErrorPayload`` from errors.ts."""
     if not isinstance(value, dict):
@@ -245,4 +252,5 @@ def redact_text(text: str) -> str:
     if not text:
         return text
     redacted = _HEX_UDID_RE.sub(lambda match: redact_udid(match.group(0)), text)
-    return _DASHED_UDID_RE.sub(lambda match: redact_udid(match.group(0)), redacted)
+    redacted = _DASHED_UDID_RE.sub(lambda match: redact_udid(match.group(0)), redacted)
+    return _COMPACT_UDID_RE.sub(lambda match: redact_udid(match.group(0)), redacted)
