@@ -44,7 +44,7 @@ npm --prefix app ci
 ```
 
 `./sidecar[dev]` installs the runtime dependency `pymobiledevice3==11.49.0` plus
-the dev tools `pytest`, `ruff` and `pyinstaller==6.22.3`.
+the dev tools `pytest>=8`, `ruff>=0.6` and `pyinstaller>=6.22`.
 
 ## 3. Repository layout
 
@@ -56,7 +56,8 @@ the dev tools `pytest`, `ruff` and `pyinstaller==6.22.3`.
 │  ├─ src/preload/              contextBridge API (the only renderer capability)
 │  ├─ src/renderer/             React pages/components/hooks/stores/i18n/theme
 │  ├─ src/shared/               types, RPC contract, errors, IPC channels
-│  ├─ playwright/               end-to-end tests and screenshot capture
+│  ├─ e2e/                      Playwright end-to-end tests (mock sidecar) and
+│  │                            screenshot capture
 │  ├─ electron-builder.yml      installer / portable config
 │  └─ electron.vite.config.ts   main/preload/renderer build + CSP
 ├─ sidecar/
@@ -171,6 +172,11 @@ Notes:
   with the same flags.
 - Logs are written to the chosen `--data-dir`; use a scratch directory so you do
   not pollute your real settings.
+- The sidecar resolves its data directory in this order: `--data-dir` →
+  `PACESYNC_DATA_DIR` → `%LOCALAPPDATA%\Pacesync`. The Electron main process
+  always passes `--data-dir`.
+- The pytest suite uses fake device backends and fake location transports, so
+  `pytest -q` passes without an iPhone, iTunes or any Apple service.
 
 ## 7. Building and packaging
 
@@ -198,10 +204,32 @@ settings and logs).
 The app is **not code signed** for 1.0; SmartScreen may warn. See
 [RELEASE.md](RELEASE.md) for the checksum instructions given to users.
 
+### Network mirrors (mainland China / restricted networks)
+
+`electron-builder` re-downloads the Electron distribution zip and its NSIS/7-Zip
+tools from GitHub, which is unreachable on some networks. Set these environment
+variables for a local build (CI runners do not need them):
+
+```powershell
+$env:ELECTRON_MIRROR = 'https://npmmirror.com/mirrors/electron/'
+$env:ELECTRON_CUSTOM_DIR = '{{ version }}'
+$env:ELECTRON_BUILDER_BINARIES_MIRROR = 'https://npmmirror.com/mirrors/electron-builder-binaries/'
+npm run dist
+```
+
+PyPI and npm can use their own mirrors (`UV_DEFAULT_INDEX`, `npm config set
+registry`); the sidecar build itself uses the interpreter of
+`sidecar/.venv`.
+
 ### PyInstaller notes
 
-- `sidecar/build.py` uses PyInstaller **6.22.3** onedir with
-  `--collect-all pymobiledevice3`.
+- `sidecar/build.py` uses PyInstaller (dev extra: `>= 6.22`; CI installs the
+  current 6.22.x) onedir with `--collect-all pymobiledevice3`.
+- Heavy optional modules that Pacesync never imports (`av`, `PIL`, `IPython`,
+  `matplotlib`, `numpy`, `pandas`, `tkinter`, Qt bindings, …) are excluded with
+  `--exclude-module`; they are only imported lazily by pymobiledevice3 features
+  Pacesync does not use (video capture, screenshots, interactive shell). CI
+  validates the frozen executable with `--version` plus an RPC smoke test.
 - PyInstaller is a **build-time tool only**; its GPL-2.0-with-exception
   bootloader license does not change the GPL-3.0-or-later license of Pacesync.
   See [THIRD_PARTY_LICENSES.md](../THIRD_PARTY_LICENSES.md).
@@ -277,6 +305,7 @@ Anything not tested stays **needs real-device verification** in the docs.
 - [ ] Connect over USB; Apple Mobile Device Service running; device listed with
       correct name/model/iOS.
 - [ ] Device is shown as trusted (unlock + Trust).
+- [ ] Developer mode is enabled (required on iOS 16+).
 - [ ] DDI mount succeeds; diagnostics `ddi` is `ok`.
 - [ ] `location.set` with a known coordinate moves the device location (check in
       Apple Maps).

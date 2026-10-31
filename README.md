@@ -32,6 +32,7 @@ and a bilingual UI.
 - [Quick start](#quick-start) · [Compatibility](#compatibility) ·
   [Diagnostics](#diagnostics) · [Route files](#route-files)
 - [FAQ](#faq) · [Build from source](#build-from-source) ·
+  [Real-device test checklist](#real-device-test-checklist-release-gate) ·
   [Privacy and security](#privacy-and-security) · [License](#license)
 
 ## What it does
@@ -48,14 +49,15 @@ location simulation** services — the same documented mechanism Xcode uses:
   for map providers that need it.
 - **Diagnostics first** — a per-step report (`iTunes service → USB → trust →
   developer mode → DDI → tunnel → location service`) with what failed, why, and
-  how to fix it. Copy the redacted report with one click.
+  how to fix it. Open it from the Devices page or Settings, and copy the redacted
+  report with one click.
 - **Safe by default** — stop, disconnect, crash or app exit all attempt to clear
   the simulated location once; a dirty-state banner helps recover after a crash.
 
 Everything is local: no accounts, no telemetry, no licensing, no server. The only
 network traffic is map tiles, the optional GitHub release check, and the
-Developer Disk Image fetch (iOS 16) performed at runtime by the bundled
-open-source Python tooling.
+Developer Disk Image fetches performed at runtime by the bundled open-source
+Python tooling (iOS 16 classic DDI and the iOS 17/18 personalized image).
 
 ## Screenshots
 
@@ -88,7 +90,8 @@ regeneration instructions: [docs/screenshots/README.md](docs/screenshots/README.
 
 - `Set` / `Clear` for a single coordinate (map click or typed).
 - Route simulation: speed 0.5–30 m/s, loop, pause/resume/stop, configurable tick
-  rate (1000 ms default, 200 ms minimum), progress, traveled distance and ETA.
+  rate (1000 ms default; 200–5000 ms in the UI, protocol max 60 000 ms),
+  progress, traveled distance and ETA.
 - iOS 16 and below: legacy `DtSimulateLocation` channel (requires Developer Disk
   Image, fetched at runtime).
 - iOS 17 and later: DVT `LocationSimulation` channel over an RSD tunnel
@@ -102,12 +105,14 @@ regeneration instructions: [docs/screenshots/README.md](docs/screenshots/README.
 - Click to add points, drag to move, delete, undo/redo, clear; distance shown.
 - Ordered point list, bulk paste of `lat,lng` pairs, import/export JSON, GPX 1.1
   and TXT.
-- WGS84 ↔ GCJ-02 ↔ BD-09 conversion in the renderer (unit tested). Optional
-  Amap/Tencent/custom tile providers use your own key; **no map key is bundled**.
+- WGS84 ↔ GCJ-02 ↔ BD-09 conversion in the renderer (unit tested). Built-in
+  OpenStreetMap, AMap and Tencent tile providers need no key; the custom tile
+  mode accepts your own URL template and optional key — **no map key is bundled**.
 
 ### Favorites, logs, settings
 
-- Favorites for locations and routes stored locally in SQLite.
+- Favorites for locations (Map page) and routes (Routes page) stored locally in
+  SQLite.
 - Logs page: level filter, clear, export a zip with redacted UDIDs.
 - Settings: language (English/Simplified Chinese), theme (light/dark/system),
   units, default speed, tick interval, map provider/key, update checks,
@@ -129,7 +134,7 @@ regeneration instructions: [docs/screenshots/README.md](docs/screenshots/README.
 | iTunes | **Classic iTunes** from apple.com, which provides Apple Mobile Device Service. The Microsoft Store "Apple Devices" app is **not** sufficient for USB discovery |
 | Device | iPhone running **iOS 16, 17 or 18**, connected over USB |
 | Trust | Unlock the iPhone and tap "Trust" when asked |
-| Developer mode | Required on iOS 17+ (Settings → Privacy & Security → Developer Mode → on → restart) |
+| Developer mode | Required on iOS 16+ (Settings → Privacy & Security → Developer Mode → on → restart) |
 | iOS 16 | Developer Disk Image, fetched automatically at runtime (needs internet the first time; never bundled) |
 | iOS 17.0–17.3 on Windows | `tunneld` running as administrator with its network driver is required; iOS 17.4+ needs nothing extra |
 | Data directory | `%LOCALAPPDATA%\Pacesync` (created on first run) |
@@ -162,19 +167,19 @@ routes, settings, logs).
    Service** is running (`services.msc`).
 2. **Connect the iPhone over USB**, unlock it, and tap **Trust** → enter the
    passcode.
-3. **iOS 17+:** enable **Developer Mode** (Settings → Privacy & Security →
-   Developer Mode → on → restart → confirm).
+3. **Enable Developer Mode** (required on iOS 16+; on iOS 17/18: Settings →
+   Privacy & Security → Developer Mode → on → restart → confirm).
 4. **Launch Pacesync**, accept the first-run disclaimer, open **Devices** and
    click the device → **Connect**.
-5. If anything fails, open **Diagnostics** and follow the failing item's advice.
-   The chain is: Apple service → USB → trust → developer mode → DDI → tunnel →
-   location service → data directory.
+5. If anything fails, open **Diagnostics** (Devices page or Settings) and follow
+   the failing item's advice. The chain is: Apple service → USB → trust →
+   developer mode → DDI → tunnel → location service → data directory.
 6. **Single point:** open **Map**, click a location (or type coordinates) and
    press **Set**. Check the location in Apple Maps. Press **Clear** to restore
    the real location.
 7. **Route:** open **Routes**, add points or import a GPX/JSON/TXT file, then
-   start it in **Simulator** with a speed. Pause/resume/stop from the HUD; stop
-   restores the real location.
+   start it in **Simulator** with a speed (0.5–30 m/s, update interval
+   200–5000 ms). Pause/resume/stop from the HUD; stop restores the real location.
 8. **iOS 17.0–17.3 on Windows only:** start `tunneld` as administrator before
    connecting; otherwise you will see `E_TUNNEL_NOT_SUPPORTED`.
 
@@ -182,12 +187,14 @@ routes, settings, logs).
 
 Implemented channels by iOS version. The repository does not claim results that
 were not actually tested on hardware; each release records the tested
-configurations in its release notes. Rows without a recorded hardware run are
-marked **needs real-device verification**.
+configurations in its release notes. The sidecar protocol interface and
+lifecycle are covered by automated tests with fake device backends, but the
+real-device paths in the table below are **not yet validated on hardware** and
+are marked **needs real-device verification**.
 
 | iOS | Channel | Requirements | Status |
 | --- | --- | --- | --- |
-| 16.x | `legacy` (`DtSimulateLocation`) | DDI mounted (automatic fetch) | Implemented; needs real-device verification |
+| 16.x | `legacy` (`DtSimulateLocation`) | trust + developer mode + DDI (automatic fetch) | Implemented; needs real-device verification |
 | 17.0–17.3 | `dvt` (`LocationSimulation`) | developer mode + `tunneld` (admin) + driver on Windows | Implemented; needs real-device verification |
 | 17.4–17.x | `dvt` | developer mode + user-space RSD tunnel | Implemented; needs real-device verification |
 | 18.x | `dvt` | developer mode + user-space RSD tunnel | Implemented; needs real-device verification |
@@ -198,14 +205,16 @@ no code signature, no auto-update (the app only links to the release page).
 
 ## Diagnostics
 
-The Diagnostics page checks each link in the chain and returns `ok` / `warn` /
-`error` / `skipped` with a reason and a fix:
+The Diagnostics page — opened from the Devices page or Settings — checks each
+link in the chain and returns `ok` / `warn` / `error` / `skipped` with a reason
+and a fix:
 
 1. **Sidecar** — the Python service and its runtime.
 2. **Service** — Apple Mobile Device Service / usbmuxd.
 3. **USB** — the device is visible.
 4. **Trust** — pairing/trust state.
-5. **Developer mode** — required for iOS 17+ DVT.
+5. **Developer mode** — required on iOS 16+ (the DVT channel on iOS 17+ also
+   requires it).
 6. **DDI** — Developer Disk Image (iOS 16 and below).
 7. **Tunnel** — RSD tunnel for iOS 17+.
 8. **Location service** — the simulation service is reachable.
@@ -249,8 +258,9 @@ coordinates. Conversion to GCJ-02/BD-09 happens only when displaying the map.
 </gpx>
 ```
 
-`<ele>`/`<time>` are preserved by the editor; the simulator ignores them. Files
-without `<trk>` are accepted if they contain `<wpt>` points.
+Elevation (`<ele>`) and time (`<time>`) are not used by the simulator; imported
+values are ignored and exports contain latitude/longitude only. Files without
+`<trk>` are accepted if they contain `<wpt>` points.
 
 **TXT** — one `lat,lng` pair per line; blank lines and `#` comments are ignored:
 
@@ -331,6 +341,40 @@ Documentation: [RPC contract](docs/RPC.md) ·
 [Release process](docs/RELEASE.md) ·
 [Contributing](CONTRIBUTING.md) ·
 [Security](SECURITY.md).
+
+## Real-device test checklist (release gate)
+
+Automated tests cover the route engine, RPC contract and renderer utilities, but
+device behaviour must be verified on hardware before each release. The full
+matrix is in
+[docs/DEVELOPMENT.md](docs/DEVELOPMENT.md#11-real-device-test-checklist-before-a-release); the
+minimum gate is:
+
+**iOS 16 device (legacy channel)**
+
+- [ ] Device discovered over USB, trusted, developer mode on, DDI mounted.
+- [ ] `Set` moves the location; `Clear` restores the real location.
+- [ ] 1 km route at 5 m/s: progress/ETA within 2 %, pause/resume/stop work,
+      stop clears once.
+- [ ] Unplug during a run: simulation stops and the device returns to real
+      location; quit during a run and relaunch shows the dirty-state recovery.
+
+**iOS 17/18 device (DVT channel)**
+
+- [ ] Developer mode on, RSD tunnel reaches `up`, location service `ok`.
+- [ ] `Set`/`Clear` work; route simulation runs and stop restores the real
+      location.
+- [ ] Unplug during a run stops cleanly; iOS 17.0–17.3 without `tunneld` shows
+      `E_TUNNEL_NOT_SUPPORTED` and the administrator/tunneld guidance.
+
+**Environment**
+
+- [ ] Clean machine without iTunes shows the service guidance.
+- [ ] Installer works as a non-admin user; portable zip runs from a writable
+      folder.
+
+Do not claim untested results in release notes; mark them “needs real-device
+verification”.
 
 ## Privacy and security
 

@@ -66,11 +66,13 @@ jobs:
       - name: Unit tests (Vitest)
         run: npm run test
 
-      - name: Lint (ruff)
+      - name: Lint (ruff check)
         working-directory: sidecar
-        run: |
-          python -m ruff check .
-          python -m ruff format --check .
+        run: python -m ruff check .
+
+      - name: Format check (ruff format)
+        working-directory: sidecar
+        run: python -m ruff format --check .
 
       - name: Sidecar tests (pytest)
         run: npm run test:sidecar
@@ -81,8 +83,26 @@ jobs:
       - name: Build sidecar (PyInstaller)
         run: npm run build:sidecar
 
+      - name: Sidecar executable smoke test
+        shell: pwsh
+        run: |
+          $exe = "sidecar/dist/pacesync-sidecar/pacesync-sidecar.exe"
+          if (-not (Test-Path $exe)) { throw "Sidecar executable is missing: $exe" }
+          & $exe --version
+          if ($LASTEXITCODE -ne 0) { throw "sidecar --version failed with exit code $LASTEXITCODE" }
+          $dataDir = Join-Path $env:RUNNER_TEMP "pacesync-ci-smoke"
+          $frames = @('{"jsonrpc":"2.0","id":1,"method":"app.ping"}') |
+            & $exe --rpc --data-dir $dataDir --log-level error
+          $frames | Select-Object -First 10
+          if (-not ($frames -match '"method":"sidecar.ready"')) { throw "sidecar.ready was not emitted by the frozen sidecar" }
+          if (-not ($frames -match '"pong":true')) { throw "app.ping did not return pong from the frozen sidecar" }
+
       - name: Packaging smoke test (electron-builder --dir)
         run: npm --prefix app run pack
+
+      - name: End-to-end tests (Playwright + Electron)
+        working-directory: app
+        run: npx playwright test --grep-invert "capture documentation screenshots"
 
       - name: Upload failure artifacts
         if: failure()

@@ -12,7 +12,7 @@ Copy the report (UDIDs are redacted) when asking for help.
 | No devices at all; diagnostics `service` is red | `E_SERVICE_UNAVAILABLE` | Install classic iTunes from apple.com (not the Microsoft Store app), make sure **Apple Mobile Device Service** is running (`services.msc`), then reconnect |
 | Device shows in Windows but not in Pacesync | `E_DEVICE_NOT_FOUND` | Use a data-capable cable, unlock the phone, try another USB port; avoid USB hubs; refresh the device list |
 | Device asks "Trust This Computer?" and nothing happens | `E_DEVICE_NOT_TRUSTED` | Unlock the iPhone, tap **Trust**, enter the passcode; if it still fails, reset Location & Privacy settings and reconnect |
-| iOS 17+: everything connects but location does not change | `E_DEVELOPER_MODE_DISABLED` | Settings → Privacy & Security → Developer Mode → on → restart the device; reconnect |
+| Any supported iOS (16+): everything connects but location does not change | `E_DEVELOPER_MODE_DISABLED` | Settings → Privacy & Security → Developer Mode → on → restart the device; reconnect |
 | iOS 16: location channel unavailable | `E_DDI_UNAVAILABLE` | Connect to the internet so the DDI can be fetched; retry. Corporate proxy/firewall may block the download |
 | DDI download succeeded but mount fails | `E_DDI_MOUNT_FAILED` | Restart the iPhone, reconnect, retry; update iTunes |
 | iOS 17.0–17.3: tunnel cannot start | `E_TUNNEL_NOT_SUPPORTED` | Run `tunneld` as administrator (with its driver) or update the device to iOS 17.4+; restart Pacesync after tunneld is up |
@@ -21,11 +21,14 @@ Copy the report (UDIDs are redacted) when asking for help.
 | "Simulation is already running" | `E_SIM_ALREADY_RUNNING` | Stop the current session first (stop clears the simulated location) |
 | Pause/resume fails | `E_SIM_NOT_RUNNING` | Start a route simulation first; the state machine needs `running`/`paused` |
 | Route rejected | `E_INVALID_ROUTE` | 2–10 000 points, coordinates in range, consecutive points > 0.5 m apart, speed 0.5–30 m/s, tick 200–60 000 ms |
+| Request rejected as invalid | `E_INVALID_PARAMS` | A value or field failed validation; correct the input or update Pacesync if the app itself sent it |
 | Device unplugged during a run | `E_DEVICE_DISCONNECTED` | The simulation stopped; reconnect and start again. The device should return to its real location (best effort) |
 | Cannot import/export a file | `E_IO` | Use the Import/Export buttons (the app only touches files you picked), file ≤ 10 MiB, UTF-8 JSON/GPX/TXT |
 | Favorites do not save | `E_DB` | Check free disk space and permissions on `%LOCALAPPDATA%\Pacesync`; restart Pacesync |
 | "Background service is not ready" / crash loop | `E_SIDECAR_UNAVAILABLE`, `E_SIDECAR_CRASHED` | Restart Pacesync; if from source, run `npm run setup`; export the log bundle |
+| iOS version not in 16/17/18 | `E_IOS_UNSUPPORTED` | Pacesync supports iOS 16, 17 and 18; update the device or use a supported one |
 | Operation timed out | `E_TIMEOUT` | Usually a slow DDI/tunnel step: check USB connection, retry; device methods have a 240 s limit |
+| Operation cancelled | `E_CANCELLED` | Retry the operation |
 | Update check failed | `E_UPDATE_CHECK_FAILED` | Offline or GitHub unreachable; Pacesync works offline, update manually from the releases page |
 | Anything else | `E_INTERNAL` | Export the log bundle and open an issue with the diagnostics report |
 
@@ -52,19 +55,22 @@ Full code list and hints: `app/src/shared/errors.ts` (TypeScript) and
 - Remove stale pairing: on the phone, Settings → General → Transfer or Reset
   iPhone → Reset → **Reset Location & Privacy**, then reconnect and trust again.
 
-## 3. Developer mode (iOS 17+)
+## 3. Developer mode (iOS 16+)
 
 - Settings → Privacy & Security → **Developer Mode** → On → restart → confirm.
 - If the menu entry is missing, connect the device to a Mac/Xcode or to a
   computer running the Apple developer tools once so the toggle is revealed, then
   reboot.
-- The DVT location channel requires developer mode; without it you get
-  `E_DEVELOPER_MODE_DISABLED`, not a tunnel error.
+- Developer mode is required on iOS 16+ (both the legacy DDI path and the DVT
+  path); without it you get `E_DEVELOPER_MODE_DISABLED`, not a tunnel error.
 
 ## 4. Developer Disk Image (iOS 16 and below)
 
-- The DDI is fetched at runtime through pymobiledevice3 and cached in the
-  Pacesync data directory; it is **not** bundled with the installer.
+- The DDI is fetched at runtime through pymobiledevice3 and cached under
+  `%LOCALAPPDATA%\Pacesync\ddi\`; it is **not** bundled with the installer.
+  iOS 16 uses the classic Xcode DDI path
+  (`ddi\xcode\…\iPhoneOS.platform\DeviceSupport\<iOS>\DeveloperDiskImage.dmg`);
+  iOS 17/18 use the personalized image cache (`ddi\personalized\`).
 - The first mount needs internet. Proxy, VPN or firewall rules may block it.
 - If the automatic path keeps failing, check the diagnostics `ddi` item for the
   resolved path and error, then retry after a reboot.
@@ -112,10 +118,15 @@ Full code list and hints: `app/src/shared/errors.ts` (TypeScript) and
 | Item | Location |
 | --- | --- |
 | Data directory | `%LOCALAPPDATA%\Pacesync` |
-| Logs | `%LOCALAPPDATA%\Pacesync\logs\pacesync-YYYY-MM-DD*.log` |
+| App logs | `%LOCALAPPDATA%\Pacesync\logs\pacesync-YYYY-MM-DD*.log` |
+| Sidecar logs | `%LOCALAPPDATA%\Pacesync\logs\sidecar.log` (+ `.1`–`.3`, 2 MiB each) |
 | Log bundle export | Logs page → Export (zip; UDIDs redacted) |
 | Preferences | `%LOCALAPPDATA%\Pacesync\preferences.json` |
-| Favorites / sidecar settings | SQLite database in the data directory |
+| Favorites / settings | `%LOCALAPPDATA%\Pacesync\pacesync.db` (SQLite) |
+| Simulation crash marker | `%LOCALAPPDATA%\Pacesync\state.json` |
+| DDI cache (iOS ≤16) | `%LOCALAPPDATA%\Pacesync\ddi\xcode\…\DeveloperDiskImage.dmg` |
+| Personalized image (iOS 17/18) | `%LOCALAPPDATA%\Pacesync\ddi\personalized\` |
+| pymobiledevice3 pairing records | `%USERPROFILE%\.pymobiledevice3` |
 
 Export the log bundle from the Logs page before opening an issue. Review it: file
 paths and map API keys are not redacted, only device identifiers are.

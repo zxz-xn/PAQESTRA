@@ -123,7 +123,8 @@ implements lockdown, DTX or RSD itself.
 For iOS 16 and below the legacy location service (`DtSimulateLocation`,
 `com.apple.dt.simulatelocation`) requires a mounted Developer Disk Image:
 
-1. `device.connect` checks trust and the iOS version.
+1. `device.connect` checks trust, developer mode (required on iOS 16+,
+   `E_DEVELOPER_MODE_DISABLED` when off) and the iOS version.
 2. The sidecar asks pymobiledevice3 to mount the matching DDI, obtaining the
    image through the library's public channels (network fetch) if it is not
    already cached.
@@ -131,6 +132,28 @@ For iOS 16 and below the legacy location service (`DtSimulateLocation`,
    item `ddi`; failures surface as `E_DDI_UNAVAILABLE` (could not obtain) or
    `E_DDI_MOUNT_FAILED` (obtained but mount failed).
 4. DDI images are **never** bundled with Pacesync or committed to the repo.
+
+Cache layout under the data directory:
+
+```
+%LOCALAPPDATA%\Pacesync\ddi\
+├─ xcode\Contents\Developer\Platforms\iPhoneOS.platform\DeviceSupport\
+│  └─ <iOS major.minor>\DeveloperDiskImage.dmg (+ .signature)   # iOS <= 16 classic DDI
+└─ personalized\
+   ├─ Image.dmg
+   ├─ BuildManifest.plist
+   └─ Image.trustcache                                        # iOS 17/18 personalized image
+```
+
+The iOS 17/18 personalized DMG is downloaded by pymobiledevice3 first and then
+mirrored into `ddi\personalized\` for mounting. pymobiledevice3's own pairing
+records stay in `%USERPROFILE%\.pymobiledevice3` (a fixed library path that is
+not moved into the Pacesync data directory).
+
+Wire format for the legacy channel: `set` writes a big-endian `u32(0)` followed
+by length-prefixed latitude and longitude strings; `clear` writes a big-endian
+`u32(1)`. Pacesync does not reimplement this itself — it calls
+`DtSimulateLocation` from pymobiledevice3.
 
 ### 5.3 RSD tunnel and DVT (iOS 17+)
 
@@ -143,9 +166,9 @@ through a Remote Service Discovery (RSD) tunnel:
 2. The sidecar asks pymobiledevice3 to establish a tunnel:
    - **iOS 17.4+**: user-space tunnel, no root required (default).
    - **iOS 17.0–17.3 on Windows**: requires `tunneld` running as administrator
-     plus its network driver. If the system cannot provide it, the app reports
-     `E_TUNNEL_NOT_SUPPORTED` with an explicit guide; the user may relaunch as
-     administrator.
+     plus its network driver. The sidecar first probes for an already-running
+     `tunneld`; if absent it reports `E_TUNNEL_NOT_SUPPORTED` and asks the user to
+     start tunneld as administrator. It **never** elevates itself.
 3. Tunnel progress is streamed as `tunnel.status` (`idle` → `starting` → `up` /
    `failed`) and shown in diagnostics.
 4. Once the tunnel is up, the DVT provider connects and creates the location
@@ -158,7 +181,7 @@ through a Remote Service Discovery (RSD) tunnel:
 
 | iOS version | Condition | Channel | Transport |
 | --- | --- | --- | --- |
-| <= 16.x | DDI mounted | `legacy` | `DtSimulateLocation` over lockdown |
+| <= 16.x | developer mode on + DDI mounted | `legacy` | `DtSimulateLocation` over lockdown |
 | >= 17.x | developer mode + RSD tunnel | `dvt` | `DvtProvider` + `LocationSimulation` |
 | other / prerequisites missing | — | `unavailable` | Error carries the specific code |
 
@@ -227,13 +250,13 @@ user if the app or sidecar was killed.
 Every failure carries a stable `code`, an English `message`, an actionable
 `hint`, optional `detail` and `retriable`. The renderer localizes known codes;
 logs and diagnostics keep the English text. Full list in
-[`docs/RPC.md`](RPC.md#2-error-model) and `app/src/shared/errors.ts`.
+[`docs/RPC.md`](RPC.md#2-错误模型) and `app/src/shared/errors.ts`.
 
 | Category | Codes | Typical cause |
 | --- | --- | --- |
 | Environment / service | `E_SERVICE_UNAVAILABLE` | AMDS/usbmuxd missing, stopped or not installed |
 | Device presence / trust | `E_DEVICE_NOT_FOUND`, `E_DEVICE_NOT_TRUSTED`, `E_DEVICE_DISCONNECTED` | Cable, lock screen, pairing, unplug during a run |
-| iOS prerequisites | `E_DEVELOPER_MODE_DISABLED`, `E_IOS_UNSUPPORTED`, `E_DDI_UNAVAILABLE`, `E_DDI_MOUNT_FAILED` | Developer mode off, iOS outside 16/17/18, DDI unavailable/failed |
+| iOS prerequisites | `E_DEVELOPER_MODE_DISABLED`, `E_IOS_UNSUPPORTED`, `E_DDI_UNAVAILABLE`, `E_DDI_MOUNT_FAILED` | Developer mode off (iOS 16+), iOS outside 16/17/18, DDI unavailable/failed |
 | Tunnel / channel | `E_TUNNEL_FAILED`, `E_TUNNEL_NOT_SUPPORTED`, `E_LOCATION_SERVICE_UNAVAILABLE` | tunneld missing on 17.0–17.3, RSD connect failure, DVT service unreachable |
 | Simulation state | `E_SIM_ALREADY_RUNNING`, `E_SIM_NOT_RUNNING`, `E_INVALID_ROUTE` | Conflicting commands, bad point list/speed/tick |
 | I/O and storage | `E_IO`, `E_DB` | Data directory permissions, disk full, corrupt DB |
@@ -254,8 +277,21 @@ Everything lives under `%LOCALAPPDATA%\Pacesync` (Electron's `userData` and
 | `%LOCALAPPDATA%\Pacesync\preferences.json` | UI-shell preferences: language, theme, disclaimer acceptance/version, window bounds, tray/login flags; written atomically by the main process |
 | `%LOCALAPPDATA%\Pacesync\pacesync.db` | Sidecar SQLite database: `settings` key/value and `favorites` (locations/routes), schema versioned via `PRAGMA user_version` |
 | `%LOCALAPPDATA%\Pacesync\state.json` | Simulation crash marker (`active`/`acknowledged`/session) used for dirty-state recovery |
-| `%LOCALAPPDATA%\Pacesync\logs\pacesync-YYYY-MM-DD[-n].log` | Rotating app logs (8 MiB per file, at most 14 files retained); the sidecar writes its own log files in the same directory |
-| `%LOCALAPPDATA%\Pacesync\ddi\` | Developer Disk Image cache managed by the sidecar's device layer |
+| `%LOCALAPPDATA%\Pacesync\logs\pacesync-YYYY-MM-DD[-n].log` | Rotating Electron app logs (8 MiB per file, at most 14 files retained) |
+| `%LOCALAPPDATA%\Pacesync\logs\sidecar.log` | Sidecar log file with 3 rotated backups (2 MiB per file) written by `logging_setup.py`; a 2 000-entry in-memory ring is exposed via `log.tail` |
+| `%LOCALAPPDATA%\Pacesync\ddi\xcode\…\<iOS>\DeveloperDiskImage.dmg` | Classic Developer Disk Image cache for iOS ≤ 16 (plus `.signature`) |
+| `%LOCALAPPDATA%\Pacesync\ddi\personalized\` | Personalized image cache for iOS 17/18 (`Image.dmg`, `BuildManifest.plist`, `Image.trustcache`) |
+| `%USERPROFILE%\.pymobiledevice3\` | pymobiledevice3 pairing records (library-owned fixed path, outside the data directory) |
+
+The sidecar resolves its data directory in this order: `--data-dir` →
+`PACESYNC_DATA_DIR` → `%LOCALAPPDATA%\Pacesync`. The packaged app always passes
+`--data-dir` pointing at `%LOCALAPPDATA%\Pacesync`.
+
+`state.json` is written when a simulation starts and marked inactive on a clean
+stop. If the process dies while a simulation may still be active, the next start
+reads the marker, emits `state.dirty`, and keeps it until the user successfully
+clears or stops the simulated location — Pacesync never re-applies a simulated
+position automatically on startup.
 
 Exported artifacts (log bundle zip, diagnostics text, route files) go wherever
 the user picks in the native save dialog. The renderer cannot choose arbitrary
@@ -315,9 +351,9 @@ deliberate and layered.
 ### 9.4 Privacy
 
 - No telemetry, accounts, analytics or licensing. The only outbound requests are
-  map tiles (visible in the map view), the DDI fetch performed by
-  pymobiledevice3, and an optional GitHub Releases `HEAD`/API check that sends no
-  user data.
+  map tiles (visible in the map view), the DDI/personalized image fetches
+  performed by pymobiledevice3, and an optional GitHub Releases `HEAD`/API check
+  that sends no user data.
 - UDIDs are redacted to `***` + last 4 characters in logs, diagnostics and copied
   text (`redactText` on both sides). Diagnostics `facts` are already-redacted
   key/value pairs; the report is plain text and user-reviewable before sharing.
@@ -325,6 +361,10 @@ deliberate and layered.
   bumping `DISCLAIMER_VERSION` forces re-acceptance.
 
 ## 10. Build and test topology
+
+The renderer map is a direct Leaflet integration: `MapView.tsx` creates the
+Leaflet map imperatively and manages markers/polylines itself. `react-leaflet`
+is deliberately not used — its Hippocratic-2.1 license is not GPL-compatible.
 
 | Layer | Tool | Scope |
 | --- | --- | --- |

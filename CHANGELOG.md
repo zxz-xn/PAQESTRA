@@ -30,8 +30,8 @@ First public release. Windows 10/11 x64, iOS 16/17/18.
 - Automatic and manual USB device discovery through the Python sidecar and
   `pymobiledevice3`; device cards show name, model, iOS version and connection
   type.
-- Connect / disconnect with per-device status: trust, developer mode, DDI,
-  tunnel state and the selected location channel.
+- Device connect with per-device status: trust, developer mode (required on
+  iOS 16+), DDI, tunnel state and the selected location channel.
 - Detection of Apple Mobile Device Service availability with install/repair
   guidance for classic iTunes.
 
@@ -52,7 +52,7 @@ First public release. Windows 10/11 x64, iOS 16/17/18.
   requires an RSD tunnel; user-space tunnel without root on iOS 17.4+).
 - Route simulation with a speed of 0.5–30 m/s, one-shot or loop playback,
   pause / resume / stop, configurable tick rate (1000 ms default, 200 ms
-  minimum), live progress, traveled distance and ETA.
+  minimum; the UI offers 200–5000 ms), live progress, traveled distance and ETA.
 - Safety behaviour: stopping, device disconnection, sidecar crash and app exit
   all attempt a best-effort `clear`, and a dirty-state marker warns when a
   previous run may have left the device in a simulated location.
@@ -68,7 +68,8 @@ First public release. Windows 10/11 x64, iOS 16/17/18.
 
 #### Favorites, logs and settings
 
-- Local favorites (locations and routes) stored in the sidecar's SQLite database.
+- Local favorites stored in the sidecar's SQLite database: locations from the
+  Map page and routes from the Routes page.
 - In-memory + rotating file logs with level filtering, clear and a zip export of
   the log bundle; UDIDs are redacted in logs and reports.
 - Settings for language, theme, units, default speed, tick interval, map

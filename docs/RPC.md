@@ -49,7 +49,7 @@
 | `E_SERVICE_UNAVAILABLE` | Apple Mobile Device Service / usbmuxd 不可用 | 安装或修复 iTunes（经典安装包） |
 | `E_DEVICE_NOT_FOUND` | 指定 UDID 的设备不可见 | 重新插拔、检查线缆、刷新设备 |
 | `E_DEVICE_NOT_TRUSTED` | 设备未信任本机 | 解锁后在设备上点“信任” |
-| `E_DEVELOPER_MODE_DISABLED` | iOS 17+ 开发者模式未开启 | 设置 → 隐私与安全性 → 开发者模式 |
+| `E_DEVELOPER_MODE_DISABLED` | 开发者模式未开启（iOS 16+ 会在连接准备阶段检查） | 设置 → 隐私与安全性 → 开发者模式 |
 | `E_DDI_UNAVAILABLE` | 无法获得 Developer Disk Image | 联网后重试，或手动放入 DDI |
 | `E_DDI_MOUNT_FAILED` | DDI 挂载失败 | 重启设备 / 重新插拔后重试 |
 | `E_TUNNEL_FAILED` | RSD 隧道建立失败 | 见诊断页；iOS 17.0–17.3 需 tunneld |
@@ -142,13 +142,13 @@ sidecar → 主进程，`method` 为事件名，`params` 为负载：
 
 | method | params |
 |---|---|
-| `sidecar.ready` | `{version, protocolVersion}` |
+| `sidecar.ready` | `{version, protocolVersion, pythonVersion?, dataDir?}`（后两项为扩展字段，主进程用于版本信息与数据目录） |
 | `device.added` | `{device: DeviceInfo}` |
 | `device.removed` | `{udid}` |
 | `device.status` | `{status: DeviceStatus}` |
 | `sim.progress` | `{progress: SimProgress}`（每 tick 一条，最多 5 Hz） |
 | `sim.state` | `{status: SimStatus}` |
-| `tunnel.status` | `{udid, status, detail, port}` |
+| `tunnel.status` | `{udid, status: {udid, status, detail, port}}`（内层 `status` 对象同 `TunnelStatus` 类型） |
 | `error` | `{error: AppErrorPayload, context?}` |
 | `log` | `{entry: LogEntry}` |
 | `state.dirty` | `{active: boolean, detail}`（启动时发现上次异常退出的模拟标记） |
@@ -172,8 +172,11 @@ Vitest 覆盖），因此 **sidecar 不提供 `route.importGpx` / `route.exportG
 `route.validate` 与模拟。文件读写通过主进程 `files.readText` / `files.writeText` 完成。
 
 - JSON：`{"name": string, "points": [{"lat": number, "lng": number}], "speedMps"?: number, "createdAt"?: string}`
-- GPX 1.1：`<gpx><trk><name>…</name><trkseg><trkpt lat="…" lon="…"><ele>…</ele><time>…</time></trkpt>…`
-  导入读取 `<trkpt>`（无 `<trk>` 时也接受 `<wpt>`），导出写 `<trk>` 并保留可选 `ele/time`（模拟器不使用）。
+- GPX 1.1：导出 `<gpx version="1.1" creator="Pacesync"><trk><name>…</name><time>…</time><trkseg>`
+  与 `<trkpt lat="…" lon="…"></trkpt>`；**`trkpt` 只写 `lat`/`lon`，不生成 `<ele>`/`<time>`
+  子元素**（时间只作为 `<trk>` 元数据写出，模拟器不使用高程/时间）。导入读取 `<trkpt>`
+  （无 `<trk>` 时接受 `<wpt>`），忽略 `<ele>`/`<time>` 等子元素。
+- TXT：每行 `lat,lng`，允许空行与 `#` 注释。
 - TXT：每行 `lat,lng`，允许空行与 `#` 注释。
 
 坐标转换（WGS84 / GCJ-02 / BD-09）只在渲染进程实现并有单测；离开渲染进程的文件内容始终 WGS84。

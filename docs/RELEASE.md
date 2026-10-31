@@ -21,7 +21,7 @@ claimed as tested.
       clean checkout.
 - [ ] `node scripts/sync-version.mjs --check` passes (root, app, sidecar
       versions are identical).
-- [ ] Real-device matrix in [DEVELOPMENT.md](DEVELOPMENT.md#11-real-device-test-checklist)
+- [ ] Real-device matrix in [DEVELOPMENT.md](DEVELOPMENT.md#11-real-device-test-checklist-before-a-release)
       was run on at least one iOS 16 device and one iOS 17/18 device, with
       results recorded in the PR or release issue.
 - [ ] [CHANGELOG.md](../CHANGELOG.md) has a dated `[X.Y.Z]` section with the
@@ -178,7 +178,7 @@ Verify the SHA-256:
 
 ```powershell
 Get-FileHash .\Pacesync-Setup-1.0.0.exe -Algorithm SHA256
-# compare with app/dist/sha256.txt in the release assets
+# compare with sha256.txt in the release assets
 ```
 
 ## Requirements and known limitations

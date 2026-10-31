@@ -83,7 +83,7 @@ no local TCP port is opened. The renderer runs with `contextIsolation: true`,
 `nodeIntegration: false` and `sandbox: true`, receives a narrow whitelisted
 preload API, and is protected by a strict CSP. All IPC/RPC input is validated;
 logs and diagnostics are redacted (UDID → last 4 characters). Details are in
-[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md#security-model).
+[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md#9-security-model).
 
 ## Contact placeholders
 
