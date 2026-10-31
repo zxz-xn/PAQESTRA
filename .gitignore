@@ -52,3 +52,6 @@ desktop.ini
 # local tooling
 .tools/
 sidecar/.apiref/
+
+# private notes (never committed)
+.private/
