@@ -12,44 +12,13 @@ import { existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import process from 'node:process';
-import { capture, isWindows, run } from './py-utils.mjs';
+import { capture, findPython, isWindows, run } from './py-utils.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const sidecarDir = join(root, 'sidecar');
 const appDir = join(root, 'app');
 
 const venvPython = join(sidecarDir, '.venv', isWindows ? 'Scripts' : 'bin', isWindows ? 'python.exe' : 'python');
-
-function findPython() {
-  if (process.env.PACESYNC_PYTHON) {
-    const version = capture(process.env.PACESYNC_PYTHON, ['--version']);
-    if (version) return { command: process.env.PACESYNC_PYTHON, version, prefix: [] };
-    throw new Error(`PACESYNC_PYTHON="${process.env.PACESYNC_PYTHON}" is not a working Python interpreter`);
-  }
-  const candidates = isWindows
-    ? [
-        { command: 'python', prefix: [] },
-        { command: 'py', prefix: ['-3.12'] },
-        { command: 'py', prefix: ['-3'] }
-      ]
-    : [
-        { command: 'python3', prefix: [] },
-        { command: 'python', prefix: [] }
-      ];
-  for (const candidate of candidates) {
-    const version = capture(candidate.command, [...candidate.prefix, '--version']);
-    if (!version) continue;
-    const match = /Python (\d+)\.(\d+)\.(\d+)/.exec(version);
-    if (!match) continue;
-    const [major, minor] = [Number(match[1]), Number(match[2])];
-    if (major < 3 || (major === 3 && minor < 10)) continue;
-    return { command: candidate.command, version: `${major}.${minor}.${match[3]}`, prefix: candidate.prefix };
-  }
-  throw new Error(
-    'Python 3.10+ was not found. Install Python 3.12 from python.org (tick "Add python.exe to PATH") and re-run `npm run setup`. ' +
-      'On Windows you can also set PACESYNC_PYTHON to the full path of python.exe.'
-  );
-}
 
 function npmCommand() {
   return isWindows ? 'npm.cmd' : 'npm';
@@ -63,7 +32,7 @@ function main() {
   }
   console.log(`Node.js ${nodeVersion}`);
 
-  const python = findPython();
+  const python = findPython(root);
   console.log(`Python ${python.version} (${python.command}${python.prefix.length ? ` ${python.prefix.join(' ')}` : ''})`);
 
   if (!existsSync(venvPython)) {
@@ -73,6 +42,11 @@ function main() {
     console.log(`Reusing existing virtual environment: ${venvPython}`);
   }
 
+  // Some virtual environments (for example ones created by uv) ship without
+  // pip. Bootstrap it before installing anything.
+  if (capture(venvPython, ['-m', 'pip', '--version'], root) === null) {
+    run(venvPython, ['-m', 'ensurepip', '--upgrade']);
+  }
   run(venvPython, ['-m', 'pip', 'install', '--upgrade', 'pip']);
   run(venvPython, ['-m', 'pip', 'install', './sidecar[dev]']);
   run(venvPython, ['-c', 'import pymobiledevice3, pytest; print("pymobiledevice3", pymobiledevice3.__version__)']);

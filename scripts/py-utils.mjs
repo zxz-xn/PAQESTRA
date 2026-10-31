@@ -67,11 +67,15 @@ export function findPython(root) {
   }
   const candidates = isWindows
     ? [
-        { command: 'python', prefix: [] },
+        // Prefer the documented 3.12 runtime when the launcher is available;
+        // pymobiledevice3 publishes wheels for it, newer interpreters do not
+        // always do and would build from source.
         { command: 'py', prefix: ['-3.12'] },
+        { command: 'python', prefix: [] },
         { command: 'py', prefix: ['-3'] }
       ]
     : [
+        { command: 'python3.12', prefix: [] },
         { command: 'python3', prefix: [] },
         { command: 'python', prefix: [] }
       ];
