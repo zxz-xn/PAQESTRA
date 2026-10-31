@@ -91,7 +91,7 @@ if (!singleInstance) {
       sidecar.onStateChange((status) => {
         log.debug(
           'sidecar',
-          `sidecar state: ${status.state}${status.version ? ` (${status.version})` : ''}`
+          `sidecar state: ${status.state}${status.version ? ` (${status.version})` : ''}`,
         );
       });
 
@@ -99,7 +99,7 @@ if (!singleInstance) {
 
       tray.create(
         () => windows.show(),
-        () => quit()
+        () => quit(),
       );
 
       const win = windows.create();
@@ -144,6 +144,6 @@ process.on('uncaughtException', (error) => {
 process.on('unhandledRejection', (reason) => {
   log.error(
     'process',
-    `unhandled rejection: ${reason instanceof Error ? (reason.stack ?? reason.message) : String(reason)}`
+    `unhandled rejection: ${reason instanceof Error ? (reason.stack ?? reason.message) : String(reason)}`,
   );
 });

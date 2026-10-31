@@ -21,7 +21,7 @@ import type {
   SimProgress,
   SimStartParams,
   SimStatus,
-  TunnelStatus
+  TunnelStatus,
 } from './types';
 import type { AppErrorPayload } from './errors';
 
@@ -120,7 +120,10 @@ export interface RpcMethods {
   'favorites.list': { params: undefined; result: { items: Favorite[] } };
   'favorites.save': { params: FavoritesSaveParams; result: Favorite };
   'favorites.delete': { params: { id: number }; result: { ok: true } };
-  'log.tail': { params: { level?: LogLevel; limit?: number } | undefined; result: { entries: LogEntry[] } };
+  'log.tail': {
+    params: { level?: LogLevel; limit?: number } | undefined;
+    result: { entries: LogEntry[] };
+  };
 }
 
 export type RpcMethodName = keyof RpcMethods;
@@ -185,8 +188,6 @@ export type RpcEvent =
   | DirtyStateEvent
   | SidecarReadyEvent;
 
-export type TunnelStatusValue = TunnelStatus;
-
 /** Notification method names emitted by the sidecar. */
 export type RpcEventMethod = RpcEvent['type'];
 
@@ -194,13 +195,15 @@ export function isRpcResponse(value: unknown): value is RpcResponse {
   if (typeof value !== 'object' || value === null) return false;
   const candidate = value as Record<string, unknown>;
   if (candidate.jsonrpc !== '2.0') return false;
-  return ('result' in candidate || 'error' in candidate) && ('id' in candidate);
+  return ('result' in candidate || 'error' in candidate) && 'id' in candidate;
 }
 
 export function isRpcNotification(value: unknown): value is RpcNotification {
   if (typeof value !== 'object' || value === null) return false;
   const candidate = value as Record<string, unknown>;
-  return candidate.jsonrpc === '2.0' && typeof candidate.method === 'string' && !('id' in candidate);
+  return (
+    candidate.jsonrpc === '2.0' && typeof candidate.method === 'string' && !('id' in candidate)
+  );
 }
 
 export function isRpcEvent(value: unknown): value is RpcEvent {
@@ -220,5 +223,5 @@ export const NOTIFICATION_METHODS: Readonly<Record<string, RpcEvent['type']>> = 
   error: 'error',
   log: 'log',
   'state.dirty': 'state.dirty',
-  'sidecar.ready': 'sidecar.ready'
+  'sidecar.ready': 'sidecar.ready',
 };

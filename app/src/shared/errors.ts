@@ -27,7 +27,7 @@ export const APP_ERROR_CODES = [
   'E_SIDECAR_UNAVAILABLE',
   'E_SIDECAR_CRASHED',
   'E_UPDATE_CHECK_FAILED',
-  'E_INTERNAL'
+  'E_INTERNAL',
 ] as const;
 
 export type AppErrorCode = (typeof APP_ERROR_CODES)[number];
@@ -48,7 +48,7 @@ export const RPC_ERROR_CODES = {
   INVALID_PARAMS: -32602,
   INTERNAL_ERROR: -32603,
   /** All application-level failures use this code and put details in data. */
-  APP_ERROR: -32000
+  APP_ERROR: -32000,
 } as const;
 
 export class AppError extends Error {
@@ -72,7 +72,7 @@ export class AppError extends Error {
       message: this.message,
       hint: this.hint,
       ...(this.detail ? { detail: this.detail } : {}),
-      ...(this.retriable ? { retriable: true } : {})
+      ...(this.retriable ? { retriable: true } : {}),
     };
   }
 }
@@ -95,13 +95,13 @@ export function toAppErrorPayload(error: unknown): AppErrorPayload {
     return {
       code: 'E_INTERNAL',
       message: error.message || 'Unexpected error',
-      hint: 'Retry the operation. If it keeps failing, open the Logs page and export the log bundle for support.'
+      hint: 'Retry the operation. If it keeps failing, open the Logs page and export the log bundle for support.',
     };
   }
   return {
     code: 'E_INTERNAL',
     message: 'Unexpected error',
-    hint: 'Retry the operation. If it keeps failing, open the Logs page and export the log bundle for support.'
+    hint: 'Retry the operation. If it keeps failing, open the Logs page and export the log bundle for support.',
   };
 }
 

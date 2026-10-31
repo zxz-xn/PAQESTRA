@@ -19,6 +19,8 @@ extraResources:
     to: sidecar
     filter:
       - '**/*'
+  - from: build/icon.png
+    to: icon.png
 
 win:
   icon: build/icon.ico
@@ -43,10 +45,5 @@ nsis:
   deleteAppDataOnUninstall: false
   include: build/installer.nsh
 
-# The portable zip target is produced from the same unpacked payload. A single
-# portable .exe is intentionally not shipped: the documented "portable" flavor
-# is the zip, which keeps the Python sidecar on disk and starts faster.
-zip:
-  artifactName: '${productName}-${version}-portable.${ext}'
-
-publish: null
+# The portable flavor is a zip of the same unpacked payload: it keeps the
+# Python sidecar on disk and starts faster than a self-extracting portable exe.

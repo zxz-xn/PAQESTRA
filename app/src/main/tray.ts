@@ -16,7 +16,7 @@ export function createTrayController(paths: Paths, log: LogStore): TrayControlle
     const candidates = [
       join(paths.resourcesDir, 'icon.png'),
       join(paths.resourcesDir, 'build', 'icon.png'),
-      join(app.getAppPath(), 'build', 'icon.png')
+      join(app.getAppPath(), 'build', 'icon.png'),
     ];
     for (const candidate of candidates) {
       if (existsSync(candidate)) {
@@ -42,8 +42,8 @@ export function createTrayController(paths: Paths, log: LogStore): TrayControlle
         Menu.buildFromTemplate([
           { label: 'Open Pacesync', click: showWindow },
           { type: 'separator' },
-          { label: 'Quit Pacesync', click: quit }
-        ])
+          { label: 'Quit Pacesync', click: quit },
+        ]),
       );
       tray.on('click', showWindow);
       tray.on('double-click', showWindow);
@@ -51,6 +51,6 @@ export function createTrayController(paths: Paths, log: LogStore): TrayControlle
     destroy() {
       tray?.destroy();
       tray = null;
-    }
+    },
   };
 }

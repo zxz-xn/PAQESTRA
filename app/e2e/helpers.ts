@@ -1,7 +1,12 @@
 import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { _electron as electron, type ElectronApplication, type Page } from '@playwright/test';
+import {
+  expect,
+  _electron as electron,
+  type ElectronApplication,
+  type Page,
+} from '@playwright/test';
 
 export interface LaunchedApp {
   app: ElectronApplication;
@@ -17,18 +22,26 @@ const stubSidecar = join(__dirname, 'stub-sidecar.mjs');
  * Launches the built Electron application with the synthetic RPC sidecar and a
  * throw-away data directory, so end-to-end runs never touch real user data.
  */
-export async function launchApp(options: { acceptedDisclaimer?: boolean } = {}): Promise<LaunchedApp> {
+export async function launchApp(
+  options: { acceptedDisclaimer?: boolean } = {},
+): Promise<LaunchedApp> {
   const dataDir = mkdtempSync(join(tmpdir(), 'pacesync-e2e-'));
+  // The host environment may run under ELECTRON_RUN_AS_NODE (for example when
+  // the test runner itself is spawned from an Electron-based tool). The app
+  // must launch as a real Electron browser process, so the variable is removed
+  // for this child only.
+  const env: Record<string, string | undefined> = {
+    ...process.env,
+    PACESYNC_DATA_DIR: dataDir,
+    PACESYNC_SIDECAR_PATH: stubSidecar,
+    PACESYNC_E2E: '1',
+    NODE_ENV: 'test',
+  };
+  delete env.ELECTRON_RUN_AS_NODE;
   const app = await electron.launch({
     args: [appDir],
     cwd: appDir,
-    env: {
-      ...process.env,
-      PACESYNC_DATA_DIR: dataDir,
-      PACESYNC_SIDECAR_PATH: stubSidecar,
-      PACESYNC_E2E: '1',
-      NODE_ENV: 'test'
-    }
+    env,
   });
   const page = await app.firstWindow();
   await page.waitForLoadState('domcontentloaded');
@@ -47,7 +60,7 @@ export async function launchApp(options: { acceptedDisclaimer?: boolean } = {}):
       } catch {
         // The renderer may still hold a file handle on Windows; ignored.
       }
-    }
+    },
   };
 }
 
@@ -63,7 +76,44 @@ export async function goto(page: Page, testId: string): Promise<void> {
   await page.getByTestId(testId).click();
 }
 
+/**
+ * Makes sure the device page has connected at least one device and selected it
+ * as the simulation target. The synthetic sidecar exposes two devices, so the
+ * app cannot auto-select one for the user.
+ */
+export async function ensureActiveDevice(page: Page): Promise<void> {
+  await goto(page, 'nav-devices');
+  await page.waitForTimeout(400);
+
+  const connect = page.getByTestId('device-connect').first();
+  if ((await connect.count()) > 0) {
+    await connect.click();
+    await expect(page.getByTestId('device-status').first()).toContainText(/connected|ready/i, {
+      timeout: 15_000,
+    });
+  }
+
+  const setActive = page.getByTestId('device-set-active').first();
+  if ((await setActive.count()) > 0 && (await setActive.isEnabled())) {
+    await setActive.click();
+  }
+  await page.waitForTimeout(300);
+}
+
+/** Closes the Ant Design diagnostics drawer so navigation stays clickable. */
+export async function closeDrawerIfOpen(page: Page): Promise<void> {
+  const close = page.locator('.ant-drawer-close').first();
+  if ((await close.count()) > 0 && (await close.isVisible().catch(() => false))) {
+    await close.click();
+    await expect(page.locator('.ant-drawer-mask')).toBeHidden({ timeout: 10_000 });
+  }
+}
+
 /** Reads the Ant Design message/notification text currently on screen. */
 export async function visibleMessages(page: Page): Promise<string> {
-  return (await page.locator('.ant-message-notice-content, .ant-notification-notice-message').allTextContents()).join('\n');
+  return (
+    await page
+      .locator('.ant-message-notice-content, .ant-notification-notice-message')
+      .allTextContents()
+  ).join('\n');
 }

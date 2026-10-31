@@ -13,7 +13,7 @@ import type {
   LogLevel,
   Preferences,
   UpdateCheckResult,
-  WindowCommand
+  WindowCommand,
 } from './types';
 import type { RpcEvent, RpcMethodName, RpcParams, RpcResult } from './rpc';
 import type { AppErrorPayload } from './errors';
@@ -40,6 +40,8 @@ export interface PacesyncApi {
     quit(): void;
     relaunch(): void;
     openExternal(url: string): Promise<void>;
+    /** Opens a directory inside the Pacesync data directory in the OS file manager. */
+    openPath(path: string): Promise<void>;
   };
 
   readonly window: {

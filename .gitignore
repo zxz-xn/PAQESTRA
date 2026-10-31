@@ -48,3 +48,7 @@ desktop.ini
 # generated icons (checked in only as final assets under build/)
 !build/icon.ico
 !build/icon.png
+
+# local tooling
+.tools/
+sidecar/.apiref/

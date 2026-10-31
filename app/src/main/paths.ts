@@ -38,7 +38,7 @@ export function resolvePaths(): Paths {
     sidecarDirDev: join(appRoot, '..', 'sidecar'),
     rendererDir: join(appRoot, 'out', 'renderer'),
     preloadFile: join(appRoot, 'out', 'preload', 'index.js'),
-    resourcesDir: app.isPackaged ? process.resourcesPath : join(appRoot, '..')
+    resourcesDir: app.isPackaged ? process.resourcesPath : join(appRoot, '..'),
   };
   cached = paths;
   return paths;

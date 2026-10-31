@@ -21,7 +21,7 @@ function parseVersion(raw: string): ParsedVersion | null {
     major: Number(match[1]),
     minor: Number(match[2]),
     patch: Number(match[3]),
-    prerelease: match[4] ?? null
+    prerelease: match[4] ?? null,
   };
 }
 
@@ -51,7 +51,11 @@ export class UpdateService {
 
   constructor(
     private readonly currentVersion: string,
-    private readonly log: { info(scope: string, message: string): void; warn(scope: string, message: string): void; error(scope: string, message: string): void }
+    private readonly log: {
+      info(scope: string, message: string): void;
+      warn(scope: string, message: string): void;
+      error(scope: string, message: string): void;
+    },
   ) {}
 
   async check(force = false): Promise<UpdateCheckResult> {
@@ -68,9 +72,9 @@ export class UpdateService {
         headers: {
           Accept: 'application/vnd.github+json',
           'User-Agent': `Pacesync/${this.currentVersion}`,
-          'X-GitHub-Api-Version': '2022-11-28'
+          'X-GitHub-Api-Version': '2022-11-28',
         },
-        signal: controller.signal
+        signal: controller.signal,
       });
       clearTimeout(timer);
     } catch (error) {
@@ -82,7 +86,7 @@ export class UpdateService {
         releaseUrl: null,
         checkedAt,
         message:
-          'Could not reach github.com to check for updates. Pacesync works offline; retry later or visit the release page manually.'
+          'Could not reach github.com to check for updates. Pacesync works offline; retry later or visit the release page manually.',
       };
       this.cached = { result, at: Date.now() };
       return result;
@@ -95,7 +99,7 @@ export class UpdateService {
         latestVersion: null,
         releaseUrl: RELEASE_PAGE,
         checkedAt,
-        message: 'No published release was found on GitHub yet.'
+        message: 'No published release was found on GitHub yet.',
       };
       this.cached = { result, at: Date.now() };
       return result;
@@ -106,7 +110,7 @@ export class UpdateService {
         message: `GitHub returned HTTP ${response.status} while checking for updates.`,
         hint: 'Retry later, or open the GitHub releases page from the About page.',
         detail: `GET ${RELEASES_URL}`,
-        retriable: true
+        retriable: true,
       });
     }
 
@@ -121,7 +125,7 @@ export class UpdateService {
         message: 'The GitHub release metadata could not be parsed.',
         hint: 'Open the GitHub releases page from the About page to check manually.',
         detail: `tag=${tag}`,
-        retriable: true
+        retriable: true,
       });
     }
     const newer = compareVersions(latest, current) > 0;
@@ -133,9 +137,12 @@ export class UpdateService {
       checkedAt,
       message: newer
         ? `Pacesync ${tag.replace(/^v/, '')} is available. Open the release page to download it.`
-        : 'You are running the latest published Pacesync version.'
+        : 'You are running the latest published Pacesync version.',
     };
-    this.log.info('update', `update check: current=${this.currentVersion} latest=${tag || 'none'} status=${result.status}`);
+    this.log.info(
+      'update',
+      `update check: current=${this.currentVersion} latest=${tag || 'none'} status=${result.status}`,
+    );
     this.cached = { result, at: Date.now() };
     return result;
   }

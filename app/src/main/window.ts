@@ -21,7 +21,7 @@ export function createWindowController(
   paths: Paths,
   prefs: PreferenceStore,
   log: LogStore,
-  onCloseRequested: () => void
+  onCloseRequested: () => void,
 ): WindowController {
   let window: BrowserWindow | null = null;
 
@@ -35,7 +35,12 @@ export function createWindowController(
       stored.y !== null &&
       displays.some((display) => {
         const { x, y, width, height } = display.workArea;
-        return stored.x! >= x - 32 && stored.y! >= y - 32 && stored.x! < x + width && stored.y! < y + height;
+        return (
+          stored.x! >= x - 32 &&
+          stored.y! >= y - 32 &&
+          stored.x! < x + width &&
+          stored.y! < y + height
+        );
       });
     if (!visible) {
       return { ...stored, x: null, y: null };
@@ -52,7 +57,7 @@ export function createWindowController(
       height: Math.max(bounds.height, MIN_HEIGHT),
       x: bounds.x,
       y: bounds.y,
-      maximized
+      maximized,
     });
   }
 
@@ -81,8 +86,8 @@ export function createWindowController(
         devTools: !app.isPackaged,
         navigateOnDragDrop: false,
         safeDialogs: true,
-        enableBlinkFeatures: ''
-      }
+        enableBlinkFeatures: '',
+      },
     });
     window = win;
 
@@ -103,7 +108,10 @@ export function createWindowController(
       callback(false);
     });
     win.webContents.on('render-process-gone', (_event, details) => {
-      log.error('window', `renderer process gone: reason=${details.reason} exitCode=${String(details.exitCode)}`);
+      log.error(
+        'window',
+        `renderer process gone: reason=${details.reason} exitCode=${String(details.exitCode)}`,
+      );
     });
     win.webContents.on('unresponsive', () => log.warn('window', 'renderer became unresponsive'));
 
@@ -153,7 +161,7 @@ export function createWindowController(
     create,
     show,
     get: () => (window && !window.isDestroyed() ? window : null),
-    applyTheme
+    applyTheme,
   };
 }
 
@@ -166,4 +174,3 @@ export function markAppQuitting(): void {
 function appIsQuitting(): boolean {
   return quitting;
 }
-

@@ -1,5 +1,14 @@
 import { BrowserWindow } from 'electron';
-import { appendFileSync, existsSync, mkdirSync, readdirSync, readFileSync, statSync, unlinkSync, writeFileSync } from 'node:fs';
+import {
+  appendFileSync,
+  existsSync,
+  mkdirSync,
+  readdirSync,
+  readFileSync,
+  statSync,
+  unlinkSync,
+  writeFileSync,
+} from 'node:fs';
 import { join } from 'node:path';
 import { zipSync, strToU8 } from 'fflate';
 import { redactText } from '@shared/errors';
@@ -11,7 +20,7 @@ const LEVEL_ORDER: Record<LogLevel, number> = {
   debug: 20,
   info: 30,
   warn: 40,
-  error: 50
+  error: 50,
 };
 
 const MAX_ENTRIES = 5000;
@@ -46,7 +55,7 @@ export class LogStore {
       level,
       source,
       scope,
-      message: redactText(message)
+      message: redactText(message),
     };
     this.push(entry);
     this.persist(entry);
@@ -116,7 +125,7 @@ export class LogStore {
       `entries in memory: ${this.entries.length}`,
       '',
       'This archive contains application logs only. Device identifiers are redacted.',
-      ''
+      '',
     ].join('\n');
     files['README.txt'] = strToU8(summary);
     const archive = zipSync(files, { level: 6 });
@@ -162,7 +171,11 @@ export class LogStore {
     try {
       const files = readdirSync(this.logsDir)
         .filter((name) => /^pacesync-.*\.log$/.test(name))
-        .map((name) => ({ name, path: join(this.logsDir, name), mtime: statSync(join(this.logsDir, name)).mtimeMs }))
+        .map((name) => ({
+          name,
+          path: join(this.logsDir, name),
+          mtime: statSync(join(this.logsDir, name)).mtimeMs,
+        }))
         .sort((a, b) => b.mtime - a.mtime);
       for (const file of files.slice(MAX_LOG_FILES)) {
         unlinkSync(file.path);

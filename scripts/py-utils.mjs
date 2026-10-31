@@ -17,13 +17,38 @@ export function sidecarVenvPython(root) {
   return join(root, 'sidecar', '.venv', isWindows ? 'Scripts' : 'bin', isWindows ? 'python.exe' : 'python');
 }
 
+/**
+ * Windows requires a shell to launch `.cmd`/`.bat` shims such as npm, but a
+ * shell splits arguments on spaces unless they are quoted. Everything else
+ * (absolute interpreter paths, `py` launcher) is spawned directly.
+ */
+function needsShell(command) {
+  return isWindows && /\.(cmd|bat)$/i.test(command);
+}
+
+function shellQuote(value) {
+  if (!/[\s"&|<>^()%!]/.test(value)) return value;
+  return `"${value.replace(/"/g, '\\"')}"`;
+}
+
+function spawnPlan(command, args, base) {
+  if (!needsShell(command)) {
+    return { file: command, args, options: { ...base, shell: false } };
+  }
+  return {
+    file: shellQuote(command),
+    args: args.map(shellQuote),
+    options: { ...base, shell: true }
+  };
+}
+
 export function capture(command, args, cwd) {
-  const result = spawnSync(command, args, {
+  const plan = spawnPlan(command, args, {
     encoding: 'utf8',
-    shell: isWindows,
     cwd,
     env: process.env
   });
+  const result = spawnSync(plan.file, plan.args, plan.options);
   if (result.status !== 0) return null;
   return `${result.stdout ?? ''}${result.stderr ?? ''}`.trim();
 }
@@ -68,12 +93,12 @@ export function findPython(root) {
 
 export function run(command, args, options = {}) {
   process.stdout.write(`> ${command} ${args.join(' ')}\n`);
-  const result = spawnSync(command, args, {
+  const plan = spawnPlan(command, args, {
     stdio: 'inherit',
     cwd: options.cwd,
-    env: { ...process.env, ...(options.env ?? {}) },
-    shell: isWindows
+    env: { ...process.env, ...(options.env ?? {}) }
   });
+  const result = spawnSync(plan.file, plan.args, plan.options);
   if (result.error) throw result.error;
   if (result.status !== 0) {
     const error = new Error(`Command failed (exit ${result.status}): ${command} ${args.join(' ')}`);

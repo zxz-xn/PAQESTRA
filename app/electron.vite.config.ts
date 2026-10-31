@@ -7,7 +7,7 @@ const PROD_CSP = [
   "default-src 'self'",
   "script-src 'self'",
   "style-src 'self' 'unsafe-inline'",
-  "img-src 'self' data: blob: https://*.tile.openstreetmap.org https://*.openstreetmap.org https://*.is.autonavi.com https://*.amap.com https://*.gtimg.com https://*.qq.com",
+  "img-src 'self' data: blob: https:",
   "font-src 'self' data:",
   "connect-src 'self'",
   "worker-src 'self' blob:",
@@ -15,7 +15,7 @@ const PROD_CSP = [
   "object-src 'none'",
   "frame-src 'none'",
   "base-uri 'none'",
-  "form-action 'none'"
+  "form-action 'none'",
 ].join('; ');
 
 const DEV_CSP = [
@@ -29,7 +29,7 @@ const DEV_CSP = [
   "object-src 'none'",
   "frame-src 'none'",
   "base-uri 'none'",
-  "form-action 'none'"
+  "form-action 'none'",
 ].join('; ');
 
 function cspPlugin(): Plugin {
@@ -38,7 +38,7 @@ function cspPlugin(): Plugin {
     transformIndexHtml(html, ctx) {
       const policy = ctx.server ? DEV_CSP : PROD_CSP;
       return html.replace('%PACESYNC_CSP%', policy);
-    }
+    },
   };
 }
 
@@ -46,32 +46,32 @@ export default defineConfig({
   main: {
     plugins: [externalizeDepsPlugin()],
     resolve: {
-      alias: { '@shared': resolve(__dirname, 'src/shared') }
+      alias: { '@shared': resolve(__dirname, 'src/shared') },
     },
     build: {
-      rollupOptions: { input: resolve(__dirname, 'src/main/index.ts') }
-    }
+      rollupOptions: { input: resolve(__dirname, 'src/main/index.ts') },
+    },
   },
   preload: {
     plugins: [externalizeDepsPlugin()],
     resolve: {
-      alias: { '@shared': resolve(__dirname, 'src/shared') }
+      alias: { '@shared': resolve(__dirname, 'src/shared') },
     },
     build: {
-      rollupOptions: { input: resolve(__dirname, 'src/preload/index.ts') }
-    }
+      rollupOptions: { input: resolve(__dirname, 'src/preload/index.ts') },
+    },
   },
   renderer: {
     root: resolve(__dirname, 'src/renderer'),
     resolve: {
       alias: {
         '@': resolve(__dirname, 'src/renderer/src'),
-        '@shared': resolve(__dirname, 'src/shared')
-      }
+        '@shared': resolve(__dirname, 'src/shared'),
+      },
     },
     plugins: [react(), cspPlugin()],
     build: {
-      rollupOptions: { input: resolve(__dirname, 'src/renderer/index.html') }
-    }
-  }
+      rollupOptions: { input: resolve(__dirname, 'src/renderer/index.html') },
+    },
+  },
 });

@@ -2,11 +2,7 @@ import { BrowserWindow } from 'electron';
 import { existsSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { z } from 'zod';
-import {
-  DEFAULT_PREFERENCES,
-  type Preferences,
-  type WindowBounds
-} from '@shared/types';
+import { DEFAULT_PREFERENCES, type Preferences, type WindowBounds } from '@shared/types';
 import { CHANNELS } from '@shared/channels';
 
 const windowBoundsSchema = z.object({
@@ -14,7 +10,7 @@ const windowBoundsSchema = z.object({
   height: z.number().int().min(700).max(10000),
   x: z.number().int().nullable(),
   y: z.number().int().nullable(),
-  maximized: z.boolean()
+  maximized: z.boolean(),
 });
 
 const preferencesSchema = z.object({
@@ -25,7 +21,7 @@ const preferencesSchema = z.object({
   minimizeToTray: z.boolean(),
   closeToTray: z.boolean(),
   launchAtLogin: z.boolean(),
-  windowBounds: windowBoundsSchema
+  windowBounds: windowBoundsSchema,
 });
 
 export type PreferencesPatch = Partial<Preferences>;
@@ -53,7 +49,9 @@ export class PreferenceStore {
     const candidate = { ...this.value, ...patch };
     const parsed = preferencesSchema.safeParse(candidate);
     if (!parsed.success) {
-      throw new Error(`Invalid preferences patch: ${parsed.error.issues.map((i) => i.path.join('.')).join(', ')}`);
+      throw new Error(
+        `Invalid preferences patch: ${parsed.error.issues.map((i) => i.path.join('.')).join(', ')}`,
+      );
     }
     this.value = parsed.data;
     this.scheduleSave();

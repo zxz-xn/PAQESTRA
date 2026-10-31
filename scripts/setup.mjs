@@ -8,40 +8,17 @@
  *
  * CI can call the individual steps instead; this script is the local shortcut.
  */
-import { spawnSync } from 'node:child_process';
 import { existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import process from 'node:process';
+import { capture, isWindows, run } from './py-utils.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const sidecarDir = join(root, 'sidecar');
 const appDir = join(root, 'app');
 
-const isWindows = process.platform === 'win32';
 const venvPython = join(sidecarDir, '.venv', isWindows ? 'Scripts' : 'bin', isWindows ? 'python.exe' : 'python');
-
-function run(command, args, options = {}) {
-  process.stdout.write(`\n> ${command} ${args.join(' ')}\n`);
-  const result = spawnSync(command, args, {
-    stdio: 'inherit',
-    cwd: options.cwd ?? root,
-    env: { ...process.env, ...(options.env ?? {}) },
-    shell: isWindows && options.shell !== false
-  });
-  if (result.error) throw result.error;
-  if (result.status !== 0) {
-    const error = new Error(`Command failed with exit code ${result.status}: ${command} ${args.join(' ')}`);
-    error.exitCode = result.status ?? 1;
-    throw error;
-  }
-}
-
-function capture(command, args) {
-  const result = spawnSync(command, args, { encoding: 'utf8', shell: isWindows });
-  if (result.status !== 0) return null;
-  return `${result.stdout ?? ''}${result.stderr ?? ''}`.trim();
-}
 
 function findPython() {
   if (process.env.PACESYNC_PYTHON) {

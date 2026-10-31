@@ -15,8 +15,10 @@ try {
   const python = findPython(root);
   console.log(`Running sidecar tests with ${python.command} (${python.version})`);
   const hasPytest = capture(python.command, [...python.prefix, '-c', 'import pytest'], sidecarDir);
-  if (!hasPytest) {
-    throw new Error('pytest is not installed for this interpreter. Run `npm run setup` first.');
+  if (hasPytest === null) {
+    throw new Error(
+      'pytest is not installed for this interpreter. Run `npm run setup` first (or `python -m pip install "./sidecar[dev]"`).'
+    );
   }
   run(python.command, [...python.prefix, '-m', 'pytest', '-q'], { cwd: sidecarDir });
   console.log('\nSidecar tests passed.');

@@ -10,7 +10,7 @@ import type {
   LogEntry,
   Preferences,
   UpdateCheckResult,
-  WindowCommand
+  WindowCommand,
 } from '@shared/types';
 
 /**
@@ -22,7 +22,7 @@ async function invoke<T>(channel: string, args?: unknown): Promise<T> {
   if (!result || typeof result !== 'object' || typeof result.ok !== 'boolean') {
     throw Object.assign(new Error('The Pacesync main process returned an invalid response.'), {
       code: 'E_INTERNAL',
-      hint: 'Restart Pacesync. If the problem persists, export the log bundle.'
+      hint: 'Restart Pacesync. If the problem persists, export the log bundle.',
     } satisfies Partial<AppErrorPayload>);
   }
   if (!result.ok) {
@@ -52,19 +52,20 @@ const api: PacesyncApi = {
     relaunch: () => {
       void invoke<void>(CHANNELS.appRelaunch);
     },
-    openExternal: (url: string) => invoke<void>(CHANNELS.appOpenExternal, { url })
+    openExternal: (url: string) => invoke<void>(CHANNELS.appOpenExternal, { url }),
+    openPath: (path: string) => invoke<void>(CHANNELS.appOpenPath, { path }),
   },
 
   window: {
     command: (command: WindowCommand) => invoke<void>(CHANNELS.windowCommand, { command }),
     isMaximized: () => invoke<boolean>(CHANNELS.windowIsMaximized),
-    onMaximizedChange: (callback) => subscribe<boolean>(CHANNELS.windowMaximizedChanged, callback)
+    onMaximizedChange: (callback) => subscribe<boolean>(CHANNELS.windowMaximizedChanged, callback),
   },
 
   prefs: {
     get: () => invoke<Preferences>(CHANNELS.prefsGet),
     update: (patch) => invoke<Preferences>(CHANNELS.prefsUpdate, patch),
-    onChanged: (callback) => subscribe<Preferences>(CHANNELS.prefsChanged, callback)
+    onChanged: (callback) => subscribe<Preferences>(CHANNELS.prefsChanged, callback),
   },
 
   rpc: <M extends RpcMethodName>(method: M, params?: RpcParams<M>) =>
@@ -76,7 +77,7 @@ const api: PacesyncApi = {
     tail: (query) => invoke<LogEntry[]>(CHANNELS.logsTail, query),
     clear: () => invoke<void>(CHANNELS.logsClear),
     export: () => invoke<{ canceled: boolean; path: string | null }>(CHANNELS.logsExport),
-    onEntry: (callback) => subscribe<LogEntry>(CHANNELS.logsEntry, callback)
+    onEntry: (callback) => subscribe<LogEntry>(CHANNELS.logsEntry, callback),
   },
 
   dialogs: {
@@ -85,35 +86,35 @@ const api: PacesyncApi = {
     saveFile: (options: { title: string; defaultPath?: string; filters: FileDialogFilter[] }) =>
       invoke<{ canceled: boolean; path: string | null }>(CHANNELS.dialogSaveFile, options),
     selectDirectory: (options: { title: string }) =>
-      invoke<{ canceled: boolean; path: string | null }>(CHANNELS.dialogSelectDirectory, options)
+      invoke<{ canceled: boolean; path: string | null }>(CHANNELS.dialogSelectDirectory, options),
   },
 
   files: {
     readText: (path: string, maxBytes?: number) =>
       invoke<string>(CHANNELS.filesReadText, { path, maxBytes }),
     writeText: (path: string, content: string) =>
-      invoke<void>(CHANNELS.filesWriteText, { path, content })
+      invoke<void>(CHANNELS.filesWriteText, { path, content }),
   },
 
   update: {
-    check: (force) => invoke<UpdateCheckResult>(CHANNELS.updateCheck, { force })
+    check: (force) => invoke<UpdateCheckResult>(CHANNELS.updateCheck, { force }),
   },
 
   diagnostics: {
     copy: (text: string) => invoke<void>(CHANNELS.diagnosticsCopy, { text }),
     save: (text: string) =>
-      invoke<{ canceled: boolean; path: string | null }>(CHANNELS.diagnosticsSave, { text })
+      invoke<{ canceled: boolean; path: string | null }>(CHANNELS.diagnosticsSave, { text }),
   },
 
   settings: {
     get: () => invoke<AppSettings>(CHANNELS.rpcCall, { method: 'settings.get' }),
     update: (patch: Partial<AppSettings>) =>
-      invoke<AppSettings>(CHANNELS.rpcCall, { method: 'settings.set', params: { patch } })
+      invoke<AppSettings>(CHANNELS.rpcCall, { method: 'settings.set', params: { patch } }),
   },
 
   shell: {
-    onNavigate: (callback) => subscribe<string>(CHANNELS.shellNavigate, callback)
-  }
+    onNavigate: (callback) => subscribe<string>(CHANNELS.shellNavigate, callback),
+  },
 };
 
 contextBridge.exposeInMainWorld('pacesync', api);

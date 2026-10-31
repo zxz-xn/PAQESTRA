@@ -27,8 +27,9 @@
     "format:check": "npm --prefix app run format:check",
     "test": "npm --prefix app run test",
     "test:sidecar": "node scripts/test-sidecar.mjs",
+    "smoke:sidecar": "node scripts/rpc-smoke.mjs",
     "test:e2e": "npm --prefix app run test:e2e",
-    "check": "npm run lint && npm run typecheck && npm run test && npm run test:sidecar",
+    "check": "npm run lint && npm run format:check && npm run typecheck && npm run test && npm run test:sidecar",
     "icons": "node scripts/gen-icons.mjs",
     "version:sync": "node scripts/sync-version.mjs",
     "sha256": "node scripts/sha256.mjs"

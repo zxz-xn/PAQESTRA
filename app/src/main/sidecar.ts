@@ -11,7 +11,7 @@ import {
   type RpcEvent,
   type RpcMethodName,
   type RpcParams,
-  type RpcResult
+  type RpcResult,
 } from '@shared/rpc';
 import type { LogLevel } from '@shared/types';
 import type { LogStore } from './logger';
@@ -28,7 +28,7 @@ const LONG_RUNNING_METHODS = new Set<string>([
   'device.info',
   'diagnostics.report',
   'location.set',
-  'location.clear'
+  'location.clear',
 ]);
 
 interface PendingRequest {
@@ -72,7 +72,8 @@ export class SidecarManager {
   private readonly logLevel: LogLevel;
   private startedAt = 0;
   private startPromise: Promise<void> | null = null;
-  private versionInfo: { sidecarVersion: string; pythonVersion: string; dataDir: string } | null = null;
+  private versionInfo: { sidecarVersion: string; pythonVersion: string; dataDir: string } | null =
+    null;
 
   constructor(paths: Paths, log: LogStore, logLevel: LogLevel) {
     this.paths = paths;
@@ -122,17 +123,21 @@ export class SidecarManager {
     this.log.info('sidecar', `starting sidecar: ${command.file} ${command.args.join(' ')}`);
     let child: ChildProcessWithoutNullStreams;
     try {
+      const childEnv: NodeJS.ProcessEnv = {
+        ...process.env,
+        PYTHONUNBUFFERED: '1',
+        PYTHONIOENCODING: 'utf-8',
+        PACESYNC_DATA_DIR: this.paths.dataDir,
+      };
+      // Never inherit a host-wide ELECTRON_RUN_AS_NODE: the Python sidecar does
+      // not care, but only the JS test harness may run in Node mode.
+      delete childEnv.ELECTRON_RUN_AS_NODE;
+      if (command.runAsNode) childEnv.ELECTRON_RUN_AS_NODE = '1';
       child = spawn(command.file, command.args, {
         cwd: command.cwd,
-        env: {
-          ...process.env,
-          PYTHONUNBUFFERED: '1',
-          PYTHONIOENCODING: 'utf-8',
-          PACESYNC_DATA_DIR: this.paths.dataDir,
-          ...(command.runAsNode ? { ELECTRON_RUN_AS_NODE: '1' } : {})
-        },
+        env: childEnv,
         stdio: ['pipe', 'pipe', 'pipe'],
-        windowsHide: true
+        windowsHide: true,
       });
     } catch (error) {
       throw new SidecarError({
@@ -140,7 +145,7 @@ export class SidecarManager {
         message: 'Could not launch the Pacesync sidecar process.',
         hint: 'Reinstall Pacesync. If you run from source, make sure Python 3.12+ and the sidecar dependencies are installed (npm run setup).',
         detail: String(error),
-        retriable: true
+        retriable: true,
       });
     }
     this.child = child;
@@ -173,8 +178,8 @@ export class SidecarManager {
         code: 'E_SIDECAR_UNAVAILABLE',
         message: 'The Pacesync sidecar was shut down.',
         hint: 'Restart Pacesync to reconnect.',
-        retriable: true
-      })
+        retriable: true,
+      }),
     );
     this.setStatus({ state: 'stopped', version: null, restarts: this.status.restarts });
   }
@@ -182,18 +187,20 @@ export class SidecarManager {
   async request<M extends RpcMethodName>(
     method: M,
     params?: RpcParams<M>,
-    timeoutMs?: number
+    timeoutMs?: number,
   ): Promise<RpcResult<M>> {
     if (!this.child || this.status.state !== 'ready') {
       throw new SidecarError({
         code: 'E_SIDECAR_UNAVAILABLE',
         message: 'The Pacesync background service is not ready.',
         hint: 'Wait a few seconds and retry. If the problem persists, open Settings → Logs and export the log bundle.',
-        retriable: true
+        retriable: true,
       });
     }
     const id = this.nextId++;
-    const timeout = timeoutMs ?? (LONG_RUNNING_METHODS.has(method) ? DEVICE_REQUEST_TIMEOUT_MS : DEFAULT_REQUEST_TIMEOUT_MS);
+    const timeout =
+      timeoutMs ??
+      (LONG_RUNNING_METHODS.has(method) ? DEVICE_REQUEST_TIMEOUT_MS : DEFAULT_REQUEST_TIMEOUT_MS);
     return new Promise<RpcResult<M>>((resolve, reject) => {
       const timer = setTimeout(() => {
         this.pending.delete(id);
@@ -203,15 +210,15 @@ export class SidecarManager {
             message: `The operation timed out after ${Math.round(timeout / 1000)}s.`,
             hint: 'Check the USB connection and the Diagnostics page, then retry.',
             detail: method,
-            retriable: true
-          })
+            retriable: true,
+          }),
         );
       }, timeout);
       this.pending.set(id, {
         resolve: resolve as (value: unknown) => void,
         reject,
         timer,
-        method
+        method,
       });
       const line = JSON.stringify({ jsonrpc: '2.0', id, method, params: params ?? undefined });
       this.writeLine(line);
@@ -226,7 +233,7 @@ export class SidecarManager {
           code: 'E_SIDECAR_UNAVAILABLE',
           message: 'PACESYNC_SIDECAR_PATH does not point to a file.',
           hint: 'Unset PACESYNC_SIDECAR_PATH or point it at the sidecar executable.',
-          detail: override
+          detail: override,
         });
       }
       const args = ['--rpc', '--data-dir', this.paths.dataDir, '--log-level', this.logLevel];
@@ -236,30 +243,52 @@ export class SidecarManager {
           file: process.execPath,
           args: [override, ...args],
           cwd: this.paths.dataDir,
-          runAsNode: true
+          runAsNode: true,
         };
       }
       return { file: override, args, cwd: this.paths.dataDir, runAsNode: false };
     }
 
-    const packaged = join(this.paths.resourcesDir, 'sidecar', process.platform === 'win32' ? 'pacesync-sidecar.exe' : 'pacesync-sidecar');
+    const packaged = join(
+      this.paths.resourcesDir,
+      'sidecar',
+      process.platform === 'win32' ? 'pacesync-sidecar.exe' : 'pacesync-sidecar',
+    );
     if (app.isPackaged && existsSync(packaged)) {
       return {
         file: packaged,
         args: ['--rpc', '--data-dir', this.paths.dataDir, '--log-level', this.logLevel],
         cwd: this.paths.dataDir,
-        runAsNode: false
+        runAsNode: false,
       };
     }
 
-    // Development: run the module from the sidecar source tree.
+    // Development: run the module from the sidecar source tree. Prefer the
+    // repository virtual environment so `npm run dev` works right after
+    // `npm run setup` even when `python` on PATH is a different interpreter.
     const sidecarDir = this.paths.sidecarDirDev;
-    const python = process.env.PACESYNC_PYTHON ?? (process.platform === 'win32' ? 'python' : 'python3');
+    const venvPython = join(
+      sidecarDir,
+      '.venv',
+      process.platform === 'win32' ? 'Scripts' : 'bin',
+      process.platform === 'win32' ? 'python.exe' : 'python',
+    );
+    const python =
+      process.env.PACESYNC_PYTHON ??
+      (existsSync(venvPython) ? venvPython : process.platform === 'win32' ? 'python' : 'python3');
     return {
       file: python,
-      args: ['-m', 'pacesync_sidecar', '--rpc', '--data-dir', this.paths.dataDir, '--log-level', this.logLevel],
+      args: [
+        '-m',
+        'pacesync_sidecar',
+        '--rpc',
+        '--data-dir',
+        this.paths.dataDir,
+        '--log-level',
+        this.logLevel,
+      ],
       cwd: existsSync(sidecarDir) ? sidecarDir : process.cwd(),
-      runAsNode: false
+      runAsNode: false,
     };
   }
 
@@ -323,8 +352,8 @@ export class SidecarManager {
             message: parsed.error.message || data?.message || 'The sidecar reported an error.',
             hint: data?.hint ?? 'Open the Diagnostics page for details.',
             ...(data?.detail ? { detail: data.detail } : {}),
-            retriable: data?.retriable ?? false
-          })
+            retriable: data?.retriable ?? false,
+          }),
         );
         return;
       }
@@ -345,32 +374,47 @@ export class SidecarManager {
       return;
     }
     if (method === 'log') {
-      const payload = params as { entry?: { level: LogLevel; scope: string; message: string; time: string; source?: string } };
+      const payload = params as {
+        entry?: { level: LogLevel; scope: string; message: string; time: string; source?: string };
+      };
       if (payload?.entry) {
         this.log.addSidecarEntry({
           time: payload.entry.time,
           level: payload.entry.level,
           scope: payload.entry.scope,
           message: payload.entry.message,
-          source: 'sidecar'
+          source: 'sidecar',
         });
       }
       return;
     }
     if (method === 'sidecar.ready') {
-      const payload = params as { version?: string; protocolVersion?: number; pythonVersion?: string; dataDir?: string };
+      const payload = params as {
+        version?: string;
+        protocolVersion?: number;
+        pythonVersion?: string;
+        dataDir?: string;
+      };
       this.versionInfo = {
         sidecarVersion: payload?.version ?? 'unknown',
         pythonVersion: payload?.pythonVersion ?? 'unknown',
-        dataDir: payload?.dataDir ?? this.paths.dataDir
+        dataDir: payload?.dataDir ?? this.paths.dataDir,
       };
-      this.setStatus({ state: 'ready', version: payload?.version ?? null, restarts: this.status.restarts });
+      this.setStatus({
+        state: 'ready',
+        version: payload?.version ?? null,
+        restarts: this.status.restarts,
+      });
       if (this.readyTimer) {
         clearTimeout(this.readyTimer);
         this.readyTimer = null;
       }
       for (const waiter of this.readyResolvers.splice(0)) waiter.resolve();
-      this.sendEvent({ type: 'sidecar.ready', version: payload?.version ?? 'unknown', protocolVersion: payload?.protocolVersion ?? 1 });
+      this.sendEvent({
+        type: 'sidecar.ready',
+        version: payload?.version ?? 'unknown',
+        protocolVersion: payload?.protocolVersion ?? 1,
+      });
       return;
     }
     this.sendEvent({ type, ...(params as object) } as RpcEvent);
@@ -408,8 +452,8 @@ export class SidecarManager {
             code: 'E_SIDECAR_UNAVAILABLE',
             message: 'The Pacesync background service did not become ready in time.',
             hint: 'Check that Python 3.12+ and the sidecar dependencies are installed, then restart Pacesync. Details are in the log.',
-            retriable: true
-          })
+            retriable: true,
+          }),
         );
       }, READY_TIMEOUT_MS);
     });
@@ -427,8 +471,8 @@ export class SidecarManager {
         message: 'The Pacesync background service stopped unexpectedly.',
         hint: 'Pacesync restarts it automatically. If this keeps happening, export the log bundle from the Logs page.',
         detail: `exit code ${String(code)}${signal ? ` signal ${signal}` : ''}`,
-        retriable: true
-      })
+        retriable: true,
+      }),
     );
     for (const waiter of this.readyResolvers.splice(0)) {
       waiter.reject(
@@ -436,18 +480,23 @@ export class SidecarManager {
           code: 'E_SIDECAR_UNAVAILABLE',
           message: 'The Pacesync background service exited during startup.',
           hint: 'Export the log bundle from the Logs page and check the sidecar section.',
-          retriable: true
-        })
+          retriable: true,
+        }),
       );
     }
     if (this.shuttingDown) {
       this.setStatus({ state: 'stopped', version: null, restarts: this.status.restarts });
       return;
     }
-    this.log.warn('sidecar', `sidecar exited (code=${String(code)}, signal=${String(signal)}) after ${Date.now() - this.startedAt}ms`);
+    this.log.warn(
+      'sidecar',
+      `sidecar exited (code=${String(code)}, signal=${String(signal)}) after ${Date.now() - this.startedAt}ms`,
+    );
     this.setStatus({ state: 'unavailable', version: null, restarts: this.status.restarts });
     const now = Date.now();
-    this.restartTimestamps = this.restartTimestamps.filter((stamp) => now - stamp < RESTART_WINDOW_MS);
+    this.restartTimestamps = this.restartTimestamps.filter(
+      (stamp) => now - stamp < RESTART_WINDOW_MS,
+    );
     if (this.restartTimestamps.length >= MAX_RESTARTS) {
       this.log.error('sidecar', 'sidecar crash-loop detected; automatic restart disabled');
       this.sendEvent({
@@ -457,8 +506,8 @@ export class SidecarManager {
           code: 'E_SIDECAR_CRASHED',
           message: 'The Pacesync background service keeps crashing.',
           hint: 'Open the Logs page, export the log bundle, and check that Python 3.12+ and the sidecar dependencies are installed.',
-          retriable: false
-        }
+          retriable: false,
+        },
       });
       return;
     }

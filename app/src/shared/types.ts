@@ -213,7 +213,7 @@ export const DEFAULT_PREFERENCES: Preferences = {
   minimizeToTray: false,
   closeToTray: false,
   launchAtLogin: false,
-  windowBounds: { width: 1280, height: 800, x: null, y: null, maximized: false }
+  windowBounds: { width: 1280, height: 800, x: null, y: null, maximized: false },
 };
 
 export const DISCLAIMER_VERSION = 1;

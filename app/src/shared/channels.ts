@@ -4,6 +4,7 @@ export const CHANNELS = {
   appQuit: 'app:quit',
   appRelaunch: 'app:relaunch',
   appOpenExternal: 'app:open-external',
+  appOpenPath: 'app:open-path',
 
   windowCommand: 'window:command',
   windowIsMaximized: 'window:is-maximized',
@@ -33,7 +34,7 @@ export const CHANNELS = {
   diagnosticsCopy: 'diagnostics:copy',
   diagnosticsSave: 'diagnostics:save',
 
-  shellNavigate: 'shell:navigate'
+  shellNavigate: 'shell:navigate',
 } as const;
 
 export type ChannelName = (typeof CHANNELS)[keyof typeof CHANNELS];

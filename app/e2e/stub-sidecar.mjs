@@ -16,18 +16,18 @@ let nextSession = 0;
 const devices = [
   {
     udid: '00008110-001A2C3E0E91801E',
-    name: "Studio iPhone 15 Pro",
+    name: 'Studio iPhone 15 Pro',
     model: { identifier: 'iPhone16,1', name: 'iPhone 15 Pro', productType: 'iPhone16,1' },
     iosVersion: '17.5.1',
-    connection: 'usb'
+    connection: 'usb',
   },
   {
     udid: '00008030-000C1D2E0F3A4B5C',
     name: 'Lab iPhone 12',
     model: { identifier: 'iPhone13,2', name: 'iPhone 12', productType: 'iPhone13,2' },
     iosVersion: '16.7.8',
-    connection: 'usb'
-  }
+    connection: 'usb',
+  },
 ];
 
 const settings = {
@@ -38,7 +38,7 @@ const settings = {
   mapCustomTileUrl: '',
   mapApiKey: '',
   updateCheckEnabled: false,
-  dataDir
+  dataDir,
 };
 
 const favorites = [];
@@ -68,7 +68,7 @@ function statusFor(udid) {
     locationChannel: legacy ? 'legacy' : 'dvt',
     message: legacy
       ? 'iOS 16 device ready through the legacy simulation service.'
-      : 'iOS 17+ device ready through the DVT location service.'
+      : 'iOS 17+ device ready through the DVT location service.',
   };
 }
 
@@ -78,7 +78,7 @@ function deviceInfo(device) {
     name: device.name,
     model: device.model,
     iosVersion: device.iosVersion,
-    connection: device.connection
+    connection: device.connection,
   };
 }
 
@@ -95,7 +95,8 @@ function haversine(a, b) {
 
 function routeDistance(points) {
   let total = 0;
-  for (let index = 1; index < points.length; index += 1) total += haversine(points[index - 1], points[index]);
+  for (let index = 1; index < points.length; index += 1)
+    total += haversine(points[index - 1], points[index]);
   return total;
 }
 
@@ -110,7 +111,7 @@ function interpolate(points, distanceMeters) {
       return {
         index,
         lat: Number((from.lat + (to.lat - from.lat) * ratio).toFixed(6)),
-        lng: Number((from.lng + (to.lng - from.lng) * ratio).toFixed(6))
+        lng: Number((from.lng + (to.lng - from.lng) * ratio).toFixed(6)),
       };
     }
     remaining -= segment;
@@ -127,15 +128,17 @@ function stopSimulation(clear) {
   session.state = 'idle';
   if (clear) {
     lastLocation = null;
-    notify('sim.state', { status: { state: 'idle', sessionId: null, deviceUdid: session.udid, progress: null } });
+    notify('sim.state', {
+      status: { state: 'idle', sessionId: null, deviceUdid: session.udid, progress: null },
+    });
     notify('log', {
       entry: {
         time: new Date().toISOString(),
         level: 'info',
         scope: 'sim',
         source: 'sidecar',
-        message: 'Simulation stopped; real location restored.'
-      }
+        message: 'Simulation stopped; real location restored.',
+      },
     });
   }
 }
@@ -156,7 +159,7 @@ function progressFor(session, elapsedMs) {
     etaMs: Math.max(0, Math.round(((total - covered) / session.speedMps) * 1000)),
     speedMps: session.speedMps,
     progress: total === 0 ? 1 : Number((covered / total).toFixed(4)),
-    loopsCompleted: session.loopsCompleted
+    loopsCompleted: session.loopsCompleted,
   };
 }
 
@@ -176,7 +179,7 @@ function startSimulation(params) {
     pausedAt: null,
     accumulatedPause: 0,
     state: 'running',
-    timer: null
+    timer: null,
   };
   const tick = () => {
     if (!simulation || simulation.id !== session.id) return;
@@ -192,29 +195,78 @@ function startSimulation(params) {
         session.accumulatedPause = 0;
       } else {
         stopSimulation(false);
-        notify('sim.state', { status: { state: 'idle', sessionId: null, deviceUdid: session.udid, progress: null } });
+        notify('sim.state', {
+          status: { state: 'idle', sessionId: null, deviceUdid: session.udid, progress: null },
+        });
       }
     }
   };
   session.timer = setInterval(tick, session.tickIntervalMs);
   simulation = session;
   notify('sim.state', {
-    status: { state: 'running', sessionId: session.id, deviceUdid: session.udid, progress: progressFor(session, 0) }
+    status: {
+      state: 'running',
+      sessionId: session.id,
+      deviceUdid: session.udid,
+      progress: progressFor(session, 0),
+    },
   });
   return { sessionId: session.id, state: 'running', totalDistance };
 }
 
 const diagnostics = [
-  ['sidecar', 'ok', 'Background service', 'Python sidecar is running.', 'No action required.', { version: '1.0.0-e2e', python: 'harness' }],
-  ['service', 'ok', 'Apple Mobile Device Service', 'Service is running.', 'No action required.', { service: 'Apple Mobile Device Service' }],
+  [
+    'sidecar',
+    'ok',
+    'Background service',
+    'Python sidecar is running.',
+    'No action required.',
+    { version: '1.0.0-e2e', python: 'harness' },
+  ],
+  [
+    'service',
+    'ok',
+    'Apple Mobile Device Service',
+    'Service is running.',
+    'No action required.',
+    { service: 'Apple Mobile Device Service' },
+  ],
   ['usb', 'ok', 'USB device', '2 devices visible.', 'No action required.', { devices: '2' }],
   ['trust', 'ok', 'Trust', 'Device is paired.', 'No action required.', {}],
-  ['developer_mode', 'ok', 'Developer mode', 'Developer mode is enabled.', 'No action required.', {}],
+  [
+    'developer_mode',
+    'ok',
+    'Developer mode',
+    'Developer mode is enabled.',
+    'No action required.',
+    {},
+  ],
   ['ddi', 'ok', 'Developer Disk Image', 'Disk image is mounted.', 'No action required.', {}],
   ['tunnel', 'ok', 'RSD tunnel', 'Tunnel is up.', 'No action required.', {}],
-  ['location_service', 'ok', 'Location service', 'Location simulation service is reachable.', 'No action required.', {}],
-  ['data_dir', 'ok', 'Data directory', `Writable: ${dataDir}`, 'No action required.', { path: dataDir }]
-].map(([id, status, title, detail, advice, facts]) => ({ id, status, title, detail, advice, facts }));
+  [
+    'location_service',
+    'ok',
+    'Location service',
+    'Location simulation service is reachable.',
+    'No action required.',
+    {},
+  ],
+  [
+    'data_dir',
+    'ok',
+    'Data directory',
+    `Writable: ${dataDir}`,
+    'No action required.',
+    { path: dataDir },
+  ],
+].map(([id, status, title, detail, advice, facts]) => ({
+  id,
+  status,
+  title,
+  detail,
+  advice,
+  facts,
+}));
 
 function diagnosticReport() {
   const summary = { ok: 0, warn: 0, error: 0, skipped: 0 };
@@ -225,7 +277,7 @@ function diagnosticReport() {
     '',
     ...diagnostics.map((item) => `[${item.status.toUpperCase()}] ${item.title}: ${item.detail}`),
     '',
-    'Device identifiers are redacted.'
+    'Device identifiers are redacted.',
   ].join('\n');
   return {
     generatedAt: new Date().toISOString(),
@@ -234,7 +286,7 @@ function diagnosticReport() {
     sidecarVersion: '1.0.0-e2e',
     items: diagnostics,
     summary,
-    text
+    text,
   };
 }
 
@@ -256,11 +308,14 @@ const handlers = {
       sidecarVersion: '1.0.0-e2e',
       pythonVersion: 'harness',
       platform: process.platform,
-      dataDir
+      dataDir,
     }),
   'app.ping': () => ok({ pong: true, uptimeMs: Date.now() - startedAt }),
   'device.list': () =>
-    ok({ devices: devices.map(deviceInfo), service: { available: true, detail: 'Apple Mobile Device Service is running.' } }),
+    ok({
+      devices: devices.map(deviceInfo),
+      service: { available: true, detail: 'Apple Mobile Device Service is running.' },
+    }),
   'device.info': (params) => ok(statusFor(params.udid)),
   'device.connect': (params) => {
     const status = statusFor(params.udid);
@@ -276,8 +331,8 @@ const handlers = {
         level: 'info',
         scope: 'location',
         source: 'sidecar',
-        message: `Simulated location set to ${params.lat.toFixed(6)}, ${params.lng.toFixed(6)}`
-      }
+        message: `Simulated location set to ${params.lat.toFixed(6)}, ${params.lng.toFixed(6)}`,
+      },
     });
     return ok({ ok: true, lat: params.lat, lng: params.lng });
   },
@@ -287,11 +342,13 @@ const handlers = {
     return ok({ ok: true, cleared });
   },
   'sim.start': (params) => {
-    if (simulation) throw failure('E_SIM_ALREADY_RUNNING', 'A simulation is already running.', 'Stop it first.');
+    if (simulation)
+      throw failure('E_SIM_ALREADY_RUNNING', 'A simulation is already running.', 'Stop it first.');
     return ok(startSimulation(params));
   },
   'sim.pause': () => {
-    if (!simulation) throw failure('E_SIM_NOT_RUNNING', 'No simulation is running.', 'Start a simulation first.');
+    if (!simulation)
+      throw failure('E_SIM_NOT_RUNNING', 'No simulation is running.', 'Start a simulation first.');
     if (simulation.state === 'running') {
       simulation.state = 'paused';
       simulation.pausedAt = Date.now();
@@ -300,40 +357,64 @@ const handlers = {
           state: 'paused',
           sessionId: simulation.id,
           deviceUdid: simulation.udid,
-          progress: progressFor(simulation, Date.now() - simulation.startedAt - simulation.accumulatedPause)
-        }
+          progress: progressFor(
+            simulation,
+            Date.now() - simulation.startedAt - simulation.accumulatedPause,
+          ),
+        },
       });
     }
     return ok({
       state: simulation.state,
       sessionId: simulation.id,
       deviceUdid: simulation.udid,
-      progress: progressFor(simulation, Date.now() - simulation.startedAt - simulation.accumulatedPause)
+      progress: progressFor(
+        simulation,
+        Date.now() - simulation.startedAt - simulation.accumulatedPause,
+      ),
     });
   },
   'sim.resume': () => {
-    if (!simulation) throw failure('E_SIM_NOT_RUNNING', 'No simulation is running.', 'Start a simulation first.');
+    if (!simulation)
+      throw failure('E_SIM_NOT_RUNNING', 'No simulation is running.', 'Start a simulation first.');
     if (simulation.state === 'paused') {
       simulation.accumulatedPause += Date.now() - (simulation.pausedAt ?? Date.now());
       simulation.pausedAt = null;
       simulation.state = 'running';
       notify('sim.state', {
-        status: { state: 'running', sessionId: simulation.id, deviceUdid: simulation.udid, progress: progressFor(simulation, Date.now() - simulation.startedAt - simulation.accumulatedPause) }
+        status: {
+          state: 'running',
+          sessionId: simulation.id,
+          deviceUdid: simulation.udid,
+          progress: progressFor(
+            simulation,
+            Date.now() - simulation.startedAt - simulation.accumulatedPause,
+          ),
+        },
       });
     }
-    return ok({ state: simulation.state, sessionId: simulation.id, deviceUdid: simulation.udid, progress: null });
+    return ok({
+      state: simulation.state,
+      sessionId: simulation.id,
+      deviceUdid: simulation.udid,
+      progress: null,
+    });
   },
   'sim.stop': (params) => {
     stopSimulation(params?.clear !== false);
     return ok({ state: 'idle', sessionId: null, deviceUdid: devices[0].udid, progress: null });
   },
   'sim.status': () => {
-    if (!simulation) return ok({ state: 'idle', sessionId: null, deviceUdid: null, progress: null });
+    if (!simulation)
+      return ok({ state: 'idle', sessionId: null, deviceUdid: null, progress: null });
     return ok({
       state: simulation.state,
       sessionId: simulation.id,
       deviceUdid: simulation.udid,
-      progress: progressFor(simulation, Date.now() - simulation.startedAt - simulation.accumulatedPause)
+      progress: progressFor(
+        simulation,
+        Date.now() - simulation.startedAt - simulation.accumulatedPause,
+      ),
     });
   },
   'route.validate': (params) => {
@@ -350,10 +431,10 @@ const handlers = {
           minLat: Math.min(acc.minLat, point.lat),
           maxLat: Math.max(acc.maxLat, point.lat),
           minLng: Math.min(acc.minLng, point.lng),
-          maxLng: Math.max(acc.maxLng, point.lng)
+          maxLng: Math.max(acc.maxLng, point.lng),
         }),
-        { minLat: 90, maxLat: -90, minLng: 180, maxLng: -180 }
-      )
+        { minLat: 90, maxLat: -90, minLng: 180, maxLng: -180 },
+      ),
     });
   },
   'diagnostics.report': () => ok(diagnosticReport()),
@@ -369,7 +450,9 @@ const handlers = {
       kind: params.kind,
       name: params.name,
       createdAt: new Date().toISOString(),
-      ...(params.kind === 'location' ? { lat: params.lat, lng: params.lng } : { points: params.points, speedMps: params.speedMps ?? settings.defaultSpeedMps })
+      ...(params.kind === 'location'
+        ? { lat: params.lat, lng: params.lng }
+        : { points: params.points, speedMps: params.speedMps ?? settings.defaultSpeedMps }),
     };
     const index = favorites.findIndex((item) => item.id === record.id);
     if (index >= 0) favorites[index] = record;
@@ -389,18 +472,18 @@ const handlers = {
         level: 'info',
         scope: 'device',
         source: 'sidecar',
-        message: 'Device discovery poll completed (2 devices).'
+        message: 'Device discovery poll completed (2 devices).',
       },
       {
         time: new Date().toISOString(),
         level: 'info',
         scope: 'sidecar',
         source: 'sidecar',
-        message: 'Sidecar ready (harness).'
-      }
+        message: 'Sidecar ready (harness).',
+      },
     ];
     return ok({ entries: entries.slice(-limit) });
-  }
+  },
 };
 
 function handleRequest(request) {
@@ -409,7 +492,7 @@ function handleRequest(request) {
     send({
       jsonrpc: '2.0',
       id: request.id,
-      error: { code: -32601, message: `Method not found: ${request.method}` }
+      error: { code: -32601, message: `Method not found: ${request.method}` },
     });
     return;
   }
@@ -422,7 +505,12 @@ function handleRequest(request) {
       const rpcError = error.rpcError ?? {
         code: -32603,
         message: error.message ?? 'Internal error',
-        data: { code: 'E_INTERNAL', message: error.message ?? 'Internal error', hint: 'Harness failure.', retriable: false }
+        data: {
+          code: 'E_INTERNAL',
+          message: error.message ?? 'Internal error',
+          hint: 'Harness failure.',
+          retriable: false,
+        },
       };
       send({ jsonrpc: '2.0', id: request.id, error: rpcError });
     });
@@ -454,7 +542,7 @@ notify('sidecar.ready', {
   version: '1.0.0-e2e',
   protocolVersion: 1,
   pythonVersion: 'harness',
-  dataDir
+  dataDir,
 });
 
 for (const device of devices) {

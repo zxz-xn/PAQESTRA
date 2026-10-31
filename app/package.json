@@ -26,7 +26,6 @@
     "icons": "node ../scripts/gen-icons.mjs",
     "pretest:e2e": "electron-vite build"
   },
-  "dependencies": {},
   "devDependencies": {
     "@ant-design/icons": "5.6.1",
     "@eslint/js": "9.39.2",
@@ -53,7 +52,6 @@
     "react": "18.3.1",
     "react-dom": "18.3.1",
     "react-i18next": "17.1.9",
-    "react-leaflet": "4.2.1",
     "react-router-dom": "7.18.5",
     "sharp": "0.35.5",
     "tsx": "4.23.15",
