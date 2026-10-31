@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "paqestra-sidecar"
-version = "1.0.0"
+version = "1.0.1"
 description = "PAQESTRA Python sidecar: stdio JSON-RPC service for iOS device discovery, Developer Disk Image preparation, RSD tunnels and location simulation."
 readme = "README.md"
 requires-python = ">=3.10"

@@ -97,6 +97,14 @@ def build_parser() -> argparse.ArgumentParser:
         help="serve the stdio JSON-RPC protocol (the default; accepted for compatibility)",
     )
     parser.add_argument("--version", action="store_true", help="print the sidecar version and exit")
+    parser.add_argument(
+        "--self-test",
+        action="store_true",
+        help=(
+            "import the device stack and exit; used to verify that a frozen "
+            "bundle contains every runtime dependency"
+        ),
+    )
     return parser
 
 
@@ -331,12 +339,44 @@ def _atexit_clear() -> None:
         asyncio.run(asyncio.wait_for(service.shutdown(), timeout=3))
 
 
+def _self_test() -> int:
+    """Import everything a real device session needs.
+
+    PyInstaller only collects what the import graph reaches at build time, and
+    some pymobiledevice3 modules import optional packages at module import time
+    (for example ``service_connection`` imports pygments). This check runs in CI
+    against the frozen executable, so a missing module fails the build instead
+    of failing on a user's phone.
+    """
+    try:
+        from pymobiledevice3 import service_connection
+        from pymobiledevice3.services.dvt.instruments.dvt_provider import (
+            DvtProvider,
+        )
+        from pymobiledevice3.services.dvt.instruments.location_simulation import (
+            LocationSimulation,
+        )
+        from pymobiledevice3.services.simulate_location import DtSimulateLocation
+
+        from . import devices, diagnostics, location, rpc, storage
+
+        del service_connection, DvtProvider, LocationSimulation, DtSimulateLocation
+        del devices, diagnostics, location, rpc, storage
+    except Exception:
+        traceback.print_exc(file=sys.stderr)
+        return EXIT_ERROR
+    print(f"self-test ok: paqestra-sidecar {__version__} (device stack importable)")
+    return EXIT_OK
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = build_parser()
     args = parser.parse_args(argv)
     if args.version:
         print(__version__)
         return EXIT_OK
+    if args.self_test:
+        return _self_test()
     data_dir = resolve_data_dir(args.data_dir)
     try:
         return asyncio.run(SidecarRuntime(data_dir, args.log_level).run())

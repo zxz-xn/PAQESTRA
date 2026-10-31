@@ -11,6 +11,7 @@ import build as build_module
 import pytest
 
 from conftest import run
+from paqestra_sidecar import __version__
 from paqestra_sidecar.__main__ import (
     _STOP,
     EXIT_OK,
@@ -81,7 +82,7 @@ def test_runtime_sends_ready_first_and_exits_on_stop(tmp_path: Path) -> None:
     assert code == EXIT_OK
     assert messages[0]["method"] == "sidecar.ready"
     assert messages[0]["params"]["protocolVersion"] == 1
-    assert messages[0]["params"]["version"] == "1.0.0"
+    assert messages[0]["params"]["version"] == __version__
 
 
 def test_runtime_dispatches_request_before_eof(tmp_path: Path) -> None:

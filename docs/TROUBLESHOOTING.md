@@ -26,7 +26,7 @@ Copy the report (UDIDs are redacted) when asking for help.
 | Cannot import/export a file | `E_IO` | Use the Import/Export buttons (the app only touches files you picked), file ≤ 10 MiB, UTF-8 JSON/GPX/TXT |
 | Favorites do not save | `E_DB` | Check free disk space and permissions on `%LOCALAPPDATA%\PAQESTRA`; restart PAQESTRA |
 | "Background service is not ready" / crash loop | `E_SIDECAR_UNAVAILABLE`, `E_SIDECAR_CRASHED` | Restart PAQESTRA; if from source, run `npm run setup`; export the log bundle |
-| iOS version not in 16/17/18 | `E_IOS_UNSUPPORTED` | PAQESTRA supports iOS 16, 17 and 18; update the device or use a supported one |
+| iOS version outside 16–26 | `E_IOS_UNSUPPORTED` | PAQESTRA supports iOS 16 through 26 (iOS 26 uses the same DVT/RSD path as 17.4+); use a supported device |
 | Operation timed out | `E_TIMEOUT` | Usually a slow DDI/tunnel step: check USB connection, retry; device methods have a 240 s limit |
 | Operation cancelled | `E_CANCELLED` | Retry the operation |
 | Update check failed | `E_UPDATE_CHECK_FAILED` | Offline or GitHub unreachable; PAQESTRA works offline, update manually from the releases page |

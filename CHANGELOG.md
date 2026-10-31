@@ -9,6 +9,26 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 _Nothing yet._
 
+## [1.0.1] - 2026-10-31
+
+### Fixed
+
+- **Installed builds could not connect to any iPhone.** The frozen sidecar
+  excluded `pygments`, but `pymobiledevice3.service_connection` imports it, so
+  every lockdown call failed with `ModuleNotFoundError: No module named
+  'pygments'` (shown in Diagnostics as a trust/location-service error).
+- Device cards and error notifications fall back to the model name or the
+  redacted UDID when the iPhone has not completed the trust handshake yet, so
+  messages no longer read “Could not connect to .”.
+
+### Added
+
+- **iOS 26 support.** Apple's 2026 release uses the same DVT/RSD path as iOS
+  17.4+; the supported range is now iOS 16–26. Needs real-device verification.
+- `paqestra-sidecar --self-test` imports the complete device stack; CI runs it
+  against the frozen executable so missing runtime modules fail the build
+  instead of failing on a user's phone.
+
 ## [1.0.0] - 2026-10-31
 
 First public release. Windows 10/11 x64, iOS 16/17/18.
@@ -112,5 +132,6 @@ First public release. Windows 10/11 x64, iOS 16/17/18.
   verification” have not been validated by the maintainers on that exact
   configuration.
 
-[Unreleased]: https://github.com/paqestra/paqestra/compare/v1.0.0...HEAD
+[Unreleased]: https://github.com/paqestra/paqestra/compare/v1.0.1...HEAD
+[1.0.1]: https://github.com/paqestra/paqestra/releases/tag/v1.0.1
 [1.0.0]: https://github.com/paqestra/paqestra/releases/tag/v1.0.0

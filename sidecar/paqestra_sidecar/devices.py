@@ -57,7 +57,10 @@ DEVICE_POLL_INTERVAL_S: Final = 1.5
 #: Developer Mode arrived with iOS 16.
 DEVELOPER_MODE_MIN_MAJOR: Final = 16
 MIN_SUPPORTED_IOS_MAJOR: Final = 16
-MAX_SUPPORTED_IOS_MAJOR: Final = 18
+#: Apple renamed the 2026 release to iOS 26 (skipping 19-25). Versions above 18
+#: keep using the iOS 17+ DVT/RSD path, so the upper bound only guards against
+#: unknown future releases.
+MAX_SUPPORTED_IOS_MAJOR: Final = 26
 #: First iOS version whose RSD tunnel can be built without root or tunneld.
 USERSPACE_TUNNEL_MIN_MINOR: Final = 4
 

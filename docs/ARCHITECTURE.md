@@ -256,7 +256,7 @@ logs and diagnostics keep the English text. Full list in
 | --- | --- | --- |
 | Environment / service | `E_SERVICE_UNAVAILABLE` | AMDS/usbmuxd missing, stopped or not installed |
 | Device presence / trust | `E_DEVICE_NOT_FOUND`, `E_DEVICE_NOT_TRUSTED`, `E_DEVICE_DISCONNECTED` | Cable, lock screen, pairing, unplug during a run |
-| iOS prerequisites | `E_DEVELOPER_MODE_DISABLED`, `E_IOS_UNSUPPORTED`, `E_DDI_UNAVAILABLE`, `E_DDI_MOUNT_FAILED` | Developer mode off (iOS 16+), iOS outside 16/17/18, DDI unavailable/failed |
+| iOS prerequisites | `E_DEVELOPER_MODE_DISABLED`, `E_IOS_UNSUPPORTED`, `E_DDI_UNAVAILABLE`, `E_DDI_MOUNT_FAILED` | Developer mode off (iOS 16+), iOS outside 16–26, DDI unavailable/failed |
 | Tunnel / channel | `E_TUNNEL_FAILED`, `E_TUNNEL_NOT_SUPPORTED`, `E_LOCATION_SERVICE_UNAVAILABLE` | tunneld missing on 17.0–17.3, RSD connect failure, DVT service unreachable |
 | Simulation state | `E_SIM_ALREADY_RUNNING`, `E_SIM_NOT_RUNNING`, `E_INVALID_ROUTE` | Conflicting commands, bad point list/speed/tick |
 | I/O and storage | `E_IO`, `E_DB` | Data directory permissions, disk full, corrupt DB |

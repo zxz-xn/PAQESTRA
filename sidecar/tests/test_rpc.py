@@ -4,12 +4,14 @@ from __future__ import annotations
 
 import io
 import json
+import re
 from pathlib import Path
 from typing import Any
 
 import pytest
 
 from conftest import FakeManager, make_device_info, run
+from paqestra_sidecar import __version__
 from paqestra_sidecar.errors import AppError, InvalidParamsError, JsonRpcError
 from paqestra_sidecar.logging_setup import get_logger, setup_logging, tail
 from paqestra_sidecar.models import DeviceStatus, LatLng, TunnelStatus
@@ -281,9 +283,9 @@ def call(bundle: Any, method: str, params: Any = None) -> Any:
 
 def test_app_version_shape(bundle: Any) -> None:
     result = call(bundle, "app.version")
-    assert result["version"] == "1.0.0"
+    assert result["version"] == __version__
     assert result["protocolVersion"] == 1
-    assert result["sidecarVersion"] == "1.0.0"
+    assert result["sidecarVersion"] == __version__
     assert result["pythonVersion"]
     assert result["dataDir"].endswith("svc-data")
 
@@ -297,7 +299,7 @@ def test_app_ping_shape(bundle: Any) -> None:
 def test_app_info_shape(bundle: Any) -> None:
     result = call(bundle, "app.info")
     assert result["name"] == "PAQESTRA Sidecar"
-    assert result["sidecarVersion"] == "1.0.0"
+    assert result["sidecarVersion"] == __version__
     assert result["isPackaged"] is False
     assert result["commit"] is None
 
@@ -563,7 +565,7 @@ def test_diagnostics_report_shape(bundle: Any) -> None:
         "data_dir",
     ]
     assert report["text"].startswith("PAQESTRA diagnostic report")
-    assert report["sidecarVersion"] == "1.0.0"
+    assert re.fullmatch(r"\d+\.\d+\.\d+", report["sidecarVersion"])
     assert report["summary"]["ok"] >= 1
 
 

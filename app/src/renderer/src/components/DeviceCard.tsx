@@ -59,18 +59,24 @@ export function DeviceCard({
     ? `${connected ? t('common.connected') : t('common.disconnected')}${ready ? ` · ${t('app.ready')}` : ''}`
     : t('common.notAvailable');
 
+  const displayName =
+    device.name?.trim() ||
+    device.model.name?.trim() ||
+    device.model.identifier?.trim() ||
+    'iOS Device';
+
   return (
     <article
       className={`ps-device-card${active ? ' ps-device-card--active' : ''}`}
       data-testid="device-card"
-      aria-label={device.name}
+      aria-label={displayName}
     >
       <header className="ps-device-card__header">
         <div className="ps-device-card__icon" aria-hidden="true">
           <MobileOutlined />
         </div>
         <div className="ps-device-card__identity">
-          <h2 className="ps-device-card__name">{device.name}</h2>
+          <h2 className="ps-device-card__name">{displayName}</h2>
           <p className="ps-device-card__model">
             {device.model.name || device.model.identifier}
             {device.iosVersion ? ` · iOS ${device.iosVersion}` : ''}

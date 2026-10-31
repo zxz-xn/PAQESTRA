@@ -90,6 +90,8 @@ jobs:
           if (-not (Test-Path $exe)) { throw "Sidecar executable is missing: $exe" }
           & $exe --version
           if ($LASTEXITCODE -ne 0) { throw "sidecar --version failed with exit code $LASTEXITCODE" }
+          & $exe --self-test
+          if ($LASTEXITCODE -ne 0) { throw "sidecar --self-test failed: the frozen bundle is missing a device-stack dependency" }
           $dataDir = Join-Path $env:RUNNER_TEMP "paqestra-ci-smoke"
           $frames = @('{"jsonrpc":"2.0","id":1,"method":"app.ping"}') |
             & $exe --rpc --data-dir $dataDir --log-level error

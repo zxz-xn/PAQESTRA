@@ -111,7 +111,8 @@ def test_parse_ios_version(version: str | None, expected: tuple[int, int] | None
         ("16.7.10", True),
         ("17.0", True),
         ("18.6", True),
-        ("19.0", False),
+        ("26.0", True),
+        ("27.0", False),
         ("", False),
         (None, False),
     ],
@@ -311,7 +312,7 @@ def test_connect_developer_mode_disabled(tmp_path: Path) -> None:
     assert excinfo.value.code == "E_DEVELOPER_MODE_DISABLED"
 
 
-@pytest.mark.parametrize("version", ["15.7", "19.0"])
+@pytest.mark.parametrize("version", ["15.7", "27.0"])
 def test_connect_unsupported_ios(tmp_path: Path, version: str) -> None:
     backend = make_backend(version=version)
     manager = make_manager(backend, tmp_path)
@@ -347,6 +348,16 @@ def test_connect_ios17_builds_tunnel_and_dvt_channel(tmp_path: Path) -> None:
 def test_connect_ios18_uses_same_tunnel_path(tmp_path: Path) -> None:
     events = Events()
     backend = make_backend(version="18.2")
+    manager = make_manager(backend, tmp_path, events)
+    status = run(manager.connect(UDID))
+    assert status.tunnel == "up"
+    assert status.location_channel == "dvt"
+    run(manager.disconnect(UDID))
+
+
+def test_connect_ios26_uses_same_tunnel_path(tmp_path: Path) -> None:
+    events = Events()
+    backend = make_backend(version="26.0")
     manager = make_manager(backend, tmp_path, events)
     status = run(manager.connect(UDID))
     assert status.tunnel == "up"

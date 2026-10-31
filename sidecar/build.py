@@ -37,24 +37,16 @@ TARGET_NAME = "paqestra-sidecar"
 EXECUTABLE = DIST_DIR / TARGET_NAME / f"{TARGET_NAME}.exe"
 
 #: Heavy third-party modules that PAQESTRA never calls. pymobiledevice3 pulls
-#: them in for features we do not use (AV video capture, screenshots, the
-#: interactive shell). Excluding them keeps the bundled sidecar roughly 80 MiB
-#: smaller without affecting device discovery, tunnels, DDI or location
-#: simulation. Every excluded module is only imported lazily by the features
-#: above; the build verification in CI runs `--version` and the RPC smoke test.
+#: them in for features we do not use (AV video capture, plotting, GUI toolkits).
+#: Keep this list conservative: `pymobiledevice3.service_connection` imports
+#: pygments, so excluding it breaks every device connection. The frozen bundle is
+#: verified by `paqestra-sidecar --self-test` in CI.
 EXCLUDED_MODULES = (
     "av",
-    "PIL",
-    "IPython",
-    "jedi",
     "matplotlib",
-    "numpy",
     "pandas",
-    "prompt_toolkit",
     "ptpython",
     "pudb",
-    "pygments",
-    "traitlets",
     "tkinter",
     "PyQt5",
     "PySide6",

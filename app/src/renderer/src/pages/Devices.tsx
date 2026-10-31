@@ -16,6 +16,15 @@ import { useUiStore } from '@/stores/uiStore';
 
 const AUTO_REFRESH_MS = 10000;
 
+/** Devices that have not completed the trust handshake have no name yet. */
+function deviceDisplayName(device: DeviceInfo): string {
+  const name = device.name?.trim();
+  if (name) return name;
+  const model = device.model?.name?.trim() || device.model?.identifier?.trim();
+  if (model) return model;
+  return `iPhone (***${device.udid.slice(-4)})`;
+}
+
 export function DevicesPage(): JSX.Element {
   const { t } = useTranslation();
   const devices = useDeviceStore((state) => state.devices);
@@ -65,15 +74,16 @@ export function DevicesPage(): JSX.Element {
   const activeDevice = devices.find((device) => device.udid === activeUdid) ?? null;
 
   const handleConnect = async (device: DeviceInfo): Promise<void> => {
+    const name = deviceDisplayName(device);
     try {
       const status = await connect(device.udid);
       if (status.connected) {
-        notifySuccess(t('devices.connectSuccess', { name: device.name }));
+        notifySuccess(t('devices.connectSuccess', { name }));
       } else {
         notifyError(
           {
             code: 'E_DEVICE_NOT_FOUND',
-            message: t('devices.connectFailed', { name: device.name }),
+            message: t('devices.connectFailed', { name }),
             hint: t('devices.notReadyHint'),
           },
           { showDiagnostics: true },
@@ -81,13 +91,14 @@ export function DevicesPage(): JSX.Element {
       }
     } catch (error) {
       notifyError(error, {
-        title: t('devices.connectFailed', { name: device.name }),
+        title: t('devices.connectFailed', { name }),
         showDiagnostics: true,
       });
     }
   };
 
   const handleDisconnect = async (device: DeviceInfo): Promise<void> => {
+    const name = deviceDisplayName(device);
     try {
       if (simStatus.deviceUdid === device.udid && simStatus.state !== 'idle') {
         try {
@@ -98,10 +109,10 @@ export function DevicesPage(): JSX.Element {
         }
       }
       await disconnect(device.udid);
-      notifySuccess(t('devices.disconnectSuccess', { name: device.name }));
+      notifySuccess(t('devices.disconnectSuccess', { name }));
     } catch (error) {
       notifyError(error, {
-        title: t('devices.disconnectFailed', { name: device.name }),
+        title: t('devices.disconnectFailed', { name }),
         showDiagnostics: true,
       });
     }
@@ -109,7 +120,7 @@ export function DevicesPage(): JSX.Element {
 
   const handleSetActive = (device: DeviceInfo): void => {
     setActive(device.udid);
-    notifyInfo(t('devices.activeBanner', { name: device.name }));
+    notifyInfo(t('devices.activeBanner', { name: deviceDisplayName(device) }));
   };
 
   const handleDiagnostics = (device: DeviceInfo): void => {
@@ -167,7 +178,7 @@ export function DevicesPage(): JSX.Element {
         showIcon
         message={
           activeDevice
-            ? t('devices.activeBanner', { name: activeDevice.name })
+            ? t('devices.activeBanner', { name: deviceDisplayName(activeDevice) })
             : t('devices.activeNone')
         }
         description={t('devices.onlyOneHint')}

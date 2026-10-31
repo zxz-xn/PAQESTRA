@@ -1,6 +1,6 @@
 {
   "name": "paqestra",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
   "description": "PAQESTRA — Run with your own rhythm. Open-source iPhone location simulation and route debugging for Windows.",
   "license": "GPL-3.0-or-later",
