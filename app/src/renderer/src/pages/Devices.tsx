@@ -75,6 +75,11 @@ export function DevicesPage(): JSX.Element {
 
   const handleConnect = async (device: DeviceInfo): Promise<void> => {
     const name = deviceDisplayName(device);
+    // First-time pairing needs the user looking at the phone; tell them before
+    // the call blocks on the on-device Trust dialog.
+    if (statuses[device.udid]?.trusted !== true) {
+      notifyInfo(t('devices.trustPromptHint'));
+    }
     try {
       const status = await connect(device.udid);
       if (status.connected) {

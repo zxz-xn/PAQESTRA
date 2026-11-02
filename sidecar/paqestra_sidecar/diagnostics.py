@@ -340,10 +340,12 @@ class Diagnostics:
                 "warn",
                 "This computer is not paired with the device yet",
                 advice=(
-                    "Click Connect in PAQESTRA, unlock the iPhone and tap Trust when the "
-                    "prompt appears (then enter the passcode). If no prompt appears, reset "
-                    "the pairing on the iPhone: Settings > General > Transfer or Reset "
-                    "iPhone > Reset > Reset Location & Privacy, reconnect and tap Connect again."
+                    "Click Connect in PAQESTRA now and look at the iPhone: tap Trust and "
+                    "enter the passcode. If no prompt appears, try another data cable or USB "
+                    "port, check Settings > Face ID & Passcode > Allow Access When Locked > "
+                    "Accessories, then reconnect. Only if the prompt still never appears, "
+                    "reset pairing on the iPhone: Settings > General > Transfer or Reset "
+                    "iPhone > Reset > Reset Location & Privacy."
                 ),
                 facts=facts,
             )

@@ -13,7 +13,7 @@ Python mirror in :mod:`paqestra_sidecar.models` / :mod:`paqestra_sidecar.errors`
 
 from __future__ import annotations
 
-__version__ = "1.0.4"
+__version__ = "1.0.5"
 
 #: Version of the JSON-RPC contract implemented by this sidecar. Mirrors
 #: ``IPC_PROTOCOL_VERSION`` in ``app/src/shared/types.ts``.

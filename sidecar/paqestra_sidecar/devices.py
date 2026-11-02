@@ -28,6 +28,7 @@ import inspect
 import platform
 import plistlib
 import shutil
+import uuid
 from collections.abc import Callable
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -174,7 +175,12 @@ class DeviceBackend:
         raise NotImplementedError
 
     async def open_lockdown(
-        self, udid: str, *, autopair: bool, pair_timeout: float | None = None
+        self,
+        udid: str,
+        *,
+        autopair: bool,
+        pair_timeout: float | None = None,
+        local_hostname: str | None = None,
     ) -> Any:
         raise NotImplementedError
 
@@ -211,6 +217,15 @@ class DeviceBackend:
     def classify_service_error(self, exc: BaseException) -> AppError:
         return AppError("E_SERVICE_UNAVAILABLE", detail=f"{exc.__class__.__name__}: {exc}")
 
+    async def forget_local_pair_record(self, udid: str) -> bool:
+        """Remove a stale pymobiledevice3 pairing record for one device.
+
+        The default implementation does nothing; the real backend deletes the
+        cached plist so a broken record cannot block a new Trust prompt.
+        """
+        del udid
+        return False
+
 
 class Pymobiledevice3Backend(DeviceBackend):
     """Real backend built on pymobiledevice3 11.49.0 public APIs."""
@@ -224,7 +239,12 @@ class Pymobiledevice3Backend(DeviceBackend):
             raise self.classify_service_error(exc) from exc
 
     async def open_lockdown(
-        self, udid: str, *, autopair: bool, pair_timeout: float | None = None
+        self,
+        udid: str,
+        *,
+        autopair: bool,
+        pair_timeout: float | None = None,
+        local_hostname: str | None = None,
     ) -> Any:
         try:
             from pymobiledevice3.lockdown import create_using_usbmux
@@ -233,6 +253,7 @@ class Pymobiledevice3Backend(DeviceBackend):
                 serial=udid,
                 autopair=autopair,
                 pair_timeout=pair_timeout,
+                local_hostname=local_hostname,
             )
         except Exception as exc:
             raise self._classify_lockdown_error(exc) from exc
@@ -240,6 +261,21 @@ class Pymobiledevice3Backend(DeviceBackend):
     async def close_lockdown(self, lockdown: Any) -> None:
         with contextlib.suppress(Exception):
             await lockdown.close()
+
+    async def forget_local_pair_record(self, udid: str) -> bool:
+        try:
+            from pymobiledevice3.pair_records import create_pairing_records_cache_folder
+            from pymobiledevice3.safe_paths import device_file_path
+
+            folder = create_pairing_records_cache_folder(None)
+            path = device_file_path(folder, udid, ".plist")
+            if path.is_file():
+                path.unlink()
+                logger.info("removed stale local pairing record for %s", SECRETS.redact(udid))
+                return True
+        except Exception as exc:
+            logger.debug("could not remove local pairing record: %r", exc)
+        return False
 
     async def is_ddi_mounted(self, provider: Any, version: str) -> bool:
         try:
@@ -786,9 +822,7 @@ class DeviceManager:
             ddi_mounted: bool | None = None
             try:
                 try:
-                    lockdown = await self._backend.open_lockdown(
-                        udid, autopair=True, pair_timeout=PAIR_TIMEOUT_S
-                    )
+                    lockdown = await self._open_paired_lockdown(udid)
                 except AppError:
                     raise
                 except Exception as exc:
@@ -910,6 +944,41 @@ class DeviceManager:
                     lockdown=lockdown,
                 )
                 raise
+
+    async def _open_paired_lockdown(self, udid: str) -> Any:
+        """Open lockdownd and make sure this host is actually paired.
+
+        Two failure modes are common on Windows and neither requires the user to
+        reset the phone:
+
+        * a stale local pair record was cached by an older run/tool, or
+        * the device still knows the host ID generated from the computer name but
+          a different host certificate, so no Trust prompt is shown.
+
+        In both cases the local record is dropped and one retry is made with a
+        fresh, unique HostID so iOS presents the Trust dialog again.
+        """
+        try:
+            lockdown = await self._backend.open_lockdown(
+                udid, autopair=True, pair_timeout=PAIR_TIMEOUT_S
+            )
+            if await self._validate_pairing(lockdown):
+                return lockdown
+            await self._backend.close_lockdown(lockdown)
+        except AppError as exc:
+            if exc.code != "E_DEVICE_NOT_TRUSTED":
+                raise
+        except Exception as exc:
+            raise self._backend.classify_service_error(exc) from exc
+
+        removed = await self._backend.forget_local_pair_record(udid)
+        logger.info("pairing retry after clearing local record (removed=%s)", removed)
+        return await self._backend.open_lockdown(
+            udid,
+            autopair=True,
+            pair_timeout=PAIR_TIMEOUT_S,
+            local_hostname=f"paqestra-{uuid.uuid4().hex[:12]}",
+        )
 
     async def _ensure_ddi(self, provider: Any, version: str) -> bool | None:
         try:

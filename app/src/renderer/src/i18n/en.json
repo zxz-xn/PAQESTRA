@@ -298,7 +298,8 @@
     "deviceGone": "{{name}} was disconnected.",
     "simStopped": "Simulation stopped because {{name}} was disconnected. The real location should be restored.",
     "noActiveForLocation": "Select a simulation target on the Devices page first.",
-    "details": "Device details"
+    "details": "Device details",
+    "trustPromptHint": "Look at the iPhone now: tap Trust and enter the passcode (within 120 seconds)."
   },
   "map": {
     "title": "Map workspace",

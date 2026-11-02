@@ -356,6 +356,14 @@ def test_connect_ios18_uses_same_tunnel_path(tmp_path: Path) -> None:
     run(manager.disconnect(UDID))
 
 
+def test_connect_retries_pairing_after_stale_local_record(tmp_path: Path) -> None:
+    backend = make_backend(version="17.4", pair_failures=1)
+    manager = make_manager(backend, tmp_path)
+    status = run(manager.connect(UDID))
+    assert status.connected is True
+    assert backend.forgotten_pair_records == [UDID]
+
+
 def test_connect_ios26_uses_same_tunnel_path(tmp_path: Path) -> None:
     events = Events()
     backend = make_backend(version="26.0")

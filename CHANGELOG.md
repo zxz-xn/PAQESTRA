@@ -9,6 +9,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 _Nothing yet._
 
+## [1.0.5] - 2026-11-02
+
+### Changed
+
+- First Connect now automatically clears a stale local pairing record and
+  retries once with a fresh HostID, so a broken cache or an old host
+  certificate no longer sends users to “Reset Location & Privacy” as the first
+  fix.
+- Before the pairing call, the UI tells the user to look at the iPhone and tap
+  Trust within the two-minute window.
+- Diagnostics puts “click Connect and watch the phone” first, and moves the
+  privacy reset to a last resort.
+
 ## [1.0.4] - 2026-11-02
 
 ### Changed
@@ -176,7 +189,8 @@ First public release. Windows 10/11 x64, iOS 16/17/18.
   verification” have not been validated by the maintainers on that exact
   configuration.
 
-[Unreleased]: https://github.com/paqestra/paqestra/compare/v1.0.4...HEAD
+[Unreleased]: https://github.com/paqestra/paqestra/compare/v1.0.5...HEAD
+[1.0.5]: https://github.com/paqestra/paqestra/releases/tag/v1.0.5
 [1.0.4]: https://github.com/paqestra/paqestra/releases/tag/v1.0.4
 [1.0.3]: https://github.com/paqestra/paqestra/releases/tag/v1.0.3
 [1.0.2]: https://github.com/paqestra/paqestra/releases/tag/v1.0.2

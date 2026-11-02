@@ -18,6 +18,7 @@ import pytest
 
 from paqestra_sidecar.devices import DeviceBackend, TunnelHandle
 from paqestra_sidecar.diagnostics import Diagnostics
+from paqestra_sidecar.errors import AppError
 from paqestra_sidecar.models import AppSettings, DeviceInfo, DeviceModel, DeviceStatus
 from paqestra_sidecar.route_engine import RouteEngine
 from paqestra_sidecar.rpc import RpcOutput, RpcServer, SidecarService
@@ -183,6 +184,7 @@ class FakeBackend(DeviceBackend):
         ddi_mounted: bool = False,
         legacy_error: BaseException | None = None,
         channel: FakeChannel | None = None,
+        pair_failures: int = 0,
     ) -> None:
         self.lockdownds = lockdownds or {}
         self.mux_devices = mux_devices or [FakeMuxDevice(udid) for udid in self.lockdownds]
@@ -192,6 +194,8 @@ class FakeBackend(DeviceBackend):
         self.ddi_mounted = ddi_mounted
         self.legacy_error = legacy_error
         self.channel = channel or FakeChannel()
+        self.pair_failures = pair_failures
+        self.forgotten_pair_records: list[str] = []
         self.opened_lockdowns: list[str] = []
         self.closed_lockdowns: list[str] = []
         self.mounts: list[tuple[str, str]] = []
@@ -205,8 +209,16 @@ class FakeBackend(DeviceBackend):
         return list(self.mux_devices)
 
     async def open_lockdown(
-        self, udid: str, *, autopair: bool, pair_timeout: float | None = None
+        self,
+        udid: str,
+        *,
+        autopair: bool,
+        pair_timeout: float | None = None,
+        local_hostname: str | None = None,
     ) -> FakeLockdown:
+        if autopair and self.pair_failures > 0:
+            self.pair_failures -= 1
+            raise AppError("E_DEVICE_NOT_TRUSTED", detail="stale local pair record")
         lockdown = self.lockdownds.get(udid)
         if lockdown is None:
             raise RuntimeError(f"unknown device {udid}")
@@ -216,6 +228,10 @@ class FakeBackend(DeviceBackend):
     async def close_lockdown(self, lockdown: FakeLockdown) -> None:
         self.closed_lockdowns.append(lockdown.udid)
         await lockdown.close()
+
+    async def forget_local_pair_record(self, udid: str) -> bool:
+        self.forgotten_pair_records.append(udid)
+        return True
 
     async def is_ddi_mounted(self, provider: Any, version: str) -> bool:
         return self.ddi_mounted
