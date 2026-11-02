@@ -63,7 +63,9 @@ DEFAULT_HINTS: Final[dict[str, str]] = {
         "Reconnect the iPhone with a USB cable, unlock it, then refresh the device list."
     ),
     "E_DEVICE_NOT_TRUSTED": (
-        "Unlock the iPhone and tap Trust when asked, then retry the operation."
+        "Click Connect with the iPhone unlocked and tap Trust (then enter the passcode). "
+        "If no prompt appears, reset the pairing on the iPhone: Settings > General > "
+        "Transfer or Reset iPhone > Reset > Reset Location & Privacy, then reconnect."
     ),
     "E_DEVELOPER_MODE_DISABLED": (
         "On iOS 17+, open Settings > Privacy & Security > Developer Mode, turn it on and "

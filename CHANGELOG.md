@@ -9,6 +9,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 _Nothing yet._
 
+## [1.0.4] - 2026-11-02
+
+### Changed
+
+- Diagnostics no longer reports “The device has not trusted this computer” as an
+  error before Connect has run. A device that is visible but not paired yet is
+  now a **warning** with the exact steps: click Connect, tap Trust on the
+  iPhone, enter the passcode; if no prompt appears, reset Location & Privacy on
+  the device.
+- The pairing dialog wait was raised from 60 s to 120 s so a first-time trust
+  prompt is not missed while the user is still looking at the app.
+- The device-card hint and the `E_DEVICE_NOT_TRUSTED` hint now explain the full
+  Connect → Trust → passcode flow instead of only “unlock and tap Trust”.
+
 ## [1.0.3] - 2026-10-31
 
 ### Changed
@@ -162,7 +176,8 @@ First public release. Windows 10/11 x64, iOS 16/17/18.
   verification” have not been validated by the maintainers on that exact
   configuration.
 
-[Unreleased]: https://github.com/paqestra/paqestra/compare/v1.0.3...HEAD
+[Unreleased]: https://github.com/paqestra/paqestra/compare/v1.0.4...HEAD
+[1.0.4]: https://github.com/paqestra/paqestra/releases/tag/v1.0.4
 [1.0.3]: https://github.com/paqestra/paqestra/releases/tag/v1.0.3
 [1.0.2]: https://github.com/paqestra/paqestra/releases/tag/v1.0.2
 [1.0.1]: https://github.com/paqestra/paqestra/releases/tag/v1.0.1

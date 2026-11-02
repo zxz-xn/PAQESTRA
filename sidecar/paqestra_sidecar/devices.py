@@ -65,7 +65,7 @@ MAX_SUPPORTED_IOS_MAJOR: Final = 26
 USERSPACE_TUNNEL_MIN_MINOR: Final = 4
 
 #: How long a user-facing connect waits for the on-device Trust dialog.
-PAIR_TIMEOUT_S: Final = 60.0
+PAIR_TIMEOUT_S: Final = 120.0
 
 #: Bound on a single lockdown query so a wedged device cannot stall the poll loop.
 LOCKDOWN_QUERY_TIMEOUT_S: Final = 8.0

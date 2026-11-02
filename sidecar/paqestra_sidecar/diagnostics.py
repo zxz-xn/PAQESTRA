@@ -332,11 +332,19 @@ class Diagnostics:
         if status.trusted is True:
             return self._item("trust", "ok", "Device is paired and trusted", advice="", facts=facts)
         if status.trusted is False:
+            # Diagnostics only probes with autopair=False, so a first-time user
+            # always lands here before Connect has had a chance to pair. Do not
+            # report this as an error or testers think the app is broken.
             return self._item(
                 "trust",
-                "error",
-                "The device has not trusted this computer",
-                advice="Unlock the iPhone, tap Trust when asked, then retry.",
+                "warn",
+                "This computer is not paired with the device yet",
+                advice=(
+                    "Click Connect in PAQESTRA, unlock the iPhone and tap Trust when the "
+                    "prompt appears (then enter the passcode). If no prompt appears, reset "
+                    "the pairing on the iPhone: Settings > General > Transfer or Reset "
+                    "iPhone > Reset > Reset Location & Privacy, reconnect and tap Connect again."
+                ),
                 facts=facts,
             )
         return self._item(

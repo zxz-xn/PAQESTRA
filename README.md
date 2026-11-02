@@ -16,8 +16,8 @@ Move an iPhone's location from your Windows PC: click the map, or draw a route a
 
 From [Releases](https://github.com/paqestra/paqestra/releases):
 
-- **Installer (recommended)**: `PAQESTRA-Setup-1.0.0.exe` — double click, no admin rights needed.
-- **Portable**: `PAQESTRA-1.0.0-portable.zip` — unzip and run `PAQESTRA.exe`.
+- **Installer (recommended)**: `PAQESTRA-Setup-x.y.z.exe` — double click, no admin rights needed.
+- **Portable**: `PAQESTRA-x.y.z-portable.zip` — unzip and run `PAQESTRA.exe`.
 
 > The build is not code signed, so Windows SmartScreen may show
 > “Windows protected your PC”. Click **More info → Run anyway** if you trust the
@@ -31,12 +31,15 @@ From [Releases](https://github.com/paqestra/paqestra/releases):
 
 ### Open the app
 
-Accept the first-run notice, open **Devices**, click **Connect** on the device
-card. The status becomes `Connected · Ready`.
+Accept the first-run notice, open **Devices**, wait until **Trust** and
+**Developer Mode** both go green, then click **Connect**.
 
-On iOS 17+ enable **Developer Mode** on the phone first:
-Settings → Privacy & Security → Developer Mode → on → restart.
-(iOS 16 does not need it; the app downloads a developer disk image on demand.)
+Developer Mode is required (iOS 17.4+). The toggle is hidden by default — any
+developer tool that talks to the device once reveals it. Then:
+Settings → Privacy & Security → Developer Mode → on → restart → confirm.
+
+> Full step-by-step guide (Chinese, with screenshots and issue templates):
+> [docs/GETTING-STARTED.zh-CN.md](docs/GETTING-STARTED.zh-CN.md)
 
 ---
 
@@ -51,10 +54,17 @@ Settings → Privacy & Security → Developer Mode → on → restart.
 
 ### Route simulation
 
-1. Open **Routes**.
-2. Click points on the map, or paste coordinates (one `lat,lng` per line).
-3. Open **Simulator**, pick the route, set the speed (0.5–30 m/s) and start.
-4. Pause / resume / stop — **stopping restores the real location automatically**.
+1. Open **Map**, click the location you want to simulate (or paste `lat,lng` lines).
+2. Open **Routes** and click **Save to favorites**.
+3. Open **Simulator**, pick the route, and set the speed (0.5–30 m/s) **before**
+   starting — it cannot be changed mid-run. Keep **interval** at its default.
+   Turn on **loop** for closed routes you want to repeat.
+4. Pause / resume / stop.
+
+**When you are done: stop the simulation → click Disconnect on Devices → then
+unplug the cable.** Unplugging first can leave the phone stuck at a fake
+location; if that happens, reconnect and use **Clear location**, or reboot the
+phone.
 
 Other pages: **Devices** (connection state), **Diagnostics** (tell you which step
 fails), **Logs**, **Settings**, plus saved **favorites**.
@@ -87,8 +97,8 @@ Add an exclusion, or build it yourself (see [docs/DEVELOPMENT.md](docs/DEVELOPME
   that's on you, not the project.
 - No accounts, no telemetry, no paid tiers. Only map tiles and the optional
   GitHub update check use the network.
-- Tested target range: iOS 16 / 17 / 18. Real-device results are listed in the
-  release notes.
+- Supported target: iOS 17.4 or later. Verified on iOS 26. Real-device results
+  are listed in the release notes.
 
 See [DISCLAIMER.md](DISCLAIMER.md) and [LICENSE](LICENSE) (GPL-3.0-or-later).
 

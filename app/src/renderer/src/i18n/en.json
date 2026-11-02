@@ -294,7 +294,7 @@
     "loadFailed": "Could not load the device list.",
     "refreshFailed": "Could not refresh the device list.",
     "statusFailed": "Could not read the device status.",
-    "notReadyHint": "Finish the setup on the device, then run diagnostics for details.",
+    "notReadyHint": "Click Connect, then tap Trust on the iPhone (enter the passcode) to finish pairing.",
     "deviceGone": "{{name}} was disconnected.",
     "simStopped": "Simulation stopped because {{name}} was disconnected. The real location should be restored.",
     "noActiveForLocation": "Select a simulation target on the Devices page first.",

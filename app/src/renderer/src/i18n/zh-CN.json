@@ -294,7 +294,7 @@
     "loadFailed": "无法加载设备列表。",
     "refreshFailed": "无法刷新设备列表。",
     "statusFailed": "无法读取设备状态。",
-    "notReadyHint": "请在设备上完成准备，然后运行诊断查看详情。",
+    "notReadyHint": "点“连接”，然后在手机上点“信任”并输入密码，完成配对。",
     "deviceGone": "{{name}} 已断开连接。",
     "simStopped": "因 {{name}} 断开，模拟已停止，真实定位应已恢复。",
     "noActiveForLocation": "请先在设备页选择模拟目标设备。",

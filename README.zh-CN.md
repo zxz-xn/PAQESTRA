@@ -2,110 +2,63 @@
 
 > Run with your own rhythm.
 
-在 Windows 上把 iPhone 的定位“搬”到你想要的地方：点一下地图，或者在电脑上画一条路线，让手机按速度走完。
+**在 Windows 上把 iPhone 的定位搬到你想要的地方。** 点一下地图，或者在电脑上画一条路线，让手机按速度走完——不用抱着手机满校园跑。
 
-**适合：**想测试定位功能的学生 / 开发者；做跑步、打卡、地图类 App，又不想抱着手机满校园跑的人。
+[![License](https://img.shields.io/badge/license-GPL--3.0--or--later-blue.svg)](LICENSE)
+[![Platform](https://img.shields.io/badge/platform-Windows%2010%2F11-lightgrey.svg)]()
+[![iOS](https://img.shields.io/badge/iOS-17.4%2B-lightgrey.svg)]()
 
----
+[English](README.md) | 简体中文
 
-## 一、先跑起来（3 步）
-
-### 1. 下载
-
-到 [Releases](https://github.com/paqestra/paqestra/releases) 下载：
-
-- **安装版（推荐）**：`PAQESTRA-Setup-1.0.0.exe`，双击安装，不用管理员权限。
-- **便携版**：`PAQESTRA-1.0.0-portable.zip`，解压后双击 `PAQESTRA.exe`，不用安装。
-
-> 软件没有买数字签名，Windows 可能弹“Windows 已保护你的电脑”。
-> 点 **更多信息 → 仍要运行** 就行（下载来源没问题即可）。
-
-### 2. 准备电脑和手机
-
-- 电脑装一次 **iTunes 经典版**（苹果官网下载，用来提供 USB 驱动）。
-  ⚠️ 不要用微软商店的“Apple Devices”，它认不到手机。
-- 数据线连上 iPhone，手机解锁，弹窗点 **信任**，输入密码。
-
-### 3. 打开软件
-
-第一次打开会显示一个说明弹窗，勾选同意 → 进入 **设备** 页 → 点设备卡上的 **连接**。
-连接成功后状态会变成 `Connected · Ready`。
-
-iOS 17 及以上还需要在手机上打开 **开发者模式**：
-设置 → 隐私与安全性 → 开发者模式 → 打开 → 重启手机。
-（iOS 16 不用，软件第一次会自己下载一个开发者镜像，需要联网。）
+![设备页](docs/screenshots/devices.png)
 
 ---
 
-## 二、怎么用
+## 为什么做这个
 
-### 单点定位（最简单的玩法）
+做跑步、地图、打卡类 App 的时候，测定位是最磨人的一环：不想真的跑三公里，又得验证"进入某个区域会触发什么"。
 
-1. 左边点 **地图**。
-2. 在右侧输入经纬度，或者直接在地图上点一下。
-3. 点 **Set location**，手机定位就变过去了。
-4. 想恢复真实位置，点 **Clear location**。
+现成的方案只有两种：命令行库（`pymobiledevice3`，学生不会用），或者付费闭源软件（贵、不开源、要账号）。中间那块"Windows + iPhone + 中文 + 免费"是空的。
 
-### 路线模拟（让手机“跑”起来）
-
-1. 左边点 **路线**。
-2. 在地图上点几个点，或者用 **批量粘贴** 输入坐标（每行 `纬度,经度`）。
-3. 点 **模拟**，选这条路线，调速度（0.5–30 m/s），点开始。
-4. 可以暂停 / 继续 / 停止；**停止后手机会自动恢复真实定位**。
-
-### 其它几个页面
-
-- **设备**：看手机连接状态、信任、开发者模式、隧道情况。
-- **诊断**：连不上时先看这里，会一项项告诉你哪一步卡住了。
-- **日志**：出问题时可以导出日志包。
-- **设置**：中英文、主题、默认速度、地图来源等。
-- **收藏**：把常用位置和路线存下来，下次直接用。
+所以写了这个。它把最难的那部分——**为什么连不上**——做成了产品：9 项诊断检查会告诉你卡在哪一环。
 
 ---
 
-## 三、常见问题
+## 能做什么
 
-**Q：软件能打开，但设备页一直是空的？**
-A：先确认 iTunes 经典版装了、Apple Mobile Device Service 在运行（`services.msc` 里看）；再换一根数据线 / 换个 USB 口；手机要解锁并点信任。还不行就看 **诊断** 页。
+- **单点定位**：地图上点一下，`Set location` / `Clear location`
+- **路线模拟**：0.5–30 m/s、循环、暂停/继续、实时进度和 ETA
+- **路线编辑**：地图标点、拖拽、撤销/重做、批量粘贴坐标、JSON / GPX / TXT 导入导出
+- **地图**：高德（默认）/ 腾讯 / OpenStreetMap / 自定义瓦片
+- **诊断**：9 项链路检查 + 修复建议 + 脱敏报告
+- **完全离线**：无账号、无服务器、无遥测
 
-**Q：点连接报错 / 卡住？**
-A：打开诊断，按红色那一项的提示处理。最常见的是没信任、没开开发者模式、iOS 17.0–17.3 需要额外的 tunneld。
+## 不能做什么（先说清楚）
 
-**Q：iOS 17.0–17.3 连不上？**
-A：这个版本区间在 Windows 上需要管理员运行 `tunneld`（项目文档里有说明），iOS 17.4 以上不需要。
+- ❌ **不做刷步数、代跑、打卡作弊**，也不提供这类用途的支持
+- ❌ 不改 IP、不注入 App、不劫持网络，只发送系统级定位模拟指令
+- ❌ 不支持 Android / macOS
 
-**Q：设置定位后没反应？**
-A：先看手机上的定位是不是真的变了；地图类 App 可能需要切后台再回来。停止模拟后如果定位还没恢复，点一次 **Clear location**。
-
-**Q：杀毒软件报毒？**
-A：因为没签名，可能被误报。可以加白名单；不放心就从源码自己构建（见 [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md)）。
-
-**Q：卸载后数据还在吗？**
-A：安装版卸载时会问你要不要保留 `%LOCALAPPDATA%\PAQESTRA`（收藏、设置、日志）。便携版直接删文件夹即可。
+> 这是一个开发测试工具。请只在自己的手机或明确授权的设备上使用。
 
 ---
 
-## 四、说明
+## 快速开始
 
-- 这是一个**非官方**的开源项目，和 Apple 没有关系，也没用 Apple 的闭源东西。
-- 请只在自己的手机或明确授权的手机上用。拿它去**代跑、刷成绩、考试作弊**之类的，后果自己承担，项目不背这个锅。
-- 软件不收集你的数据、不要登录、没有会员；只有地图瓦片和可选的 GitHub 更新检查会联网。
-- 真机兼容性目前覆盖 iOS 16 / 17 / 18，具体实测情况以 Release 说明为准。
+**需要**：Windows 10/11 + iPhone（**iOS 17.4 或更高**，已在 iOS 26 上实测）+ 能传数据的 USB 线。
 
-完整说明在 [DISCLAIMER.md](DISCLAIMER.md)，许可证是 [GPL-3.0-or-later](LICENSE)。
+1. **装软件** — 到 [Releases](../../releases) 下载安装版或便携版
+2. **插线并信任** — 手机解锁，弹窗点「信任」
+3. **开开发者模式** — 设置 → 隐私与安全性 → 开发者模式（默认隐藏，可用爱思助手触发一次）→ 重启确认
+4. **连接** — 等「信任状态」「开发者模式」变绿，点「连接」
+5. **标点** — 地图页找位置标点 → 路线页「保存到收藏」
+6. **模拟** — 模拟页选路线，设好速度（中途不能改），点开始
+
+> ⚠️ **结束时**：先点「停止模拟」→ 设备页「断开」→ 最后再拔线。
+
+📖 完整图文教程（含连接失败怎么提 issue）：**[docs/GETTING-STARTED.zh-CN.md](docs/GETTING-STARTED.zh-CN.md)**
 
 ---
-
-## 五、给开发者
-
-```powershell
-npm run setup    # 装依赖（Node 20.19+ / Python 3.12）
-npm run dev      # 开发模式
-npm run build    # 构建
-npm run dist     # 打包安装版 + 便携版
-```
-
-架构和协议见 [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) 与 [docs/RPC.md](docs/RPC.md)。
 
 ## 截图
 
@@ -116,3 +69,48 @@ npm run dist     # 打包安装版 + 便携版
 | 路线 | 模拟 |
 | --- | --- |
 | ![路线](docs/screenshots/routes.png) | ![模拟](docs/screenshots/simulator.png) |
+
+| 诊断 |
+| --- |
+| ![诊断](docs/screenshots/diagnostics.png) |
+
+---
+
+## 常见问题
+
+**设备页一直是空的？**
+确认装的是 **iTunes 经典版**（不是微软商店的 "Apple Devices"）；`services.msc` 里看 **Apple Mobile Device Service** 是否在运行；换根数据线 / 换个 USB 口；手机要解锁并点信任。
+
+**点连接报错 / 卡住？**
+打开 **诊断** 页，按红色那一项的提示处理。最常见的是没信任、没开开发者模式。
+
+**杀毒软件报毒？**
+没买代码签名证书，可能被误报。可以加白名单；不放心就从源码自己构建（见 [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md)）。
+
+**停止后定位没恢复？**
+重新连上，点「清除定位」。软件异常退出的话，下次启动会有恢复横幅。
+
+更多问题见 [docs/TROUBLESHOOTING.md](docs/TROUBLESHOOTING.md)。
+
+---
+
+## 从源码构建
+
+```powershell
+npm run setup    # 装依赖（Node 20.19+ / Python 3.12）
+npm run dev      # 开发模式
+npm run build    # 构建
+npm run dist     # 打包安装版 + 便携版
+```
+
+架构与协议：[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)、[docs/RPC.md](docs/RPC.md)、[docs/DEVELOPMENT.md](docs/DEVELOPMENT.md)
+
+---
+
+## 许可证与说明
+
+- **非官方**项目，与 Apple 无关。
+- 不收集任何数据、不要登录、没有会员。只有地图瓦片和可选的 GitHub 更新检查会联网。
+- GPL-3.0-or-later，可自由使用、修改、再分发（分发时需同样开源）。
+
+见 [DISCLAIMER.md](DISCLAIMER.md) 与 [LICENSE](LICENSE)。

@@ -184,7 +184,10 @@ def test_report_untrusted_device(storage: Storage) -> None:
     manager = FakeManager(devices=[info], status=status)
     report = run(make_diagnostics(manager, storage).report())
     items = {item.id: item for item in report.items}
-    assert items["trust"].status == "error"
+    # Unpaired is the normal state before Connect has paired the device; it is a
+    # warning with instructions rather than an error.
+    assert items["trust"].status == "warn"
+    assert "Connect" in items["trust"].advice
     assert "Trust" in items["trust"].advice
 
 

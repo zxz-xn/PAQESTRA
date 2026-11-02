@@ -1,7 +1,7 @@
 {
   "name": "paqestra-app",
   "productName": "PAQESTRA",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "private": true,
   "description": "PAQESTRA — Run with your own rhythm. Desktop location simulation and route debugging for iPhone (Electron + React).",
   "license": "GPL-3.0-or-later",
