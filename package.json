@@ -28,6 +28,7 @@
     "test": "npm --prefix app run test",
     "test:sidecar": "node scripts/test-sidecar.mjs",
     "smoke:sidecar": "node scripts/rpc-smoke.mjs",
+    "log:save": "node scripts/save-diagnostic.mjs",
     "test:e2e": "npm --prefix app run test:e2e",
     "check": "npm run lint && npm run format:check && npm run typecheck && npm run test && npm run test:sidecar",
     "icons": "node scripts/gen-icons.mjs",

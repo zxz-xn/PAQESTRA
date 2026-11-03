@@ -7,7 +7,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-_Nothing yet._
+### Added
+
+- `docs/MODULE_MAP.md`: the three modules (desktop client, Python sidecar,
+  engineering), their boundaries, entry files, commands, self-tests and the
+  IPC/JSON-RPC interfaces between them.
+- `docs/modules/{lead,sidecar-dev,renderer-dev,docs-release}.md`: short owner
+  notes (what I own / entry / how to test alone / known pitfalls).
+- `logs/` diagnostic intake: `scripts/save-diagnostic.mjs` and `npm run
+  log:save` save a pasted report into `logs/diagnostics-<timestamp>-<tag>.txt`;
+  `AGENTS.md` defines the “save first, read only the needed lines” workflow so
+  debugging does not flood the conversation context. `logs/` is git-ignored
+  except its README.
 
 ## [1.0.5] - 2026-11-02
 
