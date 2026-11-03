@@ -25,6 +25,12 @@ logs/sidecar-YYYYMMDD-<tag>.log
 
 **Preferred: save it directly (zero context cost for the agent).**
 
+1. Copy the diagnostic report (the **Copy report** button in PAQESTRA).
+2. Double-click **`save-log.cmd`** in the repository root. It writes the
+   clipboard into this folder and prints the new path; no log text is printed.
+
+Equivalent commands:
+
 ```powershell
 # copy the report first, then:
 Get-Clipboard -Raw | node scripts/save-diagnostic.mjs
@@ -35,9 +41,10 @@ Get-Content .\report.txt -Raw | node scripts/save-diagnostic.mjs
 
 The script prints the created path. It never prints the log content.
 
-**Or: paste it into the chat.** The `paqestra-diagnostics-log` skill makes the
-agent hand the paste to a one-off subagent that writes this file and returns only
-a short structured summary, so the main conversation keeps a compact record.
+**Or: paste it into the chat.** The rules in the repository `AGENTS.md` tell the
+agent to hand the paste to a one-off subagent that writes this file and returns
+only a short structured summary. Note that pasted text still enters the chat
+once, so saving it yourself with the command above is the cheapest option.
 
 ## How agents use it
 
