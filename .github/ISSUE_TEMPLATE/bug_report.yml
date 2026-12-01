@@ -9,7 +9,7 @@ body:
         Thanks for taking the time to report a bug.
 
         **Before you start:**
-        - For security issues, do **not** open a public issue — use [SECURITY.md](https://github.com/paqestra/paqestra/blob/main/SECURITY.md).
+        - For security issues, do **not** open a public issue — use [SECURITY.md](https://github.com/zxz-xn/pacesync/blob/main/SECURITY.md).
         - Run the in-app **Diagnostics** page first and attach the copied report.
           It is already redacted (UDID shows only the last 4 characters), but
           review it before posting.

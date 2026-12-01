@@ -200,10 +200,10 @@ First public release. Windows 10/11 x64, iOS 16/17/18.
   verification” have not been validated by the maintainers on that exact
   configuration.
 
-[Unreleased]: https://github.com/paqestra/paqestra/compare/v1.0.5...HEAD
-[1.0.5]: https://github.com/paqestra/paqestra/releases/tag/v1.0.5
-[1.0.4]: https://github.com/paqestra/paqestra/releases/tag/v1.0.4
-[1.0.3]: https://github.com/paqestra/paqestra/releases/tag/v1.0.3
-[1.0.2]: https://github.com/paqestra/paqestra/releases/tag/v1.0.2
-[1.0.1]: https://github.com/paqestra/paqestra/releases/tag/v1.0.1
-[1.0.0]: https://github.com/paqestra/paqestra/releases/tag/v1.0.0
+[Unreleased]: https://github.com/zxz-xn/pacesync/compare/v1.0.5...HEAD
+[1.0.5]: https://github.com/zxz-xn/pacesync/releases/tag/v1.0.5
+[1.0.4]: https://github.com/zxz-xn/pacesync/releases/tag/v1.0.4
+[1.0.3]: https://github.com/zxz-xn/pacesync/releases/tag/v1.0.3
+[1.0.2]: https://github.com/zxz-xn/pacesync/releases/tag/v1.0.2
+[1.0.1]: https://github.com/zxz-xn/pacesync/releases/tag/v1.0.1
+[1.0.0]: https://github.com/zxz-xn/pacesync/releases/tag/v1.0.0

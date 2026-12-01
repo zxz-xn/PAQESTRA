@@ -14,7 +14,7 @@ Move an iPhone's location from your Windows PC: click the map, or draw a route a
 
 ### Download
 
-From [Releases](https://github.com/paqestra/paqestra/releases):
+From [Releases](https://github.com/zxz-xn/pacesync/releases):
 
 - **Installer (recommended)**: `PAQESTRA-Setup-x.y.z.exe` — double click, no admin rights needed.
 - **Portable**: `PAQESTRA-x.y.z-portable.zip` — unzip and run `PAQESTRA.exe`.
