@@ -5,8 +5,8 @@
 **在 Windows 上把 iPhone 的定位搬到你想要的地方。** 点一下地图，或者在电脑上画一条路线，让手机按速度走完——不用抱着手机满校园跑。
 
 [![License](https://img.shields.io/badge/license-GPL--3.0--or--later-blue.svg)](LICENSE)
-[![Platform](https://img.shields.io/badge/platform-Windows%2010%2F11-lightgrey.svg)]()
-[![iOS](https://img.shields.io/badge/iOS-17.4%2B-lightgrey.svg)]()
+[![Platform](https://img.shields.io/badge/platform-Windows%2010%2F11%20(tested)-lightgrey.svg)]()
+[![iOS](https://img.shields.io/badge/iOS-16--26-lightgrey.svg)]()
 
 [English](README.md) | 简体中文
 
@@ -33,19 +33,34 @@
 - **诊断**：9 项链路检查 + 修复建议 + 脱敏报告
 - **完全离线**：无账号、无服务器、无遥测
 
-## 不能做什么（先说清楚）
+## 适用范围与安全使用
 
-- ❌ **不做刷步数、代跑、打卡作弊**，也不提供这类用途的支持
-- ❌ 不改 IP、不注入 App、不劫持网络，只发送系统级定位模拟指令
-- ❌ 不支持 Android / macOS
+- **只适用于 iPhone**：支持运行 iOS 16–26 的 iPhone。不支持 iPad、iPod touch、
+  Android，也不支持 iOS 15 及更早或 iOS 27 及更新版本。
+- **只在 Windows 上测试过**：本项目只在 **Windows 10/11 x64** 上开发和实测；
+  macOS、Linux 未测试，不提供支持，也不保证能运行。
+- **真机验证有限**：目前只验证过 iPhone 15 Pro Max（iOS 26.6.2）和
+  iPhone 16 Pro Max（iOS 26.2.1）。其他型号和 iOS 版本（尤其 iOS 16、
+  iOS 17.0–17.3、iOS 18）需要自行验证。
+- ✅ 适合：开发、测试、调试定位相关功能，做 demo，验证自己的 App。
+- ❌ **不支持、不授权任何欺诈或违法用途**：校园跑代跑、刷步数/成绩、考试作弊、
+  伪造打卡、冒充他人位置等都不行。模拟结果不代表真实位置、运动或无线环境，
+  不应作为实际到场、考勤或运动成绩的证明。
+- ⚠️ 开发者模式、开发者镜像（DDI）、RSD 隧道和 USB 调试属于系统级接口，可能影响
+  设备稳定性与数据安全。请只使用你有权操作的设备，并提前备份重要数据。
+- ⚠️ 结束模拟请按顺序：**停止模拟 → 清除定位 → 断开连接 → 再拔线**。
+- 地图与第三方服务受其各自条款约束，展示时请保留来源与署名。
+- 不收集账号、不做遥测；设置和收藏只保存在本机。反馈问题时请勿公开密码、令牌、
+  完整 UDID、序列号或个人轨迹。
 
-> 这是一个开发测试工具。请只在自己的手机或明确授权的设备上使用。
+> 完整条款见 [DISCLAIMER.md](DISCLAIMER.md)。使用即表示你自行承担相关风险，
+> 并确认使用方式符合所在学校、单位、平台规则和当地法律。
 
 ---
 
 ## 快速开始
 
-**需要**：Windows 10/11 + iPhone（**iOS 17.4 或更高**，已在 iOS 26 上实测）+ 能传数据的 USB 线。
+**需要**：Windows 10/11 x64 + iPhone（**iOS 16–26**；已实测 iOS 26.6.2 / 26.2.1）+ 能传数据的 USB 线。
 
 1. **装软件** — 到 [Releases](../../releases) 下载安装版或便携版
 2. **插线并信任** — 手机解锁，弹窗点「信任」
@@ -109,8 +124,8 @@ npm run dist     # 打包安装版 + 便携版
 
 ## 许可证与说明
 
-- **非官方**项目，与 Apple 无关。
+- **非官方**项目，与 Apple 无关；**只适用于 iPhone，且只在 Windows 10/11 x64 上测试过**。
 - 不收集任何数据、不要登录、没有会员。只有地图瓦片和可选的 GitHub 更新检查会联网。
 - GPL-3.0-or-later，可自由使用、修改、再分发（分发时需同样开源）。
 
-见 [DISCLAIMER.md](DISCLAIMER.md) 与 [LICENSE](LICENSE)。
+完整的安全使用范围、平台限制与免责声明见 [DISCLAIMER.md](DISCLAIMER.md) 与 [LICENSE](LICENSE)。

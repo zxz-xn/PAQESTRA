@@ -4,6 +4,8 @@
 
 Move an iPhone's location from your Windows PC: click the map, or draw a route and let the phone walk it at a chosen speed.
 
+**Platform:** iPhone only (iOS 16–26) · **Windows 10/11 x64** — the only platform this project has been tested on. iPad, Android, macOS and Linux are not supported.
+
 **Made for** students and developers testing location features — running apps, check-in apps, map apps — without walking around campus with a phone in hand.
 
 > 中文说明：[README.zh-CN.md](README.zh-CN.md)
@@ -34,7 +36,7 @@ From [Releases](https://github.com/zxz-xn/pacesync/releases):
 Accept the first-run notice, open **Devices**, wait until **Trust** and
 **Developer Mode** both go green, then click **Connect**.
 
-Developer Mode is required (iOS 17.4+). The toggle is hidden by default — any
+Developer Mode is required (iOS 16+). The toggle is hidden by default — any
 developer tool that talks to the device once reveals it. Then:
 Settings → Privacy & Security → Developer Mode → on → restart → confirm.
 
@@ -89,18 +91,31 @@ Add an exclusion, or build it yourself (see [docs/DEVELOPMENT.md](docs/DEVELOPME
 
 ---
 
-## 4. Notes
+## 4. Safety, scope & disclaimer
 
-- Unofficial open-source project; not affiliated with Apple. Only use it on a
-  phone you own or are authorized to test.
-- Don't use it for cheating, paid “running errand” services or faking records —
-  that's on you, not the project.
+- **iPhone only.** Supported system range is iOS 16–26. iPad, iPod touch, Android
+  and older/newer iOS versions are not supported.
+- **Windows only, and only tested on Windows.** Development and testing happened
+  on Windows 10/11 x64; macOS and Linux are untested and unsupported.
+- Real-device verification is limited to **iPhone 15 Pro Max (iOS 26.6.2)** and
+  **iPhone 16 Pro Max (iOS 26.2.1)**. Other models and versions are unverified.
+- Intended for **your own apps** or devices you are **explicitly authorized** to
+  test. Simulated results do not represent real presence, movement or radio
+  conditions, and must not be used as proof of attendance, check-in or athletic
+  performance.
+- **No fraud, cheating or paid “running errand” use.** Fake check-ins, exam
+  cheating, fabricated fitness data and impersonating someone's location are not
+  supported or authorized.
+- Developer Mode, Developer Disk Images, RSD tunnels and USB debugging are
+  system-level interfaces and may affect device stability or data safety. Back up
+  important data, use only devices you may operate, and finish with **stop →
+  clear location → disconnect → unplug**.
 - No accounts, no telemetry, no paid tiers. Only map tiles and the optional
-  GitHub update check use the network.
-- Supported target: iOS 17.4 or later. Verified on iOS 26. Real-device results
-  are listed in the release notes.
+  GitHub update check use the network. Keep map attribution visible.
+- Unofficial project, not affiliated with Apple. GPL-3.0-or-later.
 
-See [DISCLAIMER.md](DISCLAIMER.md) and [LICENSE](LICENSE) (GPL-3.0-or-later).
+Read the full [DISCLAIMER.md](DISCLAIMER.md) before using it. You are responsible
+for complying with your school, employer, platform terms and local law.
 
 ---
 
