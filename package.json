@@ -2,7 +2,7 @@
   "name": "paqestra",
   "version": "1.0.5",
   "private": true,
-  "description": "PAQESTRA — Run with your own rhythm. Open-source iPhone location simulation and route debugging for Windows.",
+  "description": "PAQESTRA — Run with your own rhythm. Open-source Apple device location simulation and route testing for Windows (iPhone tested; iPad unverified).",
   "license": "GPL-3.0-or-later",
   "author": {
     "name": "PAQESTRA contributors"

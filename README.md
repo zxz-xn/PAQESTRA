@@ -2,11 +2,13 @@
 
 > Run with your own rhythm.
 
-Move an iPhone's location from your Windows PC: click the map, or draw a route and let the phone walk it at a chosen speed.
+Move an Apple device's location from your Windows PC (iPhone tested): click the map, or draw a route and let the phone walk it at a chosen speed.
 
 **Platform:** Apple devices only (iPhone tested; iPad may work but is unverified) · iOS 16–26 · **Windows 10/11 x64** — the only host platform this project has been tested on. Android, macOS and Linux are not supported.
 
 **Made for** students and developers testing location features — running apps, check-in apps, map apps — without walking around campus with a phone in hand.
+
+![PAQESTRA 演示：设备连接、路线编辑与位置模拟](./assets/paqestra-demo.gif)
 
 > 中文说明：[README.zh-CN.md](README.zh-CN.md)
 

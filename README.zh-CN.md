@@ -2,7 +2,9 @@
 
 > Run with your own rhythm.
 
-**在 Windows 上把 iPhone 的定位搬到你想要的地方。** 点一下地图，或者在电脑上画一条路线，让手机按速度走完——不用抱着手机满校园跑。
+**在 Windows 上把 Apple 设备的定位搬到你想要的地方（iPhone 已验证，iPad 未验证）。** 点一下地图，或者在电脑上画一条路线，让手机按速度走完——不用抱着手机满校园跑。
+
+![PAQESTRA 演示：设备连接、路线编辑与位置模拟](./assets/paqestra-demo.gif)
 
 [![License](https://img.shields.io/badge/license-GPL--3.0--or--later-blue.svg)](LICENSE)
 [![Platform](https://img.shields.io/badge/platform-Windows%2010%2F11%20(tested)-lightgrey.svg)]()
