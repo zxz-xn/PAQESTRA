@@ -2,8 +2,8 @@ import { net } from 'electron';
 import { AppError } from '@shared/errors';
 import type { UpdateCheckResult } from '@shared/types';
 
-const RELEASES_URL = 'https://api.github.com/repos/zxz-xn/pacesync/releases/latest';
-const RELEASE_PAGE = 'https://github.com/zxz-xn/pacesync/releases/latest';
+const RELEASES_URL = 'https://api.github.com/repos/zxz-xn/PAQESTRA/releases/latest';
+const RELEASE_PAGE = 'https://github.com/zxz-xn/PAQESTRA/releases/latest';
 const CACHE_TTL_MS = 6 * 60 * 60 * 1000;
 const REQUEST_TIMEOUT_MS = 10_000;
 

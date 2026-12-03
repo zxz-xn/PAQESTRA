@@ -138,7 +138,7 @@ node scripts/rpc-smoke.mjs --exe <abs path to exe>
 
 - **与主进程**：stdio 行分隔 JSON-RPC 2.0；启动先发 `sidecar.ready`；方法/事件见 `docs/RPC.md`。
 - **与 iPhone**：`pymobiledevice3`（usbmux → lockdown → DDI/RSD → DVT/legacy）；Windows 依赖 Apple Mobile Device Service。
-- **与数据目录**：`--data-dir` > `PAQESTRA_DATA_DIR` > `%LOCALAPPDATA%\PAQESTRA`；`pacesync.db`（现为 `paqestra.db`）、`logs/`、`state.json`、`ddi/`。
+- **与数据目录**：`--data-dir` > `PAQESTRA_DATA_DIR` > `%LOCALAPPDATA%\PAQESTRA`；`paqestra.db`、`logs/`、`state.json`、`ddi/`。
 - **退出语义**：stdin EOF / SIGINT / SIGTERM 先 best-effort clear 再退出 0；异常退出写 `state.json` 标记，下次启动发 `state.dirty`。
 
 ### 已知坑

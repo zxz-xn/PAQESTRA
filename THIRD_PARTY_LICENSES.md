@@ -194,7 +194,7 @@ LGPL relinking obligation does not apply to the distributed application.
 For a PAQESTRA release binary:
 
 - PAQESTRA's complete corresponding source is this repository at the released
-  tag, e.g. `https://github.com/zxz-xn/pacesync/tree/v1.0.0` (git tag
+  tag, e.g. `https://github.com/zxz-xn/PAQESTRA/tree/v1.0.0` (git tag
   `v1.0.0`).
 - pymobiledevice3 11.49.0 source:
   `https://github.com/doronz88/pymobiledevice3/tree/11.49.0` (also available as

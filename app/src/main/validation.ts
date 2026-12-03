@@ -49,7 +49,7 @@ const allowedExternalOrigins = new Set([
   'https://www.gnu.org',
   'https://ant.design',
   'https://leafletjs.com',
-  'https://github.com/zxz-xn/pacesync',
+  'https://github.com/zxz-xn/PAQESTRA',
 ]);
 
 /** Returns a printable origin for a safe external URL, or throws. */

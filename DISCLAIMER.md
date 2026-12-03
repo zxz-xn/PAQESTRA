@@ -1,27 +1,29 @@
 # Safety, Scope & Disclaimer / 安全使用与免责声明
 
-PAQESTRA is an unofficial, open-source tool for **iPhone location testing on
-Windows**. It is **not affiliated with, endorsed by, or sponsored by Apple Inc.**
-Use it only on an iPhone you own or are explicitly authorized to test.
+PAQESTRA is an unofficial, open-source tool for **Apple device location testing
+on Windows** (iPhone verified; iPad unverified). It is **not affiliated with, endorsed by, or sponsored by Apple Inc.**
+Use it only on an Apple device you own or are explicitly authorized to test.
 
-PAQESTRA 是面向 **Windows + iPhone** 的非官方开源定位测试工具，**与 Apple Inc.
-没有关系**。请只在你自己的、或获得明确授权的 iPhone 上使用。
+PAQESTRA 是面向 **Windows + Apple 设备**的非官方开源定位测试工具，**与 Apple Inc.
+没有关系**。请只在你自己的、或获得明确授权的 Apple 设备上使用。
 
 ---
 
 ## 适用范围 / Platform scope
 
-- **只适用于 iPhone**：支持运行 iOS 16–26 的 iPhone。不支持 iPad、iPod touch、
-  Android 设备，也不支持 iOS 15 及更早或 iOS 27 及更新版本。
+- **只适用于 Apple 移动设备**：iPhone 已验证；iPad 可能可用但尚未验证。支持运行
+  iOS 16–26 的 Apple 移动设备；不支持 Android，也不支持 iOS 15 及更早或
+  iOS 27 及更新版本。
 - **只在 Windows 上测试过**：本项目只在 **Windows 10/11 x64** 上开发和测试；
   macOS、Linux 未测试，不提供支持，也不保证能运行。
 - **真机验证有限**：目前只在 iPhone 15 Pro Max（iOS 26.6.2）和
-  iPhone 16 Pro Max（iOS 26.2.1）上完成过实机连接与定位验证。其他 iPhone
-  型号、iOS 版本（尤其 iOS 16、iOS 17.0–17.3、iOS 18）需要自行验证。
+  iPhone 16 Pro Max（iOS 26.2.1）上完成过实机连接与定位验证。iPad、其他
+  iPhone 型号和 iOS 版本（尤其 iOS 16、iOS 17.0–17.3、iOS 18）需要自行验证。
 - 需要 Apple Mobile Device Service、支持数据传输的 USB 线，以及手机上的
   “信任此电脑”授权；iOS 16+ 还需要开启开发者模式。
 
-**EN.** iPhone only (iOS 16–26). Windows 10/11 x64 is the only tested platform;
+**EN.** Apple mobile devices only: iPhone is tested; iPad may work but is
+unverified. Supported system range is iOS 16–26. Windows 10/11 x64 is the only tested platform;
 macOS and Linux are untested and unsupported. Real-device verification is
 limited to iPhone 15 Pro Max (iOS 26.6.2) and iPhone 16 Pro Max (iOS 26.2.1).
 Other models and iOS versions are unverified.

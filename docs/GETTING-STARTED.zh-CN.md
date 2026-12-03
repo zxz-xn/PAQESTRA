@@ -5,8 +5,8 @@
 ## 你需要
 
 - **Windows 10/11 x64** 电脑（本项目唯一测试过的平台；macOS / Linux 未测试）
-- **iPhone**，iOS 16–26（实机验证：iPhone 15 Pro Max / iOS 26.6.2、iPhone 16 Pro Max / iOS 26.2.1）
-  - 只支持 iPhone；iPad、iPod touch、Android 不支持。
+- **Apple 移动设备**，iOS 16–26（iPhone 实机验证：iPhone 15 Pro Max / iOS 26.6.2、iPhone 16 Pro Max / iOS 26.2.1；iPad 未验证）
+  - 只支持 Apple 设备；Android 不支持。
   - 其他型号或 iOS 版本需要自行验证；版本太低可先在手机上「设置 → 通用 → 软件更新」升级。
 - 一根能传数据的 USB 线（只能充电的线不行）
 

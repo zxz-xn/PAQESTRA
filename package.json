@@ -7,10 +7,10 @@
   "author": {
     "name": "PAQESTRA contributors"
   },
-  "homepage": "https://github.com/zxz-xn/pacesync",
+  "homepage": "https://github.com/zxz-xn/PAQESTRA",
   "repository": {
     "type": "git",
-    "url": "https://github.com/zxz-xn/pacesync.git"
+    "url": "https://github.com/zxz-xn/PAQESTRA.git"
   },
   "engines": {
     "node": ">=20.19.0"

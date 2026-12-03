@@ -4,7 +4,7 @@
 
 Move an iPhone's location from your Windows PC: click the map, or draw a route and let the phone walk it at a chosen speed.
 
-**Platform:** iPhone only (iOS 16–26) · **Windows 10/11 x64** — the only platform this project has been tested on. iPad, Android, macOS and Linux are not supported.
+**Platform:** Apple devices only (iPhone tested; iPad may work but is unverified) · iOS 16–26 · **Windows 10/11 x64** — the only host platform this project has been tested on. Android, macOS and Linux are not supported.
 
 **Made for** students and developers testing location features — running apps, check-in apps, map apps — without walking around campus with a phone in hand.
 
@@ -16,7 +16,7 @@ Move an iPhone's location from your Windows PC: click the map, or draw a route a
 
 ### Download
 
-From [Releases](https://github.com/zxz-xn/pacesync/releases):
+From [Releases](https://github.com/zxz-xn/PAQESTRA/releases):
 
 - **Installer (recommended)**: `PAQESTRA-Setup-x.y.z.exe` — double click, no admin rights needed.
 - **Portable**: `PAQESTRA-x.y.z-portable.zip` — unzip and run `PAQESTRA.exe`.
@@ -93,8 +93,9 @@ Add an exclusion, or build it yourself (see [docs/DEVELOPMENT.md](docs/DEVELOPME
 
 ## 4. Safety, scope & disclaimer
 
-- **iPhone only.** Supported system range is iOS 16–26. iPad, iPod touch, Android
-  and older/newer iOS versions are not supported.
+- **Apple devices only.** iPhone is tested; iPad may work but is unverified.
+  Supported system range is iOS 16–26. Android and older/newer iOS versions are
+  not supported.
 - **Windows only, and only tested on Windows.** Development and testing happened
   on Windows 10/11 x64; macOS and Linux are untested and unsupported.
 - Real-device verification is limited to **iPhone 15 Pro Max (iOS 26.6.2)** and

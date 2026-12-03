@@ -35,8 +35,9 @@
 
 ## 适用范围与安全使用
 
-- **只适用于 iPhone**：支持运行 iOS 16–26 的 iPhone。不支持 iPad、iPod touch、
-  Android，也不支持 iOS 15 及更早或 iOS 27 及更新版本。
+- **只适用于 Apple 设备**：iPhone 已验证；iPad 可能可用但尚未验证。支持运行
+  iOS 16–26 的 Apple 移动设备；不支持 Android，也不支持 iOS 15 及更早或
+  iOS 27 及更新版本。
 - **只在 Windows 上测试过**：本项目只在 **Windows 10/11 x64** 上开发和实测；
   macOS、Linux 未测试，不提供支持，也不保证能运行。
 - **真机验证有限**：目前只验证过 iPhone 15 Pro Max（iOS 26.6.2）和
@@ -60,7 +61,7 @@
 
 ## 快速开始
 
-**需要**：Windows 10/11 x64 + iPhone（**iOS 16–26**；已实测 iOS 26.6.2 / 26.2.1）+ 能传数据的 USB 线。
+**需要**：Windows 10/11 x64 + iPhone / iPad（**iOS 16–26**；iPhone 已实测 iOS 26.6.2 / 26.2.1，iPad 未验证）+ 能传数据的 USB 线。
 
 1. **装软件** — 到 [Releases](../../releases) 下载安装版或便携版
 2. **插线并信任** — 手机解锁，弹窗点「信任」
@@ -124,7 +125,7 @@ npm run dist     # 打包安装版 + 便携版
 
 ## 许可证与说明
 
-- **非官方**项目，与 Apple 无关；**只适用于 iPhone，且只在 Windows 10/11 x64 上测试过**。
+- **非官方**项目，与 Apple 无关；**只适用于 Apple 设备，且只在 Windows 10/11 x64 上测试过**。
 - 不收集任何数据、不要登录、没有会员。只有地图瓦片和可选的 GitHub 更新检查会联网。
 - GPL-3.0-or-later，可自由使用、修改、再分发（分发时需同样开源）。
 
